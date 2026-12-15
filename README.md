@@ -9,32 +9,46 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 ## Benchmarks
 
+团队正在本地开展 Qwen3.5 推理调优。配置与实验记录保留在内部，下列成绩仍对应已发布的测试版本。
+
 **2026 年 12 月 15 日 · Windows 1.1**　同一组 5 道 Python 题、44 个固定用例、30 道 AIME 2024 数学题。每题新建会话，关闭深思，只评首次回答。计时包含启动和载入模型，排除下载时间。
 
-| Windows | 编程用例 | 整题全对 | 编程中位耗时 | AIME 2024 | 数学中位耗时 |
+| 模型 | 编程用例 | 整题全对 | 编程中位耗时 | AIME 2024 | 数学中位耗时 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2B | 9 / 44 | 0 / 5 | 164.5 秒 | 0 / 30 | 6.2 秒 |
 | 4B | 34 / 44 | 3 / 5 | **42.8 秒** | 0 / 30 | 13.7 秒 |
 | 9B | **43 / 44** | 4 / 5 | 110.7 秒 | 0 / 30 | 28.6 秒 |
+| GPT-4o · 2024-11-20 | 未跑同题 | 未跑同题 | 无同机数据 | [13.1%](https://openai.com/index/gpt-4-1/) | 无同机数据 |
 
 **怎么选**　日常编程可以从 4B 开始，本轮单题中位耗时最短。内存充足、重视边界条件时可选 9B。2B 有三次没能写完代码块，更适合轻量问答。三档分别使用 Windows Server 2022 托管 CPU 测试机，实际用时会随硬件和负载变化。
 
 **与旧版 GPT-4o 的差距**　要求直接给出整数时，Windows 三档在 AIME 2024 上都是 **0 / 30**，低于 OpenAI 公布的 [12%](https://openai.com/index/learning-to-reason-with-llms/) 和 [13.1%](https://openai.com/index/gpt-4-1/)。9B 开启深思后，两卷首题都由错转对。只复测了两题，无法估算深思模式的整卷成绩。
 
-[编程](#coding) · [数学与 GPT-4o](#aime-2024) · [鹈鹕骑车](#svg) · [写实创作](#samples) · [功能与离线验证](#verification) · [下载离线报告 · HTML](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-Benchmarks.html)
+[编程](#coding) · [数学与 GPT-4o](#aime-2024) · [鹈鹕骑车](#svg) · [写实创作](#samples) · [功能与离线验证](#verification) · [下载离线报告 · HTML](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-GPT-4o-Report.html)
+
+### 在线模型历史参考
+
+| 基准 | Nivra 1.1 · Windows | GPT-4o · 2024-11-20 | Claude 3 Opus · 初代 | Gemini 1.5 Pro |
+| --- | --- | --- | --- | --- |
+| HumanEval · Python | 未测 | 90.2% | 84.9% | 71.9% |
+| MATH · 数学 | 未测 | 68.5% | 60.1% | 58.5% |
+| MMLU · 综合知识 | 未测 | 85.7% | 86.8% | 81.9% |
+| MGSM · 多语言数学 | 未测 | 90.3% | 90.7% | 88.7% |
+
+数值取自 OpenAI 的 [Simple Evals 汇总表](https://github.com/openai/simple-evals#readme)。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。
 
 ### Coding
 
 每格列出通过的用例数与单题用时。Mac 列来自公开发行前的 9B 原型，采用了规划和复核步骤。
 
-| 任务 | 2B | 4B | 9B | Mac 原型 9B |
-| --- | ---: | ---: | ---: | ---: |
-| 区间合并修复 | 3 / 10 · 21.7 秒 | 4 / 10 · 42.8 秒 | 10 / 10 · 109.5 秒 | 10 / 10 · 46.7 秒 |
-| 稳定去重 | 0 / 6 · 166.9 秒 | 2 / 6 · 74.0 秒 | 6 / 6 · 157.2 秒 | 5 / 6 · 89.5 秒 |
-| 中文字符串窗口 | 0 / 10 · 166.0 秒 | 10 / 10 · 36.4 秒 | 9 / 10 · 81.8 秒 | 10 / 10 · 60.4 秒 |
-| 最少会议室 | 0 / 8 · 164.5 秒 | 8 / 8 · 37.4 秒 | 8 / 8 · 130.8 秒 | 8 / 8 · 38.7 秒 |
-| 最短路径 | 6 / 10 · 27.7 秒 | 10 / 10 · 47.0 秒 | 10 / 10 · 110.7 秒 | 10 / 10 · 32.4 秒 |
-| **合计** | **9 / 44** | **34 / 44** | **43 / 44** | **43 / 44** |
+| 任务 | 2B | 4B | 9B | Mac 原型 9B | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 区间合并修复 | 3 / 10 · 21.7 秒 | 4 / 10 · 42.8 秒 | 10 / 10 · 109.5 秒 | 10 / 10 · 46.7 秒 | 未跑同题 |
+| 稳定去重 | 0 / 6 · 166.9 秒 | 2 / 6 · 74.0 秒 | 6 / 6 · 157.2 秒 | 5 / 6 · 89.5 秒 | 未跑同题 |
+| 中文字符串窗口 | 0 / 10 · 166.0 秒 | 10 / 10 · 36.4 秒 | 9 / 10 · 81.8 秒 | 10 / 10 · 60.4 秒 | 未跑同题 |
+| 最少会议室 | 0 / 8 · 164.5 秒 | 8 / 8 · 37.4 秒 | 8 / 8 · 130.8 秒 | 8 / 8 · 38.7 秒 | 未跑同题 |
+| 最短路径 | 6 / 10 · 27.7 秒 | 10 / 10 · 47.0 秒 | 10 / 10 · 110.7 秒 | 10 / 10 · 32.4 秒 | 未跑同题 |
+| **合计** | **9 / 44** | **34 / 44** | **43 / 44** | **43 / 44** | 未跑同题 |
 
 - **2B** 的去重、字符串窗口和会议室三题缺少完整代码块，按该题全错处理。
 - **4B** 合并区间时尝试修改元组，去重时解包的字段数不一致。
@@ -45,13 +59,13 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 从左到右与[用例列表](benchmarks/cases.py)的顺序相同。✓ 表示通过，× 表示失败。
 
-| 函数 | 2B | 4B | 9B |
-| --- | ---: | ---: | ---: |
-| merge_intervals | `✓×✓××✓××××` | `✓×✓××✓✓×××` | `✓✓✓✓✓✓✓✓✓✓` |
-| latest | `××××××` | `✓✓××××` | `✓✓✓✓✓✓` |
-| unique_span | `××××××××××` | `✓✓✓✓✓✓✓✓✓✓` | `×✓✓✓✓✓✓✓✓✓` |
-| rooms | `××××××××` | `✓✓✓✓✓✓✓✓` | `✓✓✓✓✓✓✓✓` |
-| distance | `✓✓✓××✓✓✓××` | `✓✓✓✓✓✓✓✓✓✓` | `✓✓✓✓✓✓✓✓✓✓` |
+| 函数 | 2B | 4B | 9B | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | --- |
+| merge_intervals | `✓×✓××✓××××` | `✓×✓××✓✓×××` | `✓✓✓✓✓✓✓✓✓✓` | 未跑同题 |
+| latest | `××××××` | `✓✓××××` | `✓✓✓✓✓✓` | 未跑同题 |
+| unique_span | `××××××××××` | `✓✓✓✓✓✓✓✓✓✓` | `×✓✓✓✓✓✓✓✓✓` | 未跑同题 |
+| rooms | `××××××××` | `✓✓✓✓✓✓✓✓` | `✓✓✓✓✓✓✓✓` | 未跑同题 |
+| distance | `✓✓✓××✓✓✓××` | `✓✓✓✓✓✓✓✓✓✓` | `✓✓✓✓✓✓✓✓✓✓` | 未跑同题 |
 
 第一题提供待修复的合成文件，其余题只给题面。用例没有传给模型。取第一个完整的 Python 代码块，检查输出值、外层返回类型和输入是否保持不变。代码经检查后在限制文件、网络和 CPU 时间的独立进程中评分，未手动修改模型答案。
 
@@ -63,6 +77,8 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 ### AIME 2024
 
+**为什么默认模式都是 0 / 30？**　Windows 每题只答一次，直接给整数，最多输出 128 个词元。90 次里，60 次能解析出整数但数值错误，30 次未满足格式要求（2B 10 次、4B 6 次、9B 14 次）。记录保留了解析值与回复哈希，无法从哈希还原格式错误的原文。
+
 两卷各 15 题。仅接受独立的 0 至 999 整数或符合要求的 `\boxed{}` 答案，格式错误也计入总题数。Mac 原型两行分别采用 1,024 和 4,096 个思考词元的上限，各跑完整的 30 题。
 
 | 版本与思考预算 | I 卷 | II 卷 | 合计 | 正确率 | 格式错误 | 中位耗时 |
@@ -72,6 +88,8 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 | Windows 9B | 0 / 15 | 0 / 15 | 0 / 30 | 0.0% | 14 | 28.6 秒 |
 | Mac 原型 9B · 1,024 | 1 / 15 | 0 / 15 | 1 / 30 | 3.3% | 4 | 53.8 秒 |
 | Mac 原型 9B · 4,096 | 4 / 15 | 5 / 15 | 9 / 30 | 30.0% | 10 | 220.2 秒 |
+| GPT-4o · 2024 年报告 | 未列 | 未列 | 仅均值 | [12%](https://openai.com/index/learning-to-reason-with-llms/) | 未列 | 未列 |
+| GPT-4o · 2024-11-20 | 未列 | 未列 | 仅比例 | [13.1%](https://openai.com/index/gpt-4-1/) | 未列 | 未列 |
 
 | GPT-4o 历史参考 | AIME 2024 | 来源 |
 | --- | ---: | --- |
@@ -82,10 +100,10 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 **9B 深思复测**　取两卷第一题，分别使用最多 2,048 个思考词元。结果单列，不并入默认成绩。
 
-| 题号 | 答案 | 9B 默认 | 用时 | 9B 深思 | 用时 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| I · 1 | 204 | 90 | 32.1 秒 | **204 ✓** | 553.1 秒 |
-| II · 1 | 73 | 142 | 19.8 秒 | **73 ✓** | 431.5 秒 |
+| 题号 | 答案 | 9B 默认 | 用时 | 9B 深思 | 用时 | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| I · 1 | 204 | 90 | 32.1 秒 | **204 ✓** | 553.1 秒 | 无逐题记录 |
+| II · 1 | 73 | 142 | 19.8 秒 | **73 ✓** | 431.5 秒 | 无逐题记录 |
 
 <details>
 <summary><b>展开全部 30 道题的答案与用时</b></summary>
@@ -94,43 +112,43 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 **I 卷**
 
-| 题号 | 答案 | 2B | 4B | 9B | Mac 1,024 | Mac 4,096 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_1) | 204 | — · 12.4 | 120 · 14.8 | 90 · 32.1 | 144 · 70.6 | **✓ 204** · 183.8 |
-| [2](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_2) | 25 | — · 5.4 | — · 12.5 | 50 · 25.5 | **✓ 25** · 62.3 | **✓ 25** · 216.2 |
-| [3](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_3) | 809 | 162 · 6.3 | — · 14.2 | — · 29.0 | 168 · 50.1 | — · 222.1 |
-| [4](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_4) | 116 | — · 12.0 | 14 · 15.0 | — · 47.9 | 15 · 51.5 | — · 224.0 |
-| [5](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_5) | 104 | — · 11.6 | 45 · 13.3 | 13 · 27.7 | 16 · 52.3 | 107 · 223.8 |
-| [6](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_6) | 294 | — · 5.4 | — · 12.8 | 120 · 25.8 | 150 · 52.1 | **✓ 294** · 213.0 |
-| [7](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_7) | 540 | 138 · 5.3 | — · 12.5 | — · 55.4 | 150 · 50.4 | **✓ 540** · 219.1 |
-| [8](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_8) | 197 | — · 12.0 | — · 13.7 | 8 · 28.7 | 125 · 52.5 | — · 231.6 |
-| [9](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_9) | 480 | 240 · 6.2 | 192 · 13.3 | 960 · 28.5 | — · 59.5 | — · 220.9 |
-| [10](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_10) | 113 | 13 · 6.1 | 29 · 14.0 | — · 59.9 | 17 · 61.2 | 11 · 215.9 |
-| [11](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_11) | 371 | 200 · 5.6 | 16 · 13.2 | — · 58.1 | 17 · 60.1 | 128 · 216.6 |
-| [12](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_12) | 385 | 2 · 5.7 | 12 · 13.2 | 4 · 27.3 | 16 · 59.9 | 12 · 223.2 |
-| [13](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_13) | 110 | 1 · 5.5 | 1 · 12.8 | 4 · 26.3 | 17 · 60.2 | — · 232.8 |
-| [14](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_14) | 104 | — · 12.4 | 42 · 15.6 | — · 63.2 | 15 · 61.1 | — · 223.9 |
-| [15](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_15) | 721 | — · 11.8 | 22 · 14.2 | — · 59.2 | 152 · 63.3 | 657 · 227.3 |
+| 题号 | 答案 | 2B | 4B | 9B | Mac 1,024 | Mac 4,096 | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [1](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_1) | 204 | — · 12.4 | 120 · 14.8 | 90 · 32.1 | 144 · 70.6 | **✓ 204** · 183.8 | 无逐题记录 |
+| [2](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_2) | 25 | — · 5.4 | — · 12.5 | 50 · 25.5 | **✓ 25** · 62.3 | **✓ 25** · 216.2 | 无逐题记录 |
+| [3](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_3) | 809 | 162 · 6.3 | — · 14.2 | — · 29.0 | 168 · 50.1 | — · 222.1 | 无逐题记录 |
+| [4](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_4) | 116 | — · 12.0 | 14 · 15.0 | — · 47.9 | 15 · 51.5 | — · 224.0 | 无逐题记录 |
+| [5](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_5) | 104 | — · 11.6 | 45 · 13.3 | 13 · 27.7 | 16 · 52.3 | 107 · 223.8 | 无逐题记录 |
+| [6](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_6) | 294 | — · 5.4 | — · 12.8 | 120 · 25.8 | 150 · 52.1 | **✓ 294** · 213.0 | 无逐题记录 |
+| [7](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_7) | 540 | 138 · 5.3 | — · 12.5 | — · 55.4 | 150 · 50.4 | **✓ 540** · 219.1 | 无逐题记录 |
+| [8](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_8) | 197 | — · 12.0 | — · 13.7 | 8 · 28.7 | 125 · 52.5 | — · 231.6 | 无逐题记录 |
+| [9](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_9) | 480 | 240 · 6.2 | 192 · 13.3 | 960 · 28.5 | — · 59.5 | — · 220.9 | 无逐题记录 |
+| [10](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_10) | 113 | 13 · 6.1 | 29 · 14.0 | — · 59.9 | 17 · 61.2 | 11 · 215.9 | 无逐题记录 |
+| [11](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_11) | 371 | 200 · 5.6 | 16 · 13.2 | — · 58.1 | 17 · 60.1 | 128 · 216.6 | 无逐题记录 |
+| [12](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_12) | 385 | 2 · 5.7 | 12 · 13.2 | 4 · 27.3 | 16 · 59.9 | 12 · 223.2 | 无逐题记录 |
+| [13](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_13) | 110 | 1 · 5.5 | 1 · 12.8 | 4 · 26.3 | 17 · 60.2 | — · 232.8 | 无逐题记录 |
+| [14](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_14) | 104 | — · 12.4 | 42 · 15.6 | — · 63.2 | 15 · 61.1 | — · 223.9 | 无逐题记录 |
+| [15](https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_15) | 721 | — · 11.8 | 22 · 14.2 | — · 59.2 | 152 · 63.3 | 657 · 227.3 | 无逐题记录 |
 
 **II 卷**
 
-| 题号 | 答案 | 2B | 4B | 9B | Mac 1,024 | Mac 4,096 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [1](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_1) | 73 | 195 · 6.2 | 12 · 14.8 | 142 · 19.8 | 195 · 51.7 | **✓ 73** · 224.3 |
-| [2](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_2) | 236 | 105 · 5.8 | — · 13.7 | 117 · 18.2 | 180 · 52.2 | **✓ 236** · 213.0 |
-| [3](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_3) | 45 | 1 · 6.5 | 12 · 15.2 | — · 41.3 | 1 · 53.8 | **✓ 45** · 212.7 |
-| [4](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_4) | 33 | — · 12.3 | 15 · 15.5 | 3 · 21.1 | 1 · 53.2 | **✓ 33** · 214.3 |
-| [5](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_5) | 80 | 100 · 5.4 | 40 · 12.3 | 100 · 18.0 | — · 58.6 | 100 · 215.1 |
-| [6](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_6) | 55 | — · 5.6 | 12 · 12.4 | — · 35.7 | 15 · 52.6 | — · 222.9 |
-| [7](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_7) | 699 | 999 · 5.6 | 12 · 12.8 | — · 17.5 | 1 · 52.9 | — · 222.7 |
-| [8](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_8) | 127 | 1 · 9.8 | 125 · 24.5 | — · 42.9 | 1 · 54.0 | 10 · 220.3 |
-| [9](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9) | 902 | 125 · 6.2 | 125 · 13.8 | 4 · 18.9 | 1 · 54.0 | 1 · 219.0 |
-| [10](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_10) | 468 | 13 · 5.6 | 104 · 12.7 | 60 · 17.0 | 169 · 51.4 | 240 · 220.0 |
-| [11](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_11) | 601 | 1 · 5.8 | 1 · 13.4 | — · 37.4 | 1 · 52.1 | 101 · 214.0 |
-| [12](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_12) | 23 | 13 · 7.3 | 15 · 17.1 | — · 43.0 | — · 60.5 | — · 221.1 |
-| [13](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_13) | 321 | 80 · 5.7 | 800 · 12.9 | 768 · 17.9 | 999 · 52.5 | **✓ 321** · 214.3 |
-| [14](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_14) | 211 | 10 · 6.7 | 10 · 15.7 | — · 40.2 | — · 58.0 | — · 219.4 |
-| [15](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_15) | 315 | 15 · 7.1 | 12 · 16.5 | 14 · 22.9 | 12 · 53.9 | 15 · 221.8 |
+| 题号 | 答案 | 2B | 4B | 9B | Mac 1,024 | Mac 4,096 | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [1](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_1) | 73 | 195 · 6.2 | 12 · 14.8 | 142 · 19.8 | 195 · 51.7 | **✓ 73** · 224.3 | 无逐题记录 |
+| [2](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_2) | 236 | 105 · 5.8 | — · 13.7 | 117 · 18.2 | 180 · 52.2 | **✓ 236** · 213.0 | 无逐题记录 |
+| [3](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_3) | 45 | 1 · 6.5 | 12 · 15.2 | — · 41.3 | 1 · 53.8 | **✓ 45** · 212.7 | 无逐题记录 |
+| [4](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_4) | 33 | — · 12.3 | 15 · 15.5 | 3 · 21.1 | 1 · 53.2 | **✓ 33** · 214.3 | 无逐题记录 |
+| [5](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_5) | 80 | 100 · 5.4 | 40 · 12.3 | 100 · 18.0 | — · 58.6 | 100 · 215.1 | 无逐题记录 |
+| [6](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_6) | 55 | — · 5.6 | 12 · 12.4 | — · 35.7 | 15 · 52.6 | — · 222.9 | 无逐题记录 |
+| [7](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_7) | 699 | 999 · 5.6 | 12 · 12.8 | — · 17.5 | 1 · 52.9 | — · 222.7 | 无逐题记录 |
+| [8](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_8) | 127 | 1 · 9.8 | 125 · 24.5 | — · 42.9 | 1 · 54.0 | 10 · 220.3 | 无逐题记录 |
+| [9](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_9) | 902 | 125 · 6.2 | 125 · 13.8 | 4 · 18.9 | 1 · 54.0 | 1 · 219.0 | 无逐题记录 |
+| [10](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_10) | 468 | 13 · 5.6 | 104 · 12.7 | 60 · 17.0 | 169 · 51.4 | 240 · 220.0 | 无逐题记录 |
+| [11](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_11) | 601 | 1 · 5.8 | 1 · 13.4 | — · 37.4 | 1 · 52.1 | 101 · 214.0 | 无逐题记录 |
+| [12](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_12) | 23 | 13 · 7.3 | 15 · 17.1 | — · 43.0 | — · 60.5 | — · 221.1 | 无逐题记录 |
+| [13](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_13) | 321 | 80 · 5.7 | 800 · 12.9 | 768 · 17.9 | 999 · 52.5 | **✓ 321** · 214.3 | 无逐题记录 |
+| [14](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_14) | 211 | 10 · 6.7 | 10 · 15.7 | — · 40.2 | — · 58.0 | — · 219.4 | 无逐题记录 |
+| [15](https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_15) | 315 | 15 · 7.1 | 12 · 16.5 | 14 · 22.9 | 12 · 53.9 | 15 · 221.8 | 无逐题记录 |
 
 每次只传入固定指令与题干，不附解答、参考答案、历史对话或工具。Windows 使用 Q4_K_M、llama.cpp CPU、最多 4 线程、温度 0.32，未固定文字采样种子。9B 按卷运行。Mac 原型使用 Apple M5、16 GB 内存。
 
@@ -143,47 +161,47 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 初测时，2B 有 8 道题耗时超过 200 秒且未返回合规整数。1.1 对普通模式中明确要求单个整数的请求采用 128 个输出词元上限。调整后重新测试全部三档。两次运行的机器与采样结果可能有差异。
 
-| 型号 | 调整前累计 | 本版累计 | 原最慢单题 | 本版最慢单题 | 答对题数 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2B | 1,836.9 秒 | 225.3 秒 | 214.0 秒 | 12.4 秒 | 0 → 0 |
-| 4B | 514.5 秒 | 428.4 秒 | 29.0 秒 | 24.5 秒 | 0 → 0 |
+| 型号 | 调整前累计 | 本版累计 | 原最慢单题 | 本版最慢单题 | 答对题数 | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 2B | 1,836.9 秒 | 225.3 秒 | 214.0 秒 | 12.4 秒 | 0 → 0 | 无同机数据 |
+| 4B | 514.5 秒 | 428.4 秒 | 29.0 秒 | 24.5 秒 | 0 → 0 | 无同机数据 |
 
 调整前的 9B 作业到达 60 分钟时限，只有 8 道记录，其中 2 道格式无效，单题最长用时 1,695.4 秒。其余 22 题没有结果，不计算整卷成绩。调整后 9B 已完成两卷 30 题。
 
 **调整前逐题记录**　每格为“回答 · 秒数”。— 表示格式无效。
 
-| 题号 | 答案 | 原 2B | 原 4B | 原 9B |
-| --- | ---: | ---: | ---: | ---: |
-| I · 1 | 204 | 360 · 7.9 | 108 · 18.5 | 未完成 |
-| I · 2 | 25 | 100 · 6.4 | — · 14.7 | 未完成 |
-| I · 3 | 809 | — · 7.7 | 574 · 16.3 | 未完成 |
-| I · 4 | 116 | — · 209.6 | 10 · 17.6 | 未完成 |
-| I · 5 | 104 | 107 · 7.2 | 10 · 15.8 | 未完成 |
-| I · 6 | 294 | 100 · 7.0 | — · 15.2 | 未完成 |
-| I · 7 | 540 | — · 206.9 | 104 · 14.8 | 未完成 |
-| I · 8 | 197 | — · 208.3 | — · 16.7 | 未完成 |
-| I · 9 | 480 | 120 · 6.9 | 96 · 16.0 | 未完成 |
-| I · 10 | 113 | 14 · 7.2 | 101 · 17.5 | 未完成 |
-| I · 11 | 371 | 100 · 7.1 | 11 · 15.9 | 未完成 |
-| I · 12 | 385 | 1 · 6.8 | 24 · 16.4 | 未完成 |
-| I · 13 | 110 | 1 · 6.5 | 1 · 15.6 | 未完成 |
-| I · 14 | 104 | 102 · 7.9 | 10 · 19.0 | 未完成 |
-| I · 15 | 721 | — · 208.1 | 20 · 16.8 | 未完成 |
-| II · 1 | 73 | 18 · 7.6 | 102 · 17.5 | — · 354.1 |
-| II · 2 | 236 | 75 · 6.8 | 270 · 15.7 | 135 · 27.7 |
-| II · 3 | 45 | 1 · 8.1 | 10 · 18.5 | 未完成 |
-| II · 4 | 33 | — · 208.1 | 12 · 18.5 | 未完成 |
-| II · 5 | 80 | 200 · 6.7 | 120 · 15.0 | 未完成 |
-| II · 6 | 55 | — · 6.8 | 128 · 15.2 | 未完成 |
-| II · 7 | 699 | 999 · 6.7 | 3 · 15.6 | 未完成 |
-| II · 8 | 127 | — · 214.0 | 18 · 29.0 | 未完成 |
-| II · 9 | 902 | 25 · 7.2 | 125 · 17.2 | 未完成 |
-| II · 10 | 468 | 13 · 6.9 | 210 · 15.2 | 112 · 26.1 |
-| II · 11 | 601 | 10 · 7.8 | 3 · 15.7 | — · 1,695.4 |
-| II · 12 | 23 | — · 213.0 | 19 · 20.4 | 13 · 37.8 |
-| II · 13 | 321 | — · 208.9 | 728 · 15.4 | 200 · 26.7 |
-| II · 14 | 211 | 13 · 8.1 | 10 · 18.5 | 11 · 33.2 |
-| II · 15 | 315 | 10 · 8.7 | 132 · 20.3 | 42 · 35.1 |
+| 题号 | 答案 | 原 2B | 原 4B | 原 9B | GPT-4o 参考 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| I · 1 | 204 | 360 · 7.9 | 108 · 18.5 | 未完成 | 无逐题记录 |
+| I · 2 | 25 | 100 · 6.4 | — · 14.7 | 未完成 | 无逐题记录 |
+| I · 3 | 809 | — · 7.7 | 574 · 16.3 | 未完成 | 无逐题记录 |
+| I · 4 | 116 | — · 209.6 | 10 · 17.6 | 未完成 | 无逐题记录 |
+| I · 5 | 104 | 107 · 7.2 | 10 · 15.8 | 未完成 | 无逐题记录 |
+| I · 6 | 294 | 100 · 7.0 | — · 15.2 | 未完成 | 无逐题记录 |
+| I · 7 | 540 | — · 206.9 | 104 · 14.8 | 未完成 | 无逐题记录 |
+| I · 8 | 197 | — · 208.3 | — · 16.7 | 未完成 | 无逐题记录 |
+| I · 9 | 480 | 120 · 6.9 | 96 · 16.0 | 未完成 | 无逐题记录 |
+| I · 10 | 113 | 14 · 7.2 | 101 · 17.5 | 未完成 | 无逐题记录 |
+| I · 11 | 371 | 100 · 7.1 | 11 · 15.9 | 未完成 | 无逐题记录 |
+| I · 12 | 385 | 1 · 6.8 | 24 · 16.4 | 未完成 | 无逐题记录 |
+| I · 13 | 110 | 1 · 6.5 | 1 · 15.6 | 未完成 | 无逐题记录 |
+| I · 14 | 104 | 102 · 7.9 | 10 · 19.0 | 未完成 | 无逐题记录 |
+| I · 15 | 721 | — · 208.1 | 20 · 16.8 | 未完成 | 无逐题记录 |
+| II · 1 | 73 | 18 · 7.6 | 102 · 17.5 | — · 354.1 | 无逐题记录 |
+| II · 2 | 236 | 75 · 6.8 | 270 · 15.7 | 135 · 27.7 | 无逐题记录 |
+| II · 3 | 45 | 1 · 8.1 | 10 · 18.5 | 未完成 | 无逐题记录 |
+| II · 4 | 33 | — · 208.1 | 12 · 18.5 | 未完成 | 无逐题记录 |
+| II · 5 | 80 | 200 · 6.7 | 120 · 15.0 | 未完成 | 无逐题记录 |
+| II · 6 | 55 | — · 6.8 | 128 · 15.2 | 未完成 | 无逐题记录 |
+| II · 7 | 699 | 999 · 6.7 | 3 · 15.6 | 未完成 | 无逐题记录 |
+| II · 8 | 127 | — · 214.0 | 18 · 29.0 | 未完成 | 无逐题记录 |
+| II · 9 | 902 | 25 · 7.2 | 125 · 17.2 | 未完成 | 无逐题记录 |
+| II · 10 | 468 | 13 · 6.9 | 210 · 15.2 | 112 · 26.1 | 无逐题记录 |
+| II · 11 | 601 | 10 · 7.8 | 3 · 15.7 | — · 1,695.4 | 无逐题记录 |
+| II · 12 | 23 | — · 213.0 | 19 · 20.4 | 13 · 37.8 | 无逐题记录 |
+| II · 13 | 321 | — · 208.9 | 728 · 15.4 | 200 · 26.7 | 无逐题记录 |
+| II · 14 | 211 | 13 · 8.1 | 10 · 18.5 | 11 · 33.2 | 无逐题记录 |
+| II · 15 | 315 | 10 · 8.7 | 132 · 20.3 | 42 · 35.1 | 无逐题记录 |
 
 [2B 与 4B 初测](benchmarks/before-cap.csv) · [9B 部分记录](benchmarks/before-cap-9B-partial.csv) · [原始任务](https://github.com/weyoung-open-lab/Nivra/actions/runs/49528927036)
 
@@ -195,29 +213,31 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 > `Generate an SVG of a pelican riding a bicycle`
 
-| 4B · 126.5 秒 | 9B · 277.1 秒 |
-| :---: | :---: |
-| <img src="benchmarks/samples/4B-bike.png" width="350" alt="4B 画出的正面小鸟和双轮"> | <img src="benchmarks/samples/9B-bike.png" width="350" alt="9B 画出的长喙、双轮和方形红车身"> |
-| 正面小鸟和双轮清楚，喙偏短，车架不完整。 | 有长喙，车身像方块，脚和踏板没有清楚接上。 |
+| 4B · 126.5 秒 | 9B · 277.1 秒 | GPT-4o · 2024 年样例 |
+| :---: | :---: | --- |
+| <img src="benchmarks/samples/4B-bike.png" width="350" alt="4B 画出的正面小鸟和双轮"> | <img src="benchmarks/samples/9B-bike.png" width="350" alt="9B 画出的长喙、双轮和方形红车身"> | [看同题原作](https://github.com/simonw/pelican-bicycle/blob/d1e52fb889513a67b583ccce6535d80339220bd8/gpt-4o.svg) |
+| 正面小鸟和双轮清楚，喙偏短，车架不完整。 | 有长喙，车身像方块，脚和踏板没有清楚接上。 | 双轮和车架可辨，腿与踏板衔接不清。 |
 
 **2B · 162.5 秒**　路径坐标中途截断，缺少 SVG 结束标签，未得到完整静态图。[查看三档用时和校验值](benchmarks/svg.csv)
 
 **[GPT-4o 同题原作 ↗](https://github.com/simonw/pelican-bicycle/blob/d1e52fb889513a67b583ccce6535d80339220bd8/gpt-4o.svg)**　Simon Willison 保存的 2024 年样例能看出双轮、三角车架和有翅膀的鸟，腿与踏板衔接不清。来源未标明具体快照。这里只比较图形代码，不能据此评价后来发布的 [4o 原生图片生成](https://openai.com/index/introducing-4o-image-generation/)。
 
+还可查看同一提示词下的 [Claude 3 Opus](https://github.com/simonw/pelican-bicycle#claude-3-opus) 和 [Gemini 1.5 Pro 002](https://github.com/simonw/pelican-bicycle#gemini-15-pro-002)。这些作品只供目视比较，不计作图片生成或视频得分。
+
 ### Samples
 
 **图片与视频**　点击图片查看原图，点击视频截帧可打开或下载 MP4。Windows 的海岸图和帆船视频分别使用不同的提示词。
 
-| Windows · 4B 辅助翻译的写实图片 | Windows · 5 秒视频 |
-| :---: | :---: |
-| <a href="benchmarks/samples/windows-photo.png"><img src="benchmarks/samples/windows-photo.png" width="345" alt="Windows 生成的海岸、红色岩石与浪花"></a> | <a href="https://raw.githubusercontent.com/weyoung-open-lab/Nivra/v1.1.0/benchmarks/samples/windows-sail.mp4"><img src="docs/windows-sail-frame.png" width="345" alt="Windows 帆船样片截帧，点击打开 5 秒视频"></a> |
-| [海岸原图](benchmarks/samples/windows-photo.png) · 512 × 512 PNG<br>CPU 用时 **4 分 28 秒** | [▶ 帆船原片](https://raw.githubusercontent.com/weyoung-open-lab/Nivra/v1.1.0/benchmarks/samples/windows-sail.mp4) · 384 × 384 MP4<br>CPU 用时 **22 分 4 秒** · 40 帧 |
-| 要求画红帆船，海岸和浪花清晰，但没有清楚可辨的红帆船。 | 帆船和远山可辨，船身、桅杆和山体轮廓会变化。 |
+| Windows · 4B 辅助翻译的写实图片 | Windows · 5 秒视频 | GPT-4o 参考 |
+| :---: | :---: | --- |
+| <a href="benchmarks/samples/windows-photo.png"><img src="benchmarks/samples/windows-photo.png" width="345" alt="Windows 生成的海岸、红色岩石与浪花"></a> | <a href="https://raw.githubusercontent.com/weyoung-open-lab/Nivra/v1.1.0/benchmarks/samples/windows-sail.mp4"><img src="docs/windows-sail-frame.png" width="345" alt="Windows 帆船样片截帧，点击打开 5 秒视频"></a> | [ChatGPT 图像示例](https://openai.com/index/introducing-4o-image-generation/)，无同题样图 |
+| [海岸原图](benchmarks/samples/windows-photo.png) · 512 × 512 PNG<br>CPU 用时 **4 分 28 秒** | [▶ 帆船原片](https://raw.githubusercontent.com/weyoung-open-lab/Nivra/v1.1.0/benchmarks/samples/windows-sail.mp4) · 384 × 384 MP4<br>CPU 用时 **22 分 4 秒** · 40 帧 | [GPT-4o API 不支持视频](https://developers.openai.com/api/docs/models/gpt-4o) |
+| 要求画红帆船，海岸和浪花清晰，但没有清楚可辨的红帆船。 | 帆船和远山可辨，船身、桅杆和山体轮廓会变化。 | 无同机速度与同规格质量数据 |
 
-| Mac 原型 · 鹈鹕骑车图片 | Mac 原型 · 10 秒视频 |
-| :---: | :---: |
-| <a href="benchmarks/samples/pelican.png"><img src="benchmarks/samples/pelican.png" width="345" alt="海边的白色鹈鹕和橙色自行车"></a> | <a href="https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-Mac-Pelican-10s.mp4"><img src="docs/mac-pelican-frame.png" width="345" alt="鹈鹕骑车样片截帧，点击打开 10 秒视频"></a> |
-| [鹈鹕样图](benchmarks/samples/pelican.png) · 鸟和车轮清楚，车座空着，脚踏接触不清。 | [▶ 鹈鹕骑车原片](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-Mac-Pelican-10s.mp4) · 448 × 320 MP4<br>8 fps · 80 帧 |
+| Mac 原型 · 鹈鹕骑车图片 | Mac 原型 · 10 秒视频 | GPT-4o 参考 |
+| :---: | :---: | --- |
+| <a href="benchmarks/samples/pelican.png"><img src="benchmarks/samples/pelican.png" width="345" alt="海边的白色鹈鹕和橙色自行车"></a> | <a href="https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-Mac-Pelican-10s.mp4"><img src="docs/mac-pelican-frame.png" width="345" alt="鹈鹕骑车样片截帧，点击打开 10 秒视频"></a> | [ChatGPT 图像示例](https://openai.com/index/introducing-4o-image-generation/)，无同题样图 |
+| [鹈鹕样图](benchmarks/samples/pelican.png) · 鸟和车轮清楚，车座空着，脚踏接触不清。 | [▶ 鹈鹕骑车原片](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-Mac-Pelican-10s.mp4) · 448 × 320 MP4<br>8 fps · 80 帧 | [GPT-4o API 不支持视频](https://developers.openai.com/api/docs/models/gpt-4o) |
 
 Windows 已实际生成 5 秒扩散视频。6 至 10 秒逐档检查了帧数和窗口拼接，尚未完成 10 秒全流程生成实测。Mac 原型另有 5 秒、40 帧的鹈鹕短片，实测用时 47 秒。没有同规格的 GPT-4o 视频可作对照。
 
@@ -236,14 +256,14 @@ Windows 已实际生成 5 秒扩散视频。6 至 10 秒逐档检查了帧数和
 
 **Windows 最终构建通过 24 项自动检查**，包括 14 项核心功能、7 项安装与配置、3 项报告一致性检查。[构建与校验日志](https://github.com/weyoung-open-lab/Nivra/actions/runs/49537486596)
 
-| 项目 | 实际验证范围 |
-| --- | --- |
-| 对话与读图 | 2B、4B、9B 都按要求回复 Nivra，并正确识别纯红色测试图。该项只检查图像输入和基本识别。 |
-| 9B 深思 | 23 × 17 得到 391，托管 CPU 约用 296 秒，界面未显示思考标签。 |
-| 图片与文件 | [14 项检查](tests/test_core.py)覆盖文字型 PDF、DOCX、XLSX、PPTX、长文、混合附件、JPEG / PNG / TIFF / WebP、空白与加密 PDF、本地工具、语法和错误处理。 |
-| 安装与配置 | [7 项检查](tests/test_packs.py)覆盖模拟内存推荐、下载量、目录与下载授权、断点续传、视觉组件、取消和离线导入。4B 两卷、9B 四卷重组后的哈希与上游一致。[分卷验证](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526064095) |
-| 浏览器与离线报告 | [页面交互](tests/browser.cjs)、[离线导入与切换](tests/import_browser.py)、[3 项数据核对](tests/test_report.py)通过。独立报告断网后可以展开 30 道题并播放 5 秒视频。 |
-| 创作组件 | [时间轴](tests/test_timeline.py)验证 5 至 10 秒的窗口与帧数。Real-ESRGAN 在 CPU 上将 64 × 64 放大到 128 × 128。CUDA 12.8 只验证安装、导入和 FFmpeg 可用，[未测 NVIDIA 实机性能](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526868510)。 |
+| 项目 | 实际验证范围 | GPT-4o 参考 |
+| --- | --- | --- |
+| 对话与读图 | 2B、4B、9B 都按要求回复 Nivra，并正确识别纯红色测试图。该项只检查图像输入和基本识别。 | [支持图文输入](https://developers.openai.com/api/docs/models/gpt-4o)，未跑同题 |
+| 9B 深思 | 23 × 17 得到 391，托管 CPU 约用 296 秒，界面未显示思考标签。 | 无同设置结果 |
+| 图片与文件 | [14 项检查](tests/test_core.py)覆盖文字型 PDF、DOCX、XLSX、PPTX、长文、混合附件、JPEG / PNG / TIFF / WebP、空白与加密 PDF、本地工具、语法和错误处理。 | 无同文件测试 |
+| 安装与配置 | [7 项检查](tests/test_packs.py)覆盖模拟内存推荐、下载量、目录与下载授权、断点续传、视觉组件、取消和离线导入。4B 两卷、9B 四卷重组后的哈希与上游一致。[分卷验证](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526064095) | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| 浏览器与离线报告 | [页面交互](tests/browser.cjs)、[离线导入与切换](tests/import_browser.py)、[3 项数据核对](tests/test_report.py)通过。独立报告断网后可以展开 30 道题并播放 5 秒视频。 | 本机功能不适用 |
+| 创作组件 | [时间轴](tests/test_timeline.py)验证 5 至 10 秒的窗口与帧数。Real-ESRGAN 在 CPU 上将 64 × 64 放大到 128 × 128。CUDA 12.8 只验证安装、导入和 FFmpeg 可用，[未测 NVIDIA 实机性能](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526868510)。 | 未跑同题 |
 
 <details>
 <summary><b>离线验证边界与 1.0 历史验收</b></summary>
@@ -256,7 +276,7 @@ Windows 已实际生成 5 秒扩散视频。6 至 10 秒逐档检查了帧数和
 
 </details>
 
-[↑ 回到评测概览](#benchmarks) · [离线报告，含图片与视频](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-Benchmarks.html)
+[↑ 回到评测概览](#benchmarks) · [离线报告，含图片与视频](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-GPT-4o-Report.html)
 
 ---
 
@@ -270,6 +290,7 @@ Windows 10 / 11 x64，处理器需支持 AVX2。右键选择**全部解压**，�
 | 16 GB 内存，办公和编程 | [4B 均衡版](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-Windows-x64-4B.zip) | 中文写作、代码、图文理解 | 启动后安装约 3.41 GB，或导入两卷 |
 | 建议 24 GB 以上内存 | [9B 深思版](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-Windows-x64-9B.zip) | 较长上下文、复杂代码和推理 | 启动后安装约 6.60 GB，或导入四卷 |
 | 建议 16–32 GB 内存，NVIDIA 显存 8 GB 以上 | [Studio 写实创作版](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-Windows-x64-Studio.zip) | 选配 2B / 4B / 9B，写实图片和 5–10 秒 MP4 | 4B 加 CUDA 全套约 9.36 GB，9B 加 CUDA 全套约 12.55 GB |
+| GPT-4o · 参考 | [在线服务](https://developers.openai.com/api/docs/models/gpt-4o) | 不提供 Nivra 离线包 | 无对应本地配置 |
 
 **选装方式**　4B、9B、Studio 启动包各约 30 MB。客户端先读取本机内存、可用磁盘空间和能识别到的 NVIDIA 显存，显示下载量。确认后才联网下载。4B 和 9B 也支持[离线分卷导入](docs/BUILD.md#offline)。准备好后，关闭应用并将整个目录带到兼容的 Windows 电脑上使用。
 
@@ -290,14 +311,14 @@ Windows 10 / 11 x64，处理器需支持 AVX2。右键选择**全部解压**，�
 
 ## 本地创作能力
 
-| 功能 | Windows 1.1 | macOS 1.0 |
-| --- | --- | --- |
-| 写作、代码与读图 | Qwen3.5 2B / 4B / 9B Q4_K_M，各自匹配 F16 视觉投影，9B 可切换深思 | Qwen3.5 4B · Ollama，9B 4-bit · MLX，附图使用 4B |
-| 文件 | 文字型 PDF、DOCX、XLS(X)、PPT(X)、文本与代码 | 另支持系统 OCR、扫描 PDF 和旧版 Word |
-| 写实图片 | DreamShaper 8，精细模式可用 Real-ESRGAN 2× 放大 | 同一图像管线，Apple MPS 加速 |
-| 扩散视频 | AnimateDiff Lightning，重叠窗口去噪，5–10 秒、8 fps、MP4 | 同一分段管线，另有短预览 |
-| 矢量创作 | 插画 PNG 和图层动画 WebM | PNG 与 MP4 |
-| 保存 | 刷新或退出会清除临时会话，请主动保存文件 | 对话、草稿、作品保存在应用支持目录 |
+| 功能 | Windows 1.1 | macOS 1.0 | GPT-4o 参考 |
+| --- | --- | --- | --- |
+| 写作、代码与读图 | Qwen3.5 2B / 4B / 9B Q4_K_M，各自匹配 F16 视觉投影，9B 可切换深思 | Qwen3.5 4B · Ollama，9B 4-bit · MLX，附图使用 4B | [支持图文输入](https://developers.openai.com/api/docs/models/gpt-4o)，未跑同题 |
+| 文件 | 文字型 PDF、DOCX、XLS(X)、PPT(X)、文本与代码 | 另支持系统 OCR、扫描 PDF 和旧版 Word | 未测同一文档流程 |
+| 写实图片 | DreamShaper 8，精细模式可用 Real-ESRGAN 2× 放大 | 同一图像管线，Apple MPS 加速 | [ChatGPT 后续图像能力](https://openai.com/index/introducing-4o-image-generation/) |
+| 扩散视频 | AnimateDiff Lightning，重叠窗口去噪，5–10 秒、8 fps、MP4 | 同一分段管线，另有短预览 | [API 不支持视频](https://developers.openai.com/api/docs/models/gpt-4o) |
+| 矢量创作 | 插画 PNG 和图层动画 WebM | PNG 与 MP4 | [看同题原作](https://github.com/simonw/pelican-bicycle/blob/d1e52fb889513a67b583ccce6535d80339220bd8/gpt-4o.svg) |
+| 保存 | 刷新或退出会清除临时会话，请主动保存文件 | 对话、草稿、作品保存在应用支持目录 | 本地客户端功能不适用 |
 
 写实模式是独立的扩散推理，需先在模型中心安装。只需矢量创作时可以跳过这部分。所有模型均在本机推理，不会调用云端模型作为后备。各平台的推理引擎、量化和算力不同，结果和速度会有差异。
 

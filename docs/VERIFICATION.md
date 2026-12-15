@@ -4,15 +4,15 @@
 
 以下是 1.1 发行前的检查。客户端验收使用合成文件，数学使用公开试题。结果用于确认特定路径能运行，不能据此比较模型排名或保证所有设备的速度。
 
-| 范围 | 方法与结果 |
-| --- | --- |
-| [四种 Windows 包](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526689236) | Windows Server 2022 上构建，解压后逐一运行启动器自测。2B 内置包实测问答和读图。4B、9B、Studio 小型启动包运行安装前的工具、页面资源和渲染自测。初次构建 10 个核心测试、6 个安装测试通过。[含报告的最终构建](https://github.com/weyoung-open-lab/Nivra/actions/runs/49537486596)通过 14 项核心检查、7 项安装与配置检查和 3 项报告检查。 |
-| [4B 和 9B 推理](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 使用内嵌 Python 安装模型，核对权重和视觉投影的 SHA-256。两者都按要求返回 Nivra，均将合成红色图片识别为红色。9B 深思模式算出 23 × 17 = 391，未显示思考标签。该次 CPU 深思测试耗时约 5 分钟，日常对话建议先关闭深思。 |
-| [Windows Studio 端到端](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 4B 辅助翻译，CPU 出图 512 × 512、268 秒。独立英文输入生成 384 × 384、8 fps、40 帧 MP4，用时 1,324 秒，首尾帧不同。图中未清晰出现指定的红帆船，视频存在形变。[原图](../benchmarks/samples/windows-photo.png) · [5 秒原片](../benchmarks/samples/windows-sail.mp4) |
-| [离线模型分卷](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526064095) | 4B 两卷、9B 四卷，分别从上游文件拆分，随后只使用分卷还原两个完整文件，再次验证各自的 SHA-256 与上游一致。 |
-| [CUDA 运行时](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526868510) | 在 Windows 嵌入环境中校验、展开并导入 PyTorch 2.11.0+cu128、Stable Diffusion、AnimateDiff 管线，检查 FFmpeg 可用。该机器没有 CUDA 硬件，未实测 NVIDIA 加速、峰值显存和驱动兼容性。 |
-| 本机操作界面 | [Chrome 交互](../tests/browser.cjs) 和[离线导入流程](../tests/import_browser.py) 通过。测试用微型合成分卷操作实际回环接口，覆盖离线导入、型号切换、9B 深思开关和缺少写实组件时的安装提示。另验证了离线报告入口、内嵌图片、5 秒视频元数据、30 行数学答案、移动与桌面宽度。 |
-| 时间轴与放大 | [时间轴测试](../tests/test_timeline.py) 用轻量替身验证 5 至 10 秒逐档的帧数和重叠窗口权重。Real-ESRGAN CPU 路径在本地独立验证了 64 × 64 到 128 × 128 的 2× 放大。 |
+| 范围 | 方法与结果 | GPT-4o 参考 |
+| --- | --- | --- |
+| [四种 Windows 包](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526689236) | Windows Server 2022 上构建，解压后逐一运行启动器自测。2B 内置包实测问答和读图。4B、9B、Studio 小型启动包运行安装前的工具、页面资源和渲染自测。初次构建 10 个核心测试、6 个安装测试通过。[含报告的最终构建](https://github.com/weyoung-open-lab/Nivra/actions/runs/49537486596)通过 14 项核心检查、7 项安装与配置检查和 3 项报告检查。 | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| [4B 和 9B 推理](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 使用内嵌 Python 安装模型，核对权重和视觉投影的 SHA-256。两者都按要求返回 Nivra，均将合成红色图片识别为红色。9B 深思模式算出 23 × 17 = 391，未显示思考标签。该次 CPU 深思测试耗时约 5 分钟，日常对话建议先关闭深思。 | [支持图文输入](https://developers.openai.com/api/docs/models/gpt-4o)，未跑同题 |
+| [Windows Studio 端到端](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 4B 辅助翻译，CPU 出图 512 × 512、268 秒。独立英文输入生成 384 × 384、8 fps、40 帧 MP4，用时 1,324 秒，首尾帧不同。图中未清晰出现指定的红帆船，视频存在形变。[原图](../benchmarks/samples/windows-photo.png) · [5 秒原片](../benchmarks/samples/windows-sail.mp4) | 无同规格生成数据 |
+| [离线模型分卷](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526064095) | 4B 两卷、9B 四卷，分别从上游文件拆分，随后只使用分卷还原两个完整文件，再次验证各自的 SHA-256 与上游一致。 | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| [CUDA 运行时](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526868510) | 在 Windows 嵌入环境中校验、展开并导入 PyTorch 2.11.0+cu128、Stable Diffusion、AnimateDiff 管线，检查 FFmpeg 可用。该机器没有 CUDA 硬件，未实测 NVIDIA 加速、峰值显存和驱动兼容性。 | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| 本机操作界面 | [Chrome 交互](../tests/browser.cjs) 和[离线导入流程](../tests/import_browser.py) 通过。测试用微型合成分卷操作实际回环接口，覆盖离线导入、型号切换、9B 深思开关和缺少写实组件时的安装提示。另验证了离线报告入口、内嵌图片、5 秒视频元数据、30 行数学答案、移动与桌面宽度。 | 未测该界面 |
+| 时间轴与放大 | [时间轴测试](../tests/test_timeline.py) 用轻量替身验证 5 至 10 秒逐档的帧数和重叠窗口权重。Real-ESRGAN CPU 路径在本地独立验证了 64 × 64 到 128 × 128 的 2× 放大。 | 未测该流程 |
 
 ### 数学任务与超时
 
@@ -34,15 +34,15 @@ Windows 只在用户同意安装时拉取模型。客户端向回环地址传递
 
 以下记录对应首次公开发行，不代表通用能力排名或对每种设备的兼容保证。测试使用合成内容，未提交个人对话及业务文件。
 
-| 范围 | 方法 | 实测结果 |
-| --- | --- | --- |
-| Windows 引擎 | [Windows Server 2022 编译与 DLL 检查](https://github.com/weyoung-open-lab/Nivra/actions/runs/49517528802) | 静态 CPU 引擎编译成功，直接依赖仅列出 KERNEL32、ADVAPI32 与 WS2_32 |
-| Windows 离线包 | [解压、模型与启动器自测](https://github.com/weyoung-open-lab/Nivra/actions/runs/49519461831) | ZIP 解压后用内置 Python 运行测试，并通过 `Nivra.exe --self-test` 再执行一次。文本返回 Nivra，合成红色图片识别为 red |
-| 离线推理 | 在 Apple Silicon 上运行相同 2B GGUF、视觉投影和适配代码，使用原生架构的同版 llama-server，并用系统沙箱限制外连 | 问答、图片识别、本地工具、会话校验和渲染通过 |
-| 文件与工具 | [10 个自动化测试](../tests/test_core.py) | 四则运算、拒绝非法工具输入、文件边界、DOCX、PPTX、PDF、XLSX、长文定位、上下文与语法检查、拒绝危险 SVG 标签通过 |
-| 图像与动画 | 真实 2B 模型生成插画和帆船图层，使用 Windows 共用的渲染代码。通过独立解码器检查视频 | 导出 PNG 与 WebM。5 秒短片可解码为 640 × 640、24 fps、120 帧 |
-| 界面 | [Chrome 本机交互测试](../tests/browser.cjs)，使用独立测试会话 | 工具结果、安全文本渲染、切换模式、选择 10 秒、附件添加与移除通过。受测页面没有发出外部请求 |
-| Mac | 编译应用和读取器，核验签名，使用独立测试目录和已安装的模型环境运行自检 | 外连限制、模型文件、GPU、编码组件、计算器和 4B 普通问答通过 |
+| 范围 | 方法 | 实测结果 | GPT-4o 参考 |
+| --- | --- | --- | --- |
+| Windows 引擎 | [Windows Server 2022 编译与 DLL 检查](https://github.com/weyoung-open-lab/Nivra/actions/runs/49517528802) | 静态 CPU 引擎编译成功，直接依赖仅列出 KERNEL32、ADVAPI32 与 WS2_32 | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| Windows 离线包 | [解压、模型与启动器自测](https://github.com/weyoung-open-lab/Nivra/actions/runs/49519461831) | ZIP 解压后用内置 Python 运行测试，并通过 `Nivra.exe --self-test` 再执行一次。文本返回 Nivra，合成红色图片识别为 red | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
+| 离线推理 | 在 Apple Silicon 上运行相同 2B GGUF、视觉投影和适配代码，使用原生架构的同版 llama-server，并用系统沙箱限制外连 | 问答、图片识别、本地工具、会话校验和渲染通过 | [支持图文输入](https://developers.openai.com/api/docs/models/gpt-4o)，未跑同题 |
+| 文件与工具 | [10 个自动化测试](../tests/test_core.py) | 四则运算、拒绝非法工具输入、文件边界、DOCX、PPTX、PDF、XLSX、长文定位、上下文与语法检查、拒绝危险 SVG 标签通过 | 未跑同题 |
+| 图像与动画 | 真实 2B 模型生成插画和帆船图层，使用 Windows 共用的渲染代码。通过独立解码器检查视频 | 导出 PNG 与 WebM。5 秒短片可解码为 640 × 640、24 fps、120 帧 | 无同规格生成数据 |
+| 界面 | [Chrome 本机交互测试](../tests/browser.cjs)，使用独立测试会话 | 工具结果、安全文本渲染、切换模式、选择 10 秒、附件添加与移除通过。受测页面没有发出外部请求 | 本地功能不适用 |
+| Mac | 编译应用和读取器，核验签名，使用独立测试目录和已安装的模型环境运行自检 | 外连限制、模型文件、GPU、编码组件、计算器和 4B 普通问答通过 | [在线 API](https://developers.openai.com/api/docs/models/gpt-4o)，不适用 |
 
 ## 尚未覆盖
 

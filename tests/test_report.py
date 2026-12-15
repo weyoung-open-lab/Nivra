@@ -29,6 +29,20 @@ class Content(HTMLParser):
                 self.internal.append(hashlib.sha256(base64.b64decode(v.split(',',1)[1],validate=True)).hexdigest())
 
 class Report(unittest.TestCase):
+    def test_historical_references(self):
+        for path in (base.parent/'README.md',base/'README.md',base.parent/'docs/VERIFICATION.md'):
+            tables=re.findall(r'(?:^\|.*\n)+',path.read_text(encoding='utf-8'),re.M)
+            self.assertTrue(tables)
+            for table in tables:
+                self.assertIn('GPT-4o',table)
+                self.assertEqual(len({line.count('|') for line in table.splitlines()}),1)
+        report=(base/'report.html').read_text(encoding='utf-8')
+        for table in re.findall(r'<table\b.*?</table>',report,re.S):
+            self.assertIn('GPT-4o',table)
+        for label in ('Claude 3 Opus','Gemini 1.5 Pro','HumanEval','未跑同题','无逐题记录','无同机数据'):
+            self.assertIn(label,report)
+        self.assertIn('GPT-4o 未跑同题',(base.parent/'windows/index.html').read_text(encoding='utf-8'))
+
     def test_examples(self):
         html=(base/'report.html').read_text(encoding='utf-8')
         self.assertNotIn('数据采集中',html)
