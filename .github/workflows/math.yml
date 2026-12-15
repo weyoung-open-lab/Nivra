@@ -1,0 +1,49 @@
+name: AIME 2024 · Windows default mode
+on:
+  push:
+    branches: ['windows-1.1']
+    paths: ['benchmarks/math_eval.py']
+  workflow_dispatch:
+    inputs:
+      engine_run:
+        type: string
+        required: true
+        default: '49517528802'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  collect:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [2B, 4B, 9B]
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.engine_run || '49517528802' }}
+          name: llama-win-x64
+          path: cache/engine
+      - shell: pwsh
+        run: |
+          ./scripts/portable.ps1 -Edition 4B
+          $root=Resolve-Path 'dist/test/Nivra'
+          & "$root/python/python.exe" -I -B -X utf8 benchmarks/math_eval.py "$root" ${{ matrix.model }} results
+          if ($LASTEXITCODE) {throw 'Failed to collect model answers'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: math-${{ matrix.model }}
+          path: results/*.json
+          retention-days: 2
+          if-no-files-found: warn
