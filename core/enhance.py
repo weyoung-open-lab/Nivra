@@ -3,7 +3,9 @@ from PIL import Image
 from torch.nn import functional as F
 @torch.inference_mode()
 def double(img,report):
- weights={k:v.to('mps',torch.float16) for k,v in torch.load('x2.pth',map_location='cpu',weights_only=True).items()}
+ state=torch.load('x2.pth',map_location='cpu',weights_only=True)
+ state=state.get('params_ema',state)
+ weights={k:v.to('mps',torch.float16) for k,v in state.items()}
  def conv(k,x,active=False):
   out=F.conv2d(x,weights[k+'.weight'],weights[k+'.bias'],padding=1)
   return F.leaky_relu(out,.2) if active else out

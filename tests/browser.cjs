@@ -1,0 +1,41 @@
+// Optional integration test. Start only the local bridge and feed its URL on stdin.
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const assert=require("node:assert/strict");
+(async()=>{
+  const url=fs.readFileSync(0,'utf8').trim();
+  assert.match(url,/^http:\/\/127\.0\.0\.1:\d+\/#[a-f0-9]{64}$/);
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:1250,height:800}});
+    const externals=[],errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.route('**/*',route=>{
+      const dest=route.request().url();
+      if(dest.startsWith(new URL(url).origin+'/'))return route.continue();
+      externals.push(new URL(dest).origin);
+      return route.abort();
+    });
+    await page.goto(url);
+    await page.waitForSelector('#welcome',{state:'visible'});
+    if(process.env.NIVRA_SNAPSHOT)await page.screenshot({path:process.env.NIVRA_SNAPSHOT});
+    await page.fill('textarea','/calc 128 * 7');
+    await page.press('textarea','Enter');
+    await page.waitForSelector('article.answer:has-text("896")');
+    await page.click('#new');
+    await page.fill('textarea','/json {"key":"<img src=x onerror=alert()>"}');
+    await page.click('#send');
+    await page.waitForSelector('article pre');
+    assert.equal(await page.locator('article img').count(),0);
+    await page.click('[data-mode=video]');
+    await page.selectOption('#seconds','10');
+    assert.equal(await page.inputValue('#seconds'),'10');
+    await page.click('[data-mode=chat]');
+    await page.setInputFiles('#input',{name:'example.txt',mimeType:'text/plain',buffer:Buffer.from('Nivra')});
+    await page.click('#files button');
+    assert.equal(await page.locator('#files button').count(),0);
+    await page.click('#about');await page.click('#close');
+    assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);
+    console.log('Desktop interface OK. No external page requests.');
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err.message);process.exitCode=1})
