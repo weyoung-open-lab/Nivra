@@ -1,0 +1,29 @@
+name: Build offline Windows engine
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/engine.yml', 'scripts/engine.ps1']
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ggml-org/llama.cpp
+          ref: 2dbf557c41a1969a54e1118c9db61c1617ad84b1
+          path: upstream
+          persist-credentials: false
+      - name: Build CPU backend and check DLL imports
+        shell: pwsh
+        run: ./scripts/engine.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llama-win-x64
+          path: engine/
+          if-no-files-found: error
