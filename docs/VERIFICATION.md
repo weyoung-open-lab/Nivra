@@ -6,13 +6,17 @@
 
 | 范围 | 方法与结果 |
 | --- | --- |
-| [四种 Windows 包](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526689236) | Windows Server 2022 上构建，解压后逐一运行启动器自测。2B 内置包实测问答和读图。4B、9B、Studio 小型启动包运行安装前的工具、页面资源和渲染自测。初次构建 10 个核心测试、6 个安装测试通过。加入混合图文、4 种图片格式和加密或空白 PDF 测试、整数回复上限与配置推荐后共 14 + 7 项。另有 3 项报告一致性检查。 |
+| [四种 Windows 包](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526689236) | Windows Server 2022 上构建，解压后逐一运行启动器自测。2B 内置包实测问答和读图。4B、9B、Studio 小型启动包运行安装前的工具、页面资源和渲染自测。初次构建 10 个核心测试、6 个安装测试通过。[含报告的最终构建](https://github.com/weyoung-open-lab/Nivra/actions/runs/49537486596)通过 14 项核心检查、7 项安装与配置检查和 3 项报告检查。 |
 | [4B 和 9B 推理](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 使用内嵌 Python 安装模型，核对权重和视觉投影的 SHA-256。两者都按要求返回 Nivra，均将合成红色图片识别为红色。9B 深思模式算出 23 × 17 = 391，未显示思考标签。该次 CPU 深思测试耗时约 5 分钟，日常对话建议先关闭深思。 |
 | [Windows Studio 端到端](https://github.com/weyoung-open-lab/Nivra/actions/runs/49525377659) | 4B 辅助翻译，CPU 出图 512 × 512、268 秒。独立英文输入生成 384 × 384、8 fps、40 帧 MP4，用时 1,324 秒，首尾帧不同。图中未清晰出现指定的红帆船，视频存在形变。[原图](../benchmarks/samples/windows-photo.png) · [5 秒原片](../benchmarks/samples/windows-sail.mp4) |
 | [离线模型分卷](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526064095) | 4B 两卷、9B 四卷，分别从上游文件拆分，随后只使用分卷还原两个完整文件，再次验证各自的 SHA-256 与上游一致。 |
 | [CUDA 运行时](https://github.com/weyoung-open-lab/Nivra/actions/runs/49526868510) | 在 Windows 嵌入环境中校验、展开并导入 PyTorch 2.11.0+cu128、Stable Diffusion、AnimateDiff 管线，检查 FFmpeg 可用。该机器没有 CUDA 硬件，未实测 NVIDIA 加速、峰值显存和驱动兼容性。 |
 | 本机操作界面 | [Chrome 交互](../tests/browser.cjs) 和[离线导入流程](../tests/import_browser.py) 通过。测试用微型合成分卷操作实际回环接口，覆盖离线导入、型号切换、9B 深思开关和缺少写实组件时的安装提示。另验证了离线报告入口、内嵌图片、5 秒视频元数据、30 行数学答案、移动与桌面宽度。 |
 | 时间轴与放大 | [时间轴测试](../tests/test_timeline.py) 用轻量替身验证 5 至 10 秒逐档的帧数和重叠窗口权重。Real-ESRGAN CPU 路径在本地独立验证了 64 × 64 到 128 × 128 的 2× 放大。 |
+
+### 数学任务与超时
+
+[调整前的 9B 作业](https://github.com/weyoung-open-lab/Nivra/actions/runs/49528927036)在 60 分钟后中止，已归档 [8 道部分记录](../benchmarks/before-cap-9B-partial.csv)。发行版针对明确要求只输出单个整数的日常对话限制输出长度，用[新版测试](https://github.com/weyoung-open-lab/Nivra/actions/runs/49534614112)重跑三档各 30 题。9B 按卷运行，其他条件详见[测试报告](../benchmarks/README.md)。额外的两道深思检查单列，未混入总分。
 
 ### 如何看待离线验证
 

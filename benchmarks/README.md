@@ -56,7 +56,7 @@ OpenAI 在 [2024 年的报告](https://openai.com/index/learning-to-reason-with-
 | 2B | 0 / 30 | 0 / 30 | 1836.9 秒 | 225.3 秒 | 214.0 秒 | 12.4 秒 |
 | 4B | 0 / 30 | 0 / 30 | 514.5 秒 | 428.4 秒 | 29.0 秒 | 24.5 秒 |
 
-调整前的 9B 任务在本报告封版时还没有完整记录，未列入前后对照。本版 9B 已完成两卷共 30 题。 [调整前的完整记录](before-cap.csv) · [初测任务](https://github.com/weyoung-open-lab/Nivra/actions/runs/49528927036)
+调整前的 9B 作业触及 60 分钟时限，留下 [8 道部分记录](before-cap-9B-partial.csv)，其中一题耗时 1,695.4 秒。其余 22 题没有结果。该轮不计整卷成绩，也不用于速度排名。调整后 9B 两卷 30 题均已完成。 [调整前的完整记录](before-cap.csv) · [初测任务](https://github.com/weyoung-open-lab/Nivra/actions/runs/49528927036)
 
 ### 开启 9B 深思的单独检查
 
