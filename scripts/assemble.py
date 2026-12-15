@@ -5,9 +5,6 @@ repo=P(__file__).resolve().parents[1]
 cache=P(os.environ.get('NIVRA_CACHE',repo/'cache')).resolve()
 dist=repo/'dist'
 app=dist/'Nivra'
-hf='https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/'
-models={'Qwen3.5-2B-Q4_K_M.gguf':'aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223',
-        'mmproj-F16.gguf':'7035e9cb8d7c6a9681d07eef9a364783e86ea4cd73faab2eabb4f43a101830c7'}
 def digest(file):
     h=hashlib.sha256()
     with file.open('rb') as f:
@@ -31,7 +28,8 @@ def copy(src,dst):
     shutil.copyfile(src,target)
 def assemble():
     if app.exists(): raise FileExistsError('Build into a clean dist/Nivra directory')
-    for name in ['NOTICE','LICENSE','THIRD_PARTY.md','assets/nivra.png',
+    for name in ['windows/packs.py','windows/catalog.json','windows/render_win.py',
+                 'core/engine2.py','core/engine4.py','core/longfilm.py','core/enhance.py','NOTICE','LICENSE','THIRD_PARTY.md','assets/nivra.png',
                  'windows/app.py','windows/inference.py','windows/smoke.py','windows/webm.py',
                  'windows/app.js','windows/index.html','windows/style.css',
                  'core/coder41.py','core/localtools4.py','core/vector.py','core/readparts41.py']:
@@ -53,12 +51,19 @@ def assemble():
         hashes.remove(h)
         with zipfile.ZipFile(wheel) as z:z.extractall(app/'python/Lib/site-packages')
     if hashes: raise ValueError('missing or altered Python wheel')
-    for name,h in models.items():
-        copy(get('models/'+name,hf+name+'?download=true',h),'models/'+name)
     print('Portable directory ready',flush=True)
-def pack():
-    output=dist/'Nivra-1.0.0-Windows-x64-Offline.zip'
+
+def pack(edition):
+    if edition not in ('2B-Offline','4B','9B','Studio'):raise ValueError(edition)
+    output=dist/f'Nivra-1.1.0-Windows-x64-{edition}.zip'
+    entries={}
+    if edition=='2B-Offline':
+        import json
+        for name,url,h,size in json.loads((repo/'windows/catalog.json').read_text(encoding='utf-8'))['2B']:
+            entries['Nivra/models/2B/'+name]=get('models/'+name,url,h)
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+        z.writestr('Nivra/windows/edition.txt',edition)
+        for dest,model in entries.items():z.write(model,dest,compress_type=zipfile.ZIP_STORED)
         for f in sorted(app.rglob('*')):
             if not f.is_file() or '__pycache__' in f.parts or f.name=='.DS_Store':continue
             if f.suffix in ('.log','.pyc') or f.is_symlink():raise ValueError(f.name)
@@ -66,5 +71,5 @@ def pack():
     if output.stat().st_size>=2**31:raise ValueError('Exceeds GitHub release file size limit')
     print(output.name,output.stat().st_size,digest(output),flush=True)
 if __name__=='__main__':
-    if '--pack' in sys.argv: pack()
+    if '--pack' in sys.argv: pack(sys.argv[2])
     else: assemble()

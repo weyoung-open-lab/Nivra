@@ -1,3 +1,4 @@
+param([ValidateSet('2B-Offline','4B','9B','Studio')] [string]$Edition='4B')
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force cache/wheels | Out-Null
 python -m pip download --only-binary=:all: --platform win_amd64 --python-version 312 --implementation cp --abi cp312 --require-hashes --no-deps -r windows/requirements.txt -d cache/wheels
@@ -14,9 +15,9 @@ if ($LASTEXITCODE) { throw 'Launcher build failed' }
 Pop-Location
 python scripts/assemble.py
 if ($LASTEXITCODE) { throw 'Assembly failed' }
-python scripts/assemble.py --pack
+python scripts/assemble.py --pack $Edition
 if ($LASTEXITCODE) { throw 'Packaging failed' }
-$archive = 'dist/Nivra-1.0.0-Windows-x64-Offline.zip'
+$archive = "dist/Nivra-1.1.0-Windows-x64-$Edition.zip"
 Get-FileHash $archive
 # Validate only the unpacked release with no machine Python or global site packages.
 Expand-Archive -LiteralPath $archive -DestinationPath 'dist/test'

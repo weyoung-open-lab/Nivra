@@ -6,7 +6,7 @@ from PIL import Image, features
 from app import Desktop
 from inference import Session, ROOT
 
-def run(home=ROOT, full=True):
+def run(home=ROOT, full=True, model="2B"):
     assert features.check('webp')
     import resvg_py, openpyxl, olefile, xlrd, pypdf, defusedxml
     events=[]
@@ -47,7 +47,7 @@ def run(home=ROOT, full=True):
     if not full:return
     def answer(**payload):
         events.clear()
-        job.run(payload)
+        job.run(dict(payload,model=model))
         return ''.join(e.get('token','') for e in events).strip()
     out=answer(prompt='Reply with the single word Nivra.')
     print('Text model:',out[:100],flush=True)
@@ -61,4 +61,7 @@ def run(home=ROOT, full=True):
     assert 'red' in out.lower() or '红' in out,out[:100]
 
 if __name__=='__main__':
-    run(full='--quick' not in sys.argv)
+    import packs
+    installed=packs.inventory(ROOT)['installed']
+    run(full='--quick' not in sys.argv and bool(set(installed)&set(packs.MODELS)),
+        model=next((k for k in packs.MODELS if k in installed),'2B'))

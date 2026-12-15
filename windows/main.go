@@ -12,7 +12,7 @@ import (
 
 func alert(s string) {
 	msg, _ := syscall.UTF16PtrFromString(s)
-	title, _ := syscall.UTF16PtrFromString("Nivra 1.0 · WE YOUNG")
+	title, _ := syscall.UTF16PtrFromString("Nivra 1.1 · WE YOUNG")
 	syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(msg)), uintptr(unsafe.Pointer(title)), 16)
 }
 func main() {
@@ -22,7 +22,7 @@ func main() {
 		os.Exit(1)
 	}
 	root := filepath.Dir(exe)
-	for _, f := range []string{"python/python.exe", "windows/app.py", "engine/llama-server.exe", "models/Qwen3.5-2B-Q4_K_M.gguf", "models/mmproj-F16.gguf"} {
+	for _, f := range []string{"python/python.exe", "windows/app.py", "engine/llama-server.exe", "windows/catalog.json", "windows/render_win.py"} {
 		if info, err := os.Stat(filepath.Join(root, f)); err != nil || info.Size() == 0 {
 			alert("缺少 " + f + "。请把整个 ZIP 解压到本地目录后启动 Nivra.exe。")
 			os.Exit(1)

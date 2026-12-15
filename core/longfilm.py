@@ -1,7 +1,7 @@
 import math,time,torch
 @torch.inference_mode()
-def render(pipe,prompt,seed,w,h,n,say):
- device=torch.device('mps')
+def render(pipe,prompt,seed,w,h,n,say,device='mps'):
+ device=torch.device(device)
  rng=torch.Generator().manual_seed(seed)
  cond=pipe.encode_prompt(prompt,device,1,False)[0].repeat_interleave(16,dim=0)
  sch=pipe.scheduler
@@ -29,8 +29,10 @@ def render(pipe,prompt,seed,w,h,n,say):
    out[:,:,lo:lo+16]+=r.float()*weights
    norm[:,:,lo:lo+16]+=weights
    del r
-   torch.mps.synchronize();torch.mps.empty_cache()
-   time.sleep(.28)
+   if device.type=='mps':
+    torch.mps.synchronize();torch.mps.empty_cache()
+    time.sleep(.28)
+   elif device.type=='cuda':torch.cuda.synchronize()
   x=sch.step((out/norm).to(x.dtype),t,x,generator=rng).prev_sample
  frames=[]
  for i in range(0,n,4):
@@ -38,5 +40,5 @@ def render(pipe,prompt,seed,w,h,n,say):
   decoded=pipe.decode_latents(x[:,:,i:i+4],decode_chunk_size=1)
   frames.extend(pipe.video_processor.postprocess_video(video=decoded,output_type='pil')[0])
   del decoded
-  torch.mps.synchronize();torch.mps.empty_cache()
+  if device.type=='mps':torch.mps.synchronize();torch.mps.empty_cache()
  return frames

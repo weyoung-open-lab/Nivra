@@ -3,7 +3,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
 os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',PYTORCH_ENABLE_MPS_FALLBACK='1',OLLAMA_NOPRUNE='1',OLLAMA_NO_CLOUD='1',TOKENIZERS_PARALLELISM='false')
 from engine2 import ask,chat,say
-def media(d,path):
+def media(d,path,device='mps',say=say):
  import gc
  prompt=d['prompt'].strip()
  video=d['mode']==2
@@ -19,7 +19,10 @@ def media(d,path):
  import torch, numpy as np
  from diffusers import StableDiffusionPipeline,DPMSolverMultistepScheduler,AnimateDiffPipeline,MotionAdapter,EulerDiscreteScheduler
  from safetensors.torch import load_file
- dtype=torch.float16
+ dtype=torch.float32 if device=='cpu' else torch.float16
+ def clear():
+  if device=='mps':torch.mps.empty_cache()
+  elif device=='cuda':torch.cuda.empty_cache()
  ratio=d.get('ratio',0)
  sizes=([(448,448),(512,384),(384,512)] if high else [(384,384),(448,320),(320,448)]) if video else ([(576,576),(704,512),(512,704)] if high else [(512,512),(640,448),(448,640)])
  w,h=sizes[ratio]
@@ -48,25 +51,27 @@ def media(d,path):
    torch.mps.synchronize()
    if torch.mps.driver_allocated_memory()>4200*1024**2:torch.mps.empty_cache()
   for name,module in pipe.unet.named_modules():
-   if 'motion_modules' not in name:
+   if 'motion_modules' not in name and device=='mps':
     if isinstance(module,Attention) and name.endswith('attn1'):module.set_attention_slice(2)
     if hasattr(module,'set_chunk_feed_forward'):module.set_chunk_feed_forward(chunk_size=4,dim=0)
-   if type(module).__name__ in ('Transformer2DModel','AnimateDiffTransformer3D','DownBlockMotion','CrossAttnDownBlockMotion','CrossAttnUpBlockMotion','UpBlockMotion'):
+   if device=='mps' and type(module).__name__ in ('Transformer2DModel','AnimateDiffTransformer3D','DownBlockMotion','CrossAttnDownBlockMotion','CrossAttnUpBlockMotion','UpBlockMotion'):
     module.register_forward_hook(flush)
   steps=4
  else:
   pipe.scheduler=DPMSolverMultistepScheduler.from_config(pipe.scheduler.config,algorithm_type='dpmsolver++',solver_type='midpoint',use_karras_sigmas=True)
   steps=26 if high else 16
-  pipe.enable_attention_slicing(4)
+  if device=='mps':pipe.enable_attention_slicing(4)
   pipe.enable_vae_slicing()
  pipe.set_progress_bar_config(disable=True)
  torch.set_grad_enabled(False)
- pipe.to('mps')
- gc.collect();torch.mps.empty_cache()
+ if device=='cuda' and torch.cuda.get_device_properties(0).total_memory<10*1024**3:
+  pipe.enable_model_cpu_offload(gpu_id=0)
+ else:pipe.to(device)
+ gc.collect();clear()
  def progress(p,i,t,kw):
-  if video:
+  if video and device=='mps':
    torch.mps.synchronize()
-   torch.mps.empty_cache()
+   clear()
   say(status=f'正在生成 · {i+1} / {steps} 步' if i+1<steps else '正在解码…')
   return kw
  say(status=f'正在生成 · 0 / {steps} 步')
@@ -78,7 +83,7 @@ def media(d,path):
   n=seconds*8
   attempts=1 if fixed or seconds>2 else 2
   for attempt in range(attempts):
-   frames=render(pipe,prompt,seed,w,h,n,say) if n>16 else pipe(**opts,generator=torch.Generator().manual_seed(seed),num_frames=16,guidance_scale=1.,decode_chunk_size=1).frames[0]
+   frames=render(pipe,prompt,seed,w,h,n,say,device) if n>16 else pipe(**opts,generator=torch.Generator().manual_seed(seed),num_frames=16,guidance_scale=1.,decode_chunk_size=1).frames[0]
    a=np.array(frames)
    clip=((a<6)|(a>249)).mean()
    change=np.mean([np.abs(l.astype(np.int16)-r).mean() for l,r in zip(a,a[1:])])
@@ -86,7 +91,7 @@ def media(d,path):
    if attempt+1==attempts:raise RuntimeError('检测到严重闪烁或异常色块，未导出。请更换种子或使用精细模式。')
    seed=random.randrange(2**32)
    say(status='检测到异常帧，正在换种子重试…')
-   torch.mps.empty_cache()
+   clear()
   say(status='编码 MP4…')
   tmp=path.with_suffix('.partial.mp4')
   writer=ff.write_frames(str(tmp),(w,h),fps=8,codec='libx264',pix_fmt_out='yuv420p',quality=9)
@@ -103,9 +108,9 @@ def media(d,path):
   img=pipe(**opts,generator=torch.Generator().manual_seed(seed),guidance_scale=6.5,negative_prompt=neg).images[0]
   if high:
    del pipe
-   gc.collect();torch.mps.empty_cache()
+   gc.collect();clear()
    from enhance import double
-   img=double(img,say)
+   img=double(img,say,device)
   if np.asarray(img).std()<2:raise ValueError('输出近乎纯色，请更换种子重试')
   img.save(path)
  return f'{prompt}\nDreamShaper 8 | {w} × {h} | {steps} steps | seed {seed}\n'+(f'AnimateDiff Lightning · {n} frames · {seconds}s' if video else 'Real-ESRGAN ×2' if high else 'PNG')

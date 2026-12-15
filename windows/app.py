@@ -1,4 +1,5 @@
 """Nivra desktop bridge. All state is per launch. No remote services."""
+import packs
 import hmac, json, os, secrets, subprocess, sys, threading, time, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -27,7 +28,7 @@ class Desktop(ThreadingHTTPServer):
 
     def loop(self):
         try:
-            while not self.quitting and time.monotonic()-self.last < 100:
+            while not self.quitting and time.monotonic()-self.last < (600 if self.job else 100):
                 self.handle_request()
         finally:
             self.stop_job()
@@ -60,9 +61,17 @@ class Handler(BaseHTTPRequestHandler):
         if (self.headers.get('Host')!=s.host or self.headers.get('Origin')!=s.origin
               or not hmac.compare_digest(self.headers.get('X-Nivra','').encode(),s.key.encode())):
             return self.send_error(403)
-        if self.path not in ('/ping','/quit','/stop','/run'): return self.send_error(404)
+        if self.path not in ('/ping','/quit','/stop','/run','/inventory','/install'): return self.send_error(404)
         s.last = time.monotonic()
-        if self.path != '/run':
+        if self.path=='/inventory':
+            raw=json.dumps(packs.inventory(ROOT)).encode()
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Content-Length',str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        if self.path not in ('/run','/install'):
             if self.path=='/quit': s.quitting=True
             if self.path!='/ping': s.stop_job()
             self.send_response(204)
@@ -70,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         try: n = int(self.headers.get('Content-Length',0))
         except ValueError: n = 0
-        if not (0 < n <= 130*1024**2): return self.send_error(413)
+        if not (0 < n <= (4096 if self.path=='/install' else 130*1024**2)): return self.send_error(413)
         if not s.lock.acquire(False): return self.send_error(409)
         def emit(**obj):
             self.wfile.write((json.dumps(obj,ensure_ascii=False)+'\n').encode())
@@ -82,10 +91,13 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(60)
             s.job = Session(emit)
             try:
-                s.job.run(json.loads(self.rfile.read(n)))
+                data=json.loads(self.rfile.read(n))
+                if self.path=='/install':packs.install(s.job,data)
+                else:s.job.run(data)
                 emit(done=True)
             except Exception as e:
                 reason = str(e)[:200] if isinstance(e,(reader.Problem,ValueError,RuntimeError)) else '处理失败，请检查附件、内存或简化问题'
+                if isinstance(e,PermissionError):reason='没有写入权限，请完整解压至可写目录后重试'
                 emit(error='已停止' if s.job.stopped else reason)
         except OSError: pass
         finally:

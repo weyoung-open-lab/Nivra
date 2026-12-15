@@ -147,11 +147,12 @@ def run(d,send=send,backend=None):
   if backend is None:
    from engine2 import ask,chat
   else:ask,chat=backend
-  if len(message)>8000:raise ValueError('本次输入较长，请缩短问题或减少附件。')
-  while hist and sum(len(m['content']) for m in hist)+len(message)>8500:hist=hist[2:];trimmed=True
+  capacity=14500 if backend and d.get('large_windows') else 8000
+  if len(message)>capacity:raise ValueError('本次输入较长，请缩短问题或减少附件。')
+  while hist and sum(len(m['content']) for m in hist)+len(message)>capacity+500:hist=hist[2:];trimmed=True
   pics=d.pop('pictures',[])
   if pics:
-   while hist and sum(len(m['content']) for m in hist)+len(message)+len(pics)*620>7400:hist=hist[2:];trimmed=True
+   while hist and sum(len(m['content']) for m in hist)+len(message)+len(pics)*620>capacity-600:hist=hist[2:];trimmed=True
   messages=chat(system,message,hist)
   if pics:messages[-1]['images']=pics
   send(status='正在用本机视觉模型读图…' if pics else '载入本地模型…')

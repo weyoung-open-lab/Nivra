@@ -1,0 +1,50 @@
+name: Windows model and diffusion tests
+on:
+  push:
+    branches: ['windows-1.1']
+    paths: ['.github/workflows/validate.yml', 'tests/installed.py', 'windows/*.py', 'windows/catalog.json', 'core/*.py', 'scripts/assemble.py']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [4B, 9B, Studio]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49517528802
+          name: llama-win-x64
+          path: cache/engine
+      - name: Assemble and unpack client
+        shell: pwsh
+        run: ./scripts/portable.ps1 -Edition ${{ matrix.edition }}
+      - name: Install chosen resources and run inference
+        shell: pwsh
+        env:
+          NIVRA_TEST: '1'
+          NIVRA_PREVIEW: ${{ github.workspace }}/preview
+        run: |
+          $root=Resolve-Path 'dist/test/Nivra'
+          & "$root/python/python.exe" -I -B -X utf8 tests/installed.py "$root" ${{ matrix.edition }}
+          if ($LASTEXITCODE) {throw 'Model test failed'}
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.edition == 'Studio'
+        with:
+          name: diffusion-samples
+          path: preview/
+          retention-days: 2
+          if-no-files-found: ignore
