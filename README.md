@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/nivra.png" width="92" alt="Nivra"></p>
 <h1 align="center">Nivra · WE YOUNG</h1>
 <p align="center"><b>随身携带的离线 AI 创作工作室</b><br>在本机读文档、写代码、画图、做短片。装好所需组件后，断网也能继续工作。</p>
-<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.1.0"><b>下载 Windows 1.1</b></a>　·　<a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.0.0"><b>下载 Mac 1.0</b></a>　·　<a href="#benchmarks">完整评测</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="THIRD_PARTY.md">许可</a></p>
+<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.1.0"><b>下载 Windows 1.1</b></a>　·　<a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.0.0"><b>下载 Mac 1.0</b></a>　·　<a href="#humaneval">HumanEval</a>　·　<a href="#benchmarks">完整评测</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="THIRD_PARTY.md">许可</a></p>
 
 Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、编程和读图，用 **DreamShaper 8** 与 **AnimateDiff Lightning** 生成图片和短片。[按电脑配置选包](#windows-11--按电脑配置选一个包) · [Mac 安装说明](#macos--apple-芯片)
 
@@ -9,7 +9,41 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 ## Benchmarks
 
-团队正在本地开展 Qwen3.5 推理调优。配置与实验记录保留在内部，下列成绩仍对应已发布的测试版本。
+### HumanEval
+
+Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后端各跑两轮，每轮 164 题，共 656 份首答。
+
+**原版 9B 通过 140 题（85.4%），比初代 Opus 的公开值高 0.5 个百分点，比 11 月版和首发版 GPT-4o 分别低 4.8 和 5.6 个百分点。调整后两个档位的中位用时都缩短了，但各少通过 12 题。客户端保留原权重。**
+
+| Nivra · Mac | 通过 | 通过率 | 对初代 Opus | 对 GPT-4o 11 月版 | 对 GPT-4o 首发版 | 耗时中位数 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4B · 调整前 | 132 / 164 | 80.5% | -4.4 | -9.7 | -10.5 | 29.6 秒 |
+| 4B · 调整后 | 120 / 164 | 73.2% | -11.7 | -17.0 | -17.8 | 16.9 秒 |
+| 9B · 调整前 | 140 / 164 | 85.4% | +0.5 | -4.8 | -5.6 | 12.6 秒 |
+| 9B · 调整后 | 128 / 164 | 78.0% | -6.9 | -12.2 | -13.0 | 7.3 秒 |
+
+初代 Claude 3 Opus 为 84.9%，GPT-4o 2024-11-20 为 90.2%，首发 GPT-4o 2024-05-13 为 91.0%。数据来自 [OpenAI Simple Evals 汇总表](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md)。差值单位为百分点，按表中一位小数计算。在线模型仅引用历史成绩，未在本机同条件重测。
+
+这是本机工程版的单函数编程测试。公开安装包、完整 Agent、图片和视频能力都不在本次结论范围内。候选权重和训练配置仅在本地保留。
+
+[技术报告与逐题变化](benchmarks/humaneval.md) · [164 题 × 4 轮记录](benchmarks/humaneval.csv) · [下载离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-HumanEval-164-Report.html)
+
+### 修复预演
+
+团队为 Nivra 开发了「修复预演」。它会先在断网副本里试验小改动，核对原有测试，再把可用方案放到差异预览中。如果两种改法都通过，客户端会尝试用一个具体输入展示行为差异。用户选定并确认后才会写入。
+
+| 本机流程 | 验证通过 | 项目中位用时 | 8 个项目总用时 |
+| --- | ---: | ---: | ---: |
+| 4.2 · 4B 模型修复 | 7 / 8 | 12.40 秒 | 115.18 秒 |
+| 4.3 · 仅预演 | 6 / 8 | 0.42 秒 | 3.29 秒 |
+| 4.3 · 预演后按需调用 4B | 7 / 8 | 0.28 秒 | 46.48 秒 |
+| GPT-4o | 未跑同题 | 无同机数据 | 无同机数据 |
+
+在这 8 个自编项目中，旧版和新组合流程均通过 7 个。总耗时从 115.18 秒降到 46.48 秒，减少 59.6%。其中 6 个项目仅靠预演完成，金额单位转换需要模型接手，两种完整流程都没修好字段解析。 [逐项目数据](benchmarks/repair.csv) · [评测方法](benchmarks/humaneval.md#修复预演)
+
+本组为 Mac 4.3 工程版的专项测试，未计入 HumanEval。样本量小，耗时变化只适用于本轮项目。
+
+### Windows 1.1
 
 **2026 年 12 月 15 日 · Windows 1.1**　同一组 5 道 Python 题、44 个固定用例、30 道 AIME 2024 数学题。每题新建会话，关闭深思，只评首次回答。计时包含启动和载入模型，排除下载时间。
 
@@ -24,18 +58,18 @@ Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、�
 
 **与旧版 GPT-4o 的差距**　要求直接给出整数时，Windows 三档在 AIME 2024 上都是 **0 / 30**，低于 OpenAI 公布的 [12%](https://openai.com/index/learning-to-reason-with-llms/) 和 [13.1%](https://openai.com/index/gpt-4-1/)。9B 开启深思后，两卷首题都由错转对。只复测了两题，无法估算深思模式的整卷成绩。
 
-[编程](#coding) · [数学与 GPT-4o](#aime-2024) · [鹈鹕骑车](#svg) · [写实创作](#samples) · [功能与离线验证](#verification) · [下载离线报告 · HTML](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-GPT-4o-Report.html)
+[编程](#coding) · [数学与 GPT-4o](#aime-2024) · [鹈鹕骑车](#svg) · [写实创作](#samples) · [功能与离线验证](#verification) · [下载 Windows 1.1 原始报告 · HTML](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-GPT-4o-Report.html)
 
 ### 在线模型历史参考
 
-| 基准 | Nivra 1.1 · Windows | GPT-4o · 2024-11-20 | Claude 3 Opus · 初代 | Gemini 1.5 Pro |
+| 基准 | Nivra · 各平台 | GPT-4o · 2024-11-20 | Claude 3 Opus · 初代 | Gemini 1.5 Pro |
 | --- | --- | --- | --- | --- |
-| HumanEval · Python | 未测 | 90.2% | 84.9% | 71.9% |
+| [HumanEval · Python](benchmarks/humaneval.md) | Mac 默认 4B 80.5% / 9B 85.4% · Windows 未测 | 90.2% | 84.9% | 71.9% |
 | MATH · 数学 | 未测 | 68.5% | 60.1% | 58.5% |
 | MMLU · 综合知识 | 未测 | 85.7% | 86.8% | 81.9% |
 | MGSM · 多语言数学 | 未测 | 90.3% | 90.7% | 88.7% |
 
-数值取自 OpenAI 的 [Simple Evals 汇总表](https://github.com/openai/simple-evals#readme)。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。
+在线模型数值取自 OpenAI 的 [Simple Evals 汇总表](https://github.com/openai/simple-evals#readme)。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。
 
 ### Coding
 

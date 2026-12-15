@@ -1,0 +1,9 @@
+task,description,legacy_passed,legacy_seconds,rehearsal_passed,rehearsal_seconds,hybrid_passed,hybrid_seconds
+shipping,包邮门槛,1,10.741,1,0.541,1,0.306
+stock,库存扣减,1,11.516,1,0.462,1,0.254
+cap,费用上限,1,11.698,1,0.373,1,0.214
+gates,权限条件,1,11.907,1,0.373,1,0.223
+page,页码范围,1,14.091,1,0.578,1,0.303
+ratio,整箱数量,1,12.892,1,0.491,1,0.260
+currency,金额单位,1,12.965,0,0.155,1,13.716
+text,字段解析,0,29.366,0,0.317,0,31.207
