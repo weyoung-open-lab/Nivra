@@ -10,6 +10,12 @@ import re, tempfile, packs
 import coder41, localtools4, readparts41 as reader
 from PIL import Image, ImageOps
 
+def integer_only(prompt):
+    """Apply a short output budget only to explicit requests for a single integer."""
+    if re.search(r'```|\b(?:python|javascript|typescript|function|algorithm|write code|return type)\b|写代码|函数|编程|代码块',prompt,re.I):
+        return False
+    return bool(re.search(r'\b(?:return|give|output|reply with|provide)\s+(?:only|just)\s+(?:(?:the|a|an)\s+)?(?:(?:final|single)\s+)?integer\b|(?:只|仅)(?:需|要)?(?:返回|输出|给出|回答)(?:一个|最终|最后的)?整数(?:答案)?(?=$|[\s。！,，?？])',prompt,re.I))
+
 def upload(item):
     name = str(item['name']).replace('\\','/').split('/')[-1][:180]
     ext = Path(name).suffix.lower()
@@ -95,6 +101,8 @@ class Session:
                 '--api-key',key,'--parallel','1','-c','24576' if self.model=='9B' else '12288','-t',str(max(1,min(4,(os.cpu_count() or 2)//2))),
                 '--jinja','--chat-template-kwargs',json.dumps({'enable_thinking':thinking})]
         if thinking:args += ['--reasoning-format','deepseek','--reasoning-budget','2048']
+        if stream and not thinking and not vision and getattr(self,'short_integer',False):
+            limit=min(limit,128)
         if vision: args += ['--mmproj',str(models/'mmproj-F16.gguf'),'--image-max-tokens','512']
         else: args += ['--no-mmproj']
         opts = {}
@@ -207,6 +215,7 @@ class Session:
         self.reason=payload.get('reason') is True
         self.limited=False
         prompt = str(payload['prompt']).strip()
+        self.short_integer=not payload.get('attachments') and integer_only(prompt)
         reader.require(0 < len(prompt) <= (14000 if self.model=='9B' else 8000), '请缩短问题或切换 9B')
         mode = payload.get('mode','chat')
         attached = payload.get('attachments',[])

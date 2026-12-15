@@ -20,6 +20,12 @@ def zipped(entries):
     return buf.getvalue()
 
 class CoreTests(unittest.TestCase):
+    def test_integer_budget(self):
+        from inference import integer_only
+        for question in ('Return only the final integer between 0 and 999.', '1 + 2 是多少？只返回整数。', 'Output just a single integer'):
+            self.assertTrue(integer_only(question))
+        for question in ('请写代码，只返回整数。','Write a function. Return only the final integer.', 'Return only integers', '仅输出整数数组','Output just a poem.'):
+            self.assertFalse(integer_only(question))
     def test_numeric(self):
         for prompt,value in [('/calc 0.1+0.2','0.3'),('（5＋3）×2','16'),('/calc 1/4','0.25')]:
             self.assertEqual(localtools4.dispatch({'prompt':prompt})[0],value)
@@ -77,6 +83,49 @@ class CoreTests(unittest.TestCase):
         s.ask=fake
         s.run({'prompt':'检查附件 Python','attachments':[attachment('x.txt',b'BLUE')]})
         self.assertIn('语法检查未通过',calls[-1]['check'])
+    def test_multiple_photos(self):
+        from PIL import Image
+        items=[]
+        for ext,fmt in [('jpg','JPEG'),('png','PNG'),('tiff','TIFF'),('webp','WEBP')]:
+            b=io.BytesIO()
+            Image.new('RGB',(960,240),'blue').save(b,fmt)
+            items.append(attachment('sample.'+ext,b.getvalue()))
+        d={'prompt':'查看所有图片','attachments':items}
+        reader.prepare(d,lambda **kw:None,upload,native)
+        self.assertEqual(len(d['pictures']),4)
+        for data in d['pictures']:
+            with Image.open(io.BytesIO(base64.b64decode(data))) as im:
+                self.assertEqual(im.size,(768,192))
+                self.assertGreater(im.getpixel((40,40))[2],230)
+        for attachments in (items+[items[0]],[attachment('damaged.jpg',b'no image')]):
+            with self.assertRaises(reader.Problem):
+                reader.prepare(dict(attachments=attachments),lambda **kw:None,upload,native)
+    def test_pdf_rejections(self):
+        from pypdf import PdfWriter
+        writer=PdfWriter()
+        writer.add_blank_page(width=200,height=100)
+        for encrypted in (False,True):
+            if encrypted:writer.encrypt('demo-only')
+            b=io.BytesIO()
+            writer.write(b)
+            with self.assertRaises(reader.Problem):
+                extract('sample.pdf',b.getvalue())
+    def test_offline_mixed_attachments(self):
+        from PIL import Image
+        b=io.BytesIO()
+        Image.new('RGB',(70,40),'green').save(b,'PNG')
+        items=[attachment('test.csv','name,score\nNivra,867'.encode()),attachment('test.png',b.getvalue())]
+        inspected=[]
+        job=Session(lambda **kw:None)
+        def fake(messages,stream):
+            msg=messages[-1]
+            self.assertEqual(len(msg['images']),1)
+            self.assertIn('867',msg['content'])
+            inspected.append(True)
+            return 'ok'
+        job.ask=fake
+        job.run(dict(prompt='比较文件',attachments=items))
+        self.assertEqual(inspected,[True])
     def test_svg(self):
         import vector
         with tempfile.TemporaryDirectory() as d:

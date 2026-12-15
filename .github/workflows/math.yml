@@ -1,5 +1,8 @@
 name: AIME 2024 · Windows default mode
 on:
+  push:
+    branches: ['windows-1.1']
+    paths: ['benchmarks/math_eval.py']
   workflow_dispatch:
     inputs:
       engine_run:
@@ -14,7 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [2B, 4B, 9B]
+        include:
+          - {model: '2B', split: ''}
+          - {model: '4B', split: ''}
+          - {model: '9B', split: 'split-I'}
+          - {model: '9B', split: 'split-II'}
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
@@ -35,12 +42,12 @@ jobs:
         run: |
           ./scripts/portable.ps1 -Edition 4B
           $root=Resolve-Path 'dist/test/Nivra'
-          & "$root/python/python.exe" -I -B -X utf8 benchmarks/math_eval.py "$root" ${{ matrix.model }} results
+          & "$root/python/python.exe" -I -B -X utf8 benchmarks/math_eval.py "$root" ${{ matrix.model }} results ${{ matrix.split }}
           if ($LASTEXITCODE) {throw 'Failed to collect model answers'}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: math-${{ matrix.model }}
+          name: bounded-${{ matrix.model }}${{ matrix.split }}
           path: results/*.json
           retention-days: 2
           if-no-files-found: warn

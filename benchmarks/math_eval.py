@@ -10,7 +10,13 @@ raw=json.loads(subprocess.check_output(['curl','-fsSL','--retry','4',url]))
 rows=sorted((r['row']['url'],r['row']['problem'],r['row']['answer']) for r in raw['rows'])
 assert len(rows)==30 and hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()=='0f94cbfa613ad81a4f054a88642463da7376c5e37e3b50342b28d344fdc49abc'
 probe=sys.argv[4] if len(sys.argv)>4 else None
-if probe:
+if probe and probe.startswith('split-'):
+    paper=probe[6:]
+    assert paper in ('I','II')
+    rows=[row for row in rows if f'/2024_AIME_{paper}_Problems/' in row[0]]
+    assert len(rows)==15
+    probe=None
+elif probe:
     assert model=='9B' and probe in ('I','II')
     rows=[row for row in rows if row[0].endswith(f'/2024_AIME_{probe}_Problems/Problem_1')]
     assert len(rows)==1
