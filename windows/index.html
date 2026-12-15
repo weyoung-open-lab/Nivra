@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivra · WE YOUNG</title><link rel="icon" href="/nivra.png"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<aside>
+  <div class="brand"><img src="/nivra.png" alt="">Nivra</div>
+  <button id="new"><b>＋</b> 新对话</button>
+  <nav aria-label="工作模式"><button data-mode="chat">对话与编程</button><button data-mode="image">生成插画</button><button data-mode="video">生成动画</button></nav>
+  <div class="label">本次会话</div><div id="recent"></div>
+  <footer><button id="about">关于 Nivra 1.0</button><button id="quit">退出应用</button></footer>
+</aside>
+<main>
+<header><button id="menu" aria-label="侧栏">☰</button><strong id="title">对话与编程</strong><span class="online">本机运行</span></header>
+<section id="scroll"><div id="messages"></div></section>
+<div id="writing">
+<div id="welcome"><img src="/nivra.png" alt=""><h1>今天想做点什么？</h1></div>
+<form><div id="files"></div>
+<textarea autofocus rows="3" maxlength="8000" aria-label="提示词" placeholder="输入问题，或拖入图片和文件…"></textarea>
+<div class="controls">
+<input type="file" id="input" hidden multiple accept=".txt,.py,.md,.csv,.ts,.json,.js,.html,.xml,.swift,.go,.java,.c,.cpp,.h,.css,.sql,.jpg,.jpeg,.png,.tif,.tiff,.webp,.pdf,.docx,.xlsx,.xls,.pptx,.ppt">
+<button type="button" id="attach" title="添加文件" aria-label="添加文件">＋</button>
+<span id="model">Qwen3.5 · 2B</span>
+<select id="seconds" aria-label="时长" hidden><option value="5">5 秒</option><option value="6">6 秒</option><option value="7">7 秒</option><option value="8">8 秒</option><option value="9">9 秒</option><option value="10">10 秒</option></select>
+<button id="send" title="发送" aria-label="发送">↑</button></div></form>
+<div id="status" role="status"></div><div id="hints"></div>
+</div>
+<div class="note">会话仅保留到刷新或退出 · 重要内容请及时保存</div>
+</main>
+<dialog><h2>Nivra 1.0</h2><p>WE YOUNG · Windows 离线版</p><p>使用 Qwen3.5-2B 和 llama.cpp 在本机完成问答、代码与读图。插画与短片来自模型设计的矢量图层，支持 PNG 和 WebM 导出。</p>
+<p>用 /calc 做四则运算，/json 校验并排版 JSON，/check 检查 Python 语法。按 Shift + Enter 换行。</p>
+<p>每次最多 8 个文件，其中图片最多 4 张。支持文字 PDF、DOCX、XLS(X)、PPT(X)、代码和文本。扫描件请作为图片上传。长文会摘选，重要结果请核对。</p>
+<p>杭州未泱纪元科技有限公司<br>四川永霜学术网络科技有限公司<br>宜宾永霜医学实验室有限公司</p>
+<button id="close">完成</button></dialog>
+</body></html>

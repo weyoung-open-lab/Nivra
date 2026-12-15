@@ -1,0 +1,68 @@
+name: Test and package Windows
+on:
+  workflow_dispatch:
+    inputs:
+      engine_run:
+        type: string
+        required: true
+        description: Successful run ID of engine.yml on main
+      upload_draft:
+        description: Upload verified ZIP to the existing v1.0.0 draft
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: read
+jobs:
+  portable:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Validate engine provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENGINE: ${{ inputs.engine_run }}
+        shell: pwsh
+        run: |
+          if ($env:ENGINE -notmatch '^\d+$') { throw 'Invalid run' }
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:ENGINE" | ConvertFrom-Json
+          if ($run.path -ne '.github/workflows/engine.yml' -or $run.head_branch -ne 'main' -or $run.conclusion -ne 'success' -or $run.event -notin @('push','workflow_dispatch')) { throw 'Invalid engine' }
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.engine_run }}
+          name: llama-win-x64
+          path: cache/engine
+      - shell: pwsh
+        run: ./scripts/portable.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-portable
+          path: dist/Nivra-1.0.0-Windows-x64-Offline.zip
+          retention-days: 2
+          compression-level: 0
+          if-no-files-found: error
+  attach:
+    needs: portable
+    if: inputs.upload_draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-portable
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v1.0.0 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          gh release upload v1.0.0 -R "$GITHUB_REPOSITORY" Nivra-1.0.0-Windows-x64-Offline.zip

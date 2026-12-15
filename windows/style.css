@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#faf9f6;--rail:#f1f0eb;--paper:#fff;--line:#e1e0d9;--fg:#292d2b;--muted:#696f6b;--brand:#12685f;--wash:#dfebe5;--code:#efeee9}
+body{margin:0;display:flex;height:100dvh;color:var(--fg);background:var(--bg);font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+button,select,textarea{font:inherit;color:inherit;background:transparent;border:0}
+button,select{cursor:pointer;border-radius:10px;padding:8px 12px}
+button:disabled{opacity:.55;cursor:default}
+button:hover,select:hover{background:var(--code)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--brand)}
+button{transition:background .16s}
+aside{background:var(--rail);width:238px;flex-shrink:0;display:flex;flex-direction:column;padding:17px 14px;border-right:1px solid var(--line);gap:10px}
+aside button{text-align:left;display:block;width:100%;font-size:14px}
+.brand{font:600 26px Georgia,serif;letter-spacing:-.7px;display:flex;align-items:center;gap:8px;padding:0 6px 14px}
+.brand img{width:37px}
+#new{border:1px solid var(--line);background:var(--paper);font-weight:500;box-shadow:0 1px 2px #122c2310}
+#new b{color:var(--brand);margin-right:5px}
+nav{display:grid;gap:4px;padding-block:6px}
+nav .active,#recent .active{color:var(--brand);background:var(--wash);font-weight:600}
+.label,footer,.note,#model{font-size:12px;color:var(--muted)}
+.label{padding:10px 12px 0}
+#recent{overflow:auto;flex:1}
+#recent button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{border-top:1px solid var(--line);padding-top:10px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;padding:12px 22px;gap:10px}
+#menu{font-size:16px}
+.online{font-size:12px;margin-left:auto;color:var(--brand)}
+.online:before{content:"";display:inline-block;width:7px;height:7px;background:#489d76;border-radius:50%;margin-right:7px}
+#scroll{flex:1;overflow:auto;scrollbar-gutter:stable both-edges}
+#writing,#messages{width:min(760px,93%);margin:0 auto}
+#messages{padding:15px 0}
+main.empty #scroll{display:none}
+main.empty #writing{margin:auto;overflow:auto;padding:16px}
+main:not(.empty) #welcome,main:not(.empty) #hints{display:none}
+#welcome{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:32px}
+#welcome img{width:53px}
+h1{font:500 clamp(23px,3vw,34px)/1.35 "Songti SC","SimSun",serif;margin:0}
+form{padding:16px 16px 12px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 18px #172f2210}
+form:focus-within{border-color:color-mix(in srgb,var(--brand) 44%,var(--line))}
+textarea{width:100%;outline:0;resize:vertical;min-height:62px;max-height:30vh;display:block;font-size:16px}
+.controls{display:flex;align-items:center;gap:10px;margin-top:8px}
+#attach,#send{font:24px/1 Arial;width:37px;height:37px;padding:0;border-radius:50%}
+#attach,#hints button,#files button{border:1px solid var(--line)}
+#send,#close{margin-left:auto;background:var(--brand);color:var(--paper)}
+#send:hover{filter:brightness(.92)}
+#files,#hints{display:flex;gap:7px;flex-wrap:wrap}
+#files button{font-size:12px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
+#hints{justify-content:center}
+#hints button,#status,.meta{font-size:13px;color:var(--muted)}
+#status{text-align:center;min-height:36px;padding:6px}
+.note{text-align:center;margin:0 0 12px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin-bottom:28px}
+.user{border-radius:18px;padding:10px 17px;background:var(--code);width:fit-content;max-width:88%;margin-left:auto}
+.answer:before{content:"Nivra";display:block;color:var(--brand);font:600 19px/2 Georgia}
+article img,article video{display:block;width:min(100%,520px);border-radius:14px;margin:12px 0}
+pre{background:var(--code);border-radius:12px;overflow:auto;margin:8px 0;padding:16px;white-space:pre;font:14px/1.6 Consolas,monospace}
+article button,article a{font-size:12px;color:var(--brand);text-decoration:none;padding:4px 8px}
+dialog{max-width:min(470px,94vw);border:1px solid var(--line);background:var(--paper);color:var(--fg);padding:26px;border-radius:18px;font-size:14px}
+dialog::backdrop{background:#121d1b55}
+body.fold aside{display:none}
+@media(max-width:740px){aside{display:none}body.fold aside{display:flex;width:182px}body.fold #welcome img{display:none}header{padding:8px}.online{display:none}.note{font-size:10px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#222624;--fg:#eeefea;--rail:#1b201e;--line:#424744;--paper:#2c312e;--muted:#aaaFAA;--brand:#88d0bb;--wash:#26463e;--code:#373c39}}
