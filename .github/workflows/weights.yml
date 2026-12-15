@@ -1,9 +1,6 @@
 name: Build offline model volumes
 on:
   workflow_dispatch:
-  push:
-    branches: ['windows-1.1']
-    paths: ['.github/workflows/weights.yml']
 permissions:
   contents: read
 jobs:

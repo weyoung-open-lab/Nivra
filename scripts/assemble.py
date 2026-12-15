@@ -28,7 +28,7 @@ def copy(src,dst):
     shutil.copyfile(src,target)
 def assemble():
     if app.exists(): raise FileExistsError('Build into a clean dist/Nivra directory')
-    for name in ['windows/packs.py','windows/catalog.json','windows/render_win.py',
+    for name in ['windows/volumes.py','windows/packs.py','windows/catalog.json','windows/render_win.py',
                  'core/engine2.py','core/engine4.py','core/longfilm.py','core/enhance.py','NOTICE','LICENSE','THIRD_PARTY.md','assets/nivra.png',
                  'windows/app.py','windows/inference.py','windows/smoke.py','windows/webm.py',
                  'windows/app.js','windows/index.html','windows/style.css',

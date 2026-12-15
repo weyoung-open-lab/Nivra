@@ -34,7 +34,8 @@ function openThread(t={mode:'chat',turns:[]}){
  $('main').classList.toggle('empty',!t.turns.length);
  $('h1').textContent=conf[0];input.placeholder=conf[1];input.value='';
  $('#attach').hidden=mode!=='chat';$('#seconds').hidden=mode!=='video';
- $('#model').textContent=mode==='chat'?'Qwen3.5 · 2B':mode==='video'?'矢量图层 · WebM':'矢量插画 · PNG';
+ $('#render').value=defaultRender;
+ refreshControls();
  $('#hints').replaceChildren(...conf[2].map((v,i)=>button(v,()=>{input.value=conf[3][i];input.focus()})));
  files=[];updateFiles();messages.replaceChildren();t.turns.forEach(render);recent();
  statusText('');input.focus();bottom();
@@ -44,7 +45,7 @@ function updateFiles(){
  $('#files').replaceChildren(...files.map((f,i)=>button('×  '+f.name,()=>{if(!busy){files.splice(i,1);updateFiles()}})));
 }
 function add(list){
- if(busy||current.mode!=='chat')return;
+ if(busy||current.mode!=='chat'||$('#center').open)return;
  const all=files.concat(Array.from(list));
  if(all.length>8||all.some(f=>!f.size||f.size>32*1024**2)||all.reduce((a,f)=>a+f.size,0)>96*1024**2)
   return statusText('最多 8 个非空附件，单个 32 MB，合计 96 MB');
@@ -73,7 +74,7 @@ function render(turn){
    if(movie){node.controls=true;node.loop=true}
    node.src=turn.media;
    const link=el('a',movie?'保存视频':'保存图片');
-   link.href=turn.media;link.download='Nivra-'+Date.now()+(movie?'.webm':'.png');a.append(node,link);
+   link.href=turn.media;link.download='Nivra-'+Date.now()+('.'+turn.format);a.append(node,link);
   }
   if(turn.note)a.append(el('div',turn.note,'meta'));
   if(turn.text){
@@ -85,6 +86,7 @@ function render(turn){
  messages.append(a);
 }
 function setBusy(on){
+ document.querySelectorAll('#manage, form select, form input').forEach(e=>e.disabled=on);
  busy=on;input.disabled=on;$('#attach').disabled=on;$('#seconds').disabled=on;
  $('#send').textContent=on?'■':'↑';$('#send').title=on?'停止':'发送';$('#send').ariaLabel=$('#send').title;
 }
@@ -93,6 +95,10 @@ $('form').onsubmit=async ev=>{
  if(busy){await post('stop').catch(()=>{});return}
  const prompt=input.value.trim()||(files.length?'请分析附件并概括要点。':'');
  if(!prompt)return input.focus();
+ if(!$('#model').value&&(!/^\/(calc|json|check)\b/.test(prompt)||files.length||current.mode!=='chat'))return center();
+ if(current.mode!=='chat'&&$('#render').value==='diffusion'&&(!info?.engines.length||!installed(current.mode==='video'?'video':'photo'))){
+  await center();$('#extra').value=current.mode==='video'?'video':'photo';updateCenter();return;
+ }
  setBusy(true);statusText('正在准备…');
  const t=current,answer={role:'assistant',text:''},history=t.turns.filter(x=>x.text&&!x.error).slice(-10).map(x=>({role:x.role,content:x.text}));
  const question={role:'user',text:prompt,names:files.map(x=>x.name).join(' · ')};
@@ -102,7 +108,9 @@ $('form').onsubmit=async ev=>{
  let done=false;
  try{
   const attachments=await Promise.all(files.map(read));
-  const resp=await post('run',JSON.stringify({prompt,mode:t.mode,history,attachments,seconds:Number($('#seconds').value)}));
+  const resp=await post('run',JSON.stringify({prompt,mode:t.mode,history,attachments,model:$('#model').value||'2B',
+   reason:$('#reason').checked,render:$('#render').value,device:$('#engine').value||'cpu',
+   seed:$('#seed').value,ratio:Number($('#ratio').value),quality:$('#quality').value==='high',seconds:Number($('#seconds').value)}));
   if(!resp.ok)throw Error(resp.status===409?'已有任务在运行':'请退出后重新打开 Nivra');
   input.value='';files=[];updateFiles();
   const stream=resp.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -121,7 +129,10 @@ $('form').onsubmit=async ev=>{
      live.textContent=answer.text;if(follow)bottom();
     }
     if(row.check)answer.note=row.check;
-    if(row.media){answer.kind=row.kind;answer.media='data:'+(row.kind==='video'?'video/webm':'image/png')+';base64,'+row.media}
+    if(row.media){
+     answer.kind=row.kind;answer.format=row.format||(row.kind==='video'?'webm':'png');
+     answer.media='data:'+(row.kind==='video'?'video/'+answer.format:'image/png')+';base64,'+row.media;
+    }
     if(row.done)done=true;
    }
   }
@@ -146,6 +157,161 @@ $('#quit').onclick=async()=>{
  await post('quit').catch(()=>{});sessionStorage.removeItem('nivra');
  document.body.replaceChildren(el('main','Nivra 已退出，可以关闭此窗口。'));window.close();
 };
-openThread();
+let info=null,installing=false,defaultRender='vector',selectedDevice='cpu';
+const installed=k=>info?.installed.includes(k);
+const chosen=()=>document.querySelector('input[name=plan]:checked').value;
+const gb=n=>(n/1e9).toFixed(2)+' GB';
+const modelList=()=>['2B','4B','9B'].filter(installed);
+function refreshControls(){
+ if(!current)return;
+ const m=current.mode,chat=m==='chat',video=m==='video',large=$('#model').value==='9B';
+ $('#reasonBox').hidden=!chat||!large;
+ input.maxLength=large?14000:8000;
+ $('#render').hidden=chat;
+ const photo=!chat&&$('#render').value==='diffusion';
+ $('#fine').hidden=!photo;
+ $('#format').textContent=video?'MP4 · 8 fps':'PNG';
+ const base=modes[m];
+ $('h1').textContent=photo?(video?'想拍一段怎样的短片？':'想生成怎样的照片？'):base[0];
+ input.placeholder=photo?'描述主体、光线、环境和镜头…':base[1];
+ $('#engine').value=selectedDevice;
+}
+function chooseModel(model){
+ const list=modelList();
+ $('#model').replaceChildren(...list.map(m=>new Option('Qwen3.5 · '+m,m)));
+ if(!list.length)$('#model').append(new Option('选择模型',''));
+ if(list.includes(model))$('#model').value=model;
+ $('#engine').replaceChildren(...info.engines.map(k=>new Option(k==='cuda'?'NVIDIA':'CPU',k)));
+ if(!info.engines.includes(selectedDevice))selectedDevice=info.engines[0]||'cpu';
+ $('#render').value=defaultRender;
+ refreshControls();
+}
+function updateCenter(){
+ if(!info)return;
+ const k=chosen(),extra=$('#extra').value,device=$('#acceleration').value;
+ const studio=extra!=='none',video=extra==='video',cuda=device==='cuda',newEngine=studio&&!info.engines.includes(device);
+ const g=info.gpu;
+ $('#acceleration').disabled=!studio;
+ const local=info.local.includes(k)&&!installed(k)&&!studio;
+ let bytes=installed(k)?0:info.sizes[k];
+ if(studio&&!installed('photo'))bytes+=info.sizes.photo;
+ if(video&&!installed('video'))bytes+=info.sizes.video;
+ if(newEngine)bytes+=info.sizes.deps+info.sizes[device];
+ const needs=bytes+(newEngine?(cuda?7:1.5)*1024**3:0)+268435456;
+ const warnings=[];
+ if(info.ram&&info.ram<({'9B':22,'4B':11,'2B':6}[k])*1024**3)warnings.push('这档模型可能占用过多内存，建议选 '+info.suggested+'。');
+ if(studio){
+  if(cuda&&g.mb<(video?7800:5700))warnings.push('建议至少 '+(video?'8':'6')+' GB NVIDIA 显存。未识别到兼容显卡时请选择 CPU。');
+  if(!cuda)warnings.push('CPU 写实生成速度较慢，视频可能需要数十分钟。');
+  warnings.push('DreamShaper 8'+(video?' 和 AnimateDiff Lightning':'')+' 适用 CreativeML Open RAIL-M 限制。');
+ }
+ const enough=info.disk>=needs||!bytes;
+ if(!enough)warnings.push('空间不足，请选择更小的方案或换到空间充足的磁盘。');
+ $('#advice').textContent=warnings.join('\n');
+ $('#agree').hidden=!bytes||local;
+ $('#where').textContent=local?'已找到完整分卷。导入将校验本机文件，无需网络。':
+  info.local.includes(k)&&!installed(k)&&studio?'请先选“矢量创作”离线导入模型，再单独下载写实组件。':'资源保存在解压目录。安装时从上游下载，问答与附件只在本机处理。';
+ $('#install').dataset.local=local?'1':'0';
+ $('#quantity').textContent=local?'本地导入 '+gb(bytes):bytes?'预计下载 '+gb(bytes):'已安装 · 可直接使用';
+ $('#space').textContent=bytes?'建议至少预留 '+gb(needs):'可随时在输入框下方切换模型';
+ $('#install').textContent=local?'离线导入':bytes?'下载并安装':'使用所选方案';
+ $('#install').disabled=installing||!enough||Boolean(!local&&bytes&&!$('#consent').checked);
+ $('#install').dataset.online=bytes?'1':'0';
+}
+function configure(){
+ const g=info.gpu,ram=info.ram?Math.round(info.ram/1024**3)+' GB 内存':'未读取到内存';
+ $('#spec').textContent=ram+'　·　'+(g.name?g.name+' '+(g.mb/1024).toFixed(1)+' GB 显存':'未识别到 NVIDIA 独显')+
+  '　·　可用磁盘 '+gb(info.disk)+'\n'+(info.ram?'按内存建议 '+info.suggested+'。':'请按本机配置选择。')+' 可随时加装其他模型。';
+ for(const k of ['2B','4B','9B'])$('#size'+k).textContent=installed(k)?'✓ 已安装':info.local.includes(k)?'分卷已就绪':gb(info.sizes[k]);
+ const edition=info.edition;
+ const target=$('#model').value||({'2B-Offline':'2B','4B':'4B','9B':'9B'}[edition])||(info.suggested==='9B'?'9B':'4B');
+ document.querySelector('input[name=plan][value="'+target+'"]').checked=true;
+ $('#extra').value=installed('video')?'video':installed('photo')?'photo':edition==='Studio'?'video':'none';
+ $('#acceleration').value=info.engines.includes(selectedDevice)?selectedDevice:g.mb>=7800?'cuda':'cpu';
+ $('#consent').checked=false;
+ $('#feedback').textContent='';
+ updateCenter();
+}
+async function inventory(){
+ const resp=await post('inventory');
+ if(!resp.ok)throw Error('无法读取模型目录，请重新启动客户端');
+ info=await resp.json();
+}
+async function center(){
+ if(installing||busy)return;
+ try{
+  await inventory();
+  configure();$('#center').showModal();
+ }catch(e){statusText(e.message)}
+}
+async function readInstall(response){
+ if(!response.ok)throw Error(response.status===409?'已有安装或生成任务在运行':'安装请求失败');
+ let buffer='',done=false;
+ const stream=response.body.pipeThrough(new TextDecoderStream()).getReader();
+ while(true){
+  const piece=await stream.read();if(piece.done)break;
+  buffer+=piece.value;
+  let end;
+  while((end=buffer.indexOf('\n'))>=0){
+   const item=JSON.parse(buffer.slice(0,end));buffer=buffer.slice(end+1);
+   if(item.error)throw Error(item.error);
+   if(item.status)$('#feedback').textContent=item.status;
+   if(item.progress!=null)$('#download').value=item.progress;
+   if(item.done)done=true;
+  }
+ }
+ if(!done)throw Error('安装已中断，可重试续传');
+}
+$('#choices').onchange=e=>{
+ if(e.target.id!=='consent')$('#consent').checked=false;
+ updateCenter();
+};
+$('#center').oncancel=e=>{if(installing)e.preventDefault()};
+$('#leave').onclick=()=>$('#center').close();
+$('#manage').onclick=center;
+$('#cancel').onclick=async()=>{$('#feedback').textContent='正在停止…';await post('stop').catch(()=>{})};
+$('#install').onclick=async()=>{
+ if(installing||$('#install').disabled)return;
+ const options={local:$('#install').dataset.local==='1',model:chosen(),media:$('#extra').value,device:$('#acceleration').value,consent:$('#consent').checked};
+ installing=true;$('#choices').disabled=true;$('#leave').disabled=true;$('#install').disabled=true;
+ try{
+  if($('#install').dataset.online==='1'){
+   $('#download').value=0;$('#download').hidden=false;$('#cancel').hidden=false;
+   $('#feedback').textContent=options.local?'正在准备导入…':'开始准备下载…';
+   await readInstall(await post('install',JSON.stringify(options)));
+   await inventory();
+  }
+  selectedDevice=options.device;
+  defaultRender=options.media==='none'?'vector':'diffusion';
+  chooseModel(options.model);
+  $('#center').close();statusText('已选择 '+options.model+' · 可离线使用');
+ }catch(e){
+  $('#feedback').textContent=e.message;
+ }finally{
+  installing=false;$('#choices').disabled=false;$('#leave').disabled=false;
+  $('#download').hidden=true;$('#cancel').hidden=true;updateCenter();
+ }
+};
+$('#engine').onchange=()=>{selectedDevice=$('#engine').value};
+$('#model').onchange=refreshControls;
+$('#render').onchange=()=>{
+ defaultRender=$('#render').value;
+ refreshControls();
+ if(defaultRender==='diffusion'&&(!info?.engines.length||!installed(current.mode==='video'?'video':'photo'))){
+  center().then(()=>{$('#extra').value=current.mode==='video'?'video':'photo';updateCenter()});
+ }
+};
+async function initModels(){
+ try{
+  await inventory();
+  const pick=modelList().includes(info.edition)?info.edition:modelList().includes(info.suggested)?info.suggested:modelList()[0];
+  if(installed('photo')&&info.engines.length)defaultRender='diffusion';
+  if(info.engines.includes('cuda')&&info.gpu.mb>=7800)selectedDevice='cuda';
+  chooseModel(pick);
+  if(!pick){configure();$('#center').showModal()}
+ }catch(e){statusText(e.message)}
+}
+
+openThread();initModels();
 function ping(){post('ping').then(r=>{if(!r.ok)throw Error()}).catch(()=>statusText('服务已退出，请重新打开 Nivra.exe'))}
 ping();setInterval(ping,15000);

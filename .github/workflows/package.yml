@@ -7,7 +7,7 @@ on:
         required: true
         description: Successful run ID of engine.yml on main
       upload_draft:
-        description: Upload verified ZIP to the existing v1.0.0 draft
+        description: Upload verified ZIP to the existing v1.1.0 draft
         type: boolean
         default: false
 permissions:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   portable:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/windows-1.1'
     runs-on: windows-2022
     timeout-minutes: 50
     steps:
@@ -42,11 +42,27 @@ jobs:
           name: llama-win-x64
           path: cache/engine
       - shell: pwsh
-        run: ./scripts/portable.ps1
+        run: |
+          ./scripts/portable.ps1 -Edition '2B-Offline'
+          foreach ($edition in @('4B','9B','Studio')) {
+            python scripts/assemble.py --pack $edition
+            if ($LASTEXITCODE) {throw 'Failed to package preset'}
+            Expand-Archive -LiteralPath "dist/Nivra-1.1.0-Windows-x64-$edition.zip" -DestinationPath "dist/test-$edition"
+            $root = Resolve-Path "dist/test-$edition/Nivra"
+            if ((Get-Content "$root/windows/edition.txt") -ne $edition) {throw 'Edition mismatch'}
+            $proc=Start-Process "$root/Nivra.exe" -ArgumentList '--self-test' -Wait -PassThru
+            if ($proc.ExitCode -ne 0) {throw 'Launcher verification failed'}
+          }
+          $exe=Resolve-Path 'dist/test/Nivra/python/python.exe'
+          & $exe -I -B -X utf8 tests/test_packs.py
+          if ($LASTEXITCODE) { throw 'Pack tests failed' }
+          & $exe -I -B -X utf8 tests/test_core.py
+          if ($LASTEXITCODE) { throw 'Core tests failed' }
+          Get-ChildItem dist/*.zip | Get-FileHash | ForEach-Object {Write-Host "$($_.Hash) $($_.Path)"}
       - uses: actions/upload-artifact@v4
         with:
           name: tested-portable
-          path: dist/Nivra-1.0.0-Windows-x64-Offline.zip
+          path: dist/Nivra-1.1.0-Windows-x64-*.zip
           retention-days: 2
           compression-level: 0
           if-no-files-found: error
@@ -64,5 +80,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh release view v1.0.0 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
-          gh release upload v1.0.0 -R "$GITHUB_REPOSITORY" Nivra-1.0.0-Windows-x64-Offline.zip
+          test "$(gh release view v1.1.0 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          for archive in Nivra-1.1.0-Windows-x64-*.zip; do
+            sha256sum "$archive"
+            gh release upload v1.1.0 -R "$GITHUB_REPOSITORY" "$archive"
+          done

@@ -1,9 +1,16 @@
 name: Windows model and diffusion tests
 on:
-  push:
-    branches: ['windows-1.1']
-    paths: ['.github/workflows/validate.yml', 'tests/installed.py', 'windows/*.py', 'windows/catalog.json', 'core/*.py', 'scripts/assemble.py']
   workflow_dispatch:
+    inputs:
+      engine_run:
+        type: string
+        required: true
+        description: Run ID of a verified build of the Windows engine
+        default: '49517528802'
+      edition:
+        type: choice
+        options: [All, 4B, 9B, Studio]
+        default: All
 permissions:
   actions: read
   contents: read
@@ -14,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        edition: [4B, 9B, Studio]
+        edition: ${{ fromJSON(inputs.edition == 'All' && '["4B","9B","Studio"]' || format('["{0}"]', inputs.edition)) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +33,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49517528802
+          run-id: ${{ inputs.engine_run }}
           name: llama-win-x64
           path: cache/engine
       - name: Assemble and unpack client

@@ -1,4 +1,5 @@
 """Opt-in local model manager. Downloads can only use catalog entries."""
+import volumes
 import contextlib, ctypes, hashlib, http.client, json, os, shutil, subprocess, sys
 import time, zipfile
 from pathlib import Path
@@ -65,7 +66,7 @@ def inventory(home):
     preset=home/'windows/edition.txt'
     edition=preset.read_text(encoding='ascii').strip() if preset.exists() else '4B'
     recommended='9B' if ram>=22*GIB else '4B' if ram>=11*GIB else '2B'
-    return dict(edition=edition,ram=ram,available=free,gpu=graphics,disk=shutil.disk_usage(home).free,
+    return dict(local=[m for m in volumes.COUNTS if volumes.present(home,m)],edition=edition,ram=ram,available=free,gpu=graphics,disk=shutil.disk_usage(home).free,
         suggested=recommended,installed=[k for k in MODELS+('photo','video') if complete(home,k)],
         engines=[k for k in DEVICES if ready(home,k)],sizes={k:total(k) for k in CAT})
 
@@ -153,6 +154,11 @@ def install_lock(home):
 def install(session,options):
     home=session.home
     model,media,device=(options.get(k) for k in ('model','media','device'))
+    if options.get('local') is True:
+        if model not in volumes.COUNTS or media!='none':raise ValueError('离线分卷仅包含语言模型和读图组件')
+        if shutil.disk_usage(home).free < total(model)+256*1024**2:raise ValueError('可用磁盘空间不足')
+        with install_lock(home):
+            return volumes.restore(home,model,CAT[model],session)
     if options.get('consent') is not True:raise ValueError('请先确认下载和许可条款')
     groups,need_runtime=steps(home,model,media,device)
     def check():
