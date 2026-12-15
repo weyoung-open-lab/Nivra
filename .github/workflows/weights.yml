@@ -1,0 +1,33 @@
+name: Build offline model volumes
+on:
+  workflow_dispatch:
+  push:
+    branches: ['windows-1.1']
+    paths: ['.github/workflows/weights.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [4B, 9B]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/volumes.py ${{ matrix.model }}
+      - name: Attach verified volumes to the unpublished Windows draft
+        if: github.repository == 'weyoung-open-lab/Nivra' && github.ref == 'refs/heads/windows-1.1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v1.1.0 --json isDraft --jq .isDraft)" = true
+          for archive in dist/${{ matrix.model }}/*.zip; do
+            sha256sum "$archive"
+            gh release upload v1.1.0 "$archive"
+          done
