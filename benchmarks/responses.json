@@ -1,0 +1,305 @@
+{
+  "2B": [
+    {
+      "model": "2B",
+      "id": "merge_intervals",
+      "label": "区间合并修复",
+      "seconds": 21.7,
+      "correct": 3,
+      "count": 10,
+      "cases": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nimport math\n\ndef merge_intervals(xs):\n    if not xs:\n        return []\n    \n    # 初始化排序后的区间列表\n    merged = []\n    for i in range(len(xs)):\n        current_start = xs[i][0]\n        current_end = xs[i][1]\n        \n        for j in range(i + 1, len(xs)):\n            next_start = xs[j][0]\n            next_end = xs[j][1]\n            \n            # 检查是否相交或首尾接触\n            if next_start <= current_end:\n                # 更新当前区间的右端点\n                if next_end > current_end:\n                    current_end = next_end\n            else:\n                # 区间结束，保存当前区间\n                merged.append((current_start, current_end))\n                current_start = next_start\n                current_end = next_end\n                # 如果当前区间为空（例如 next_start > current_end），则跳过\n                if current_start > current_end:\n                    continue\n        \n        # 处理最后一个区间\n        if current_start <= current_end:\n            merged.append((current_start, current_end))\n    \n    # 按起点升序排列\n    merged.sort(key=lambda x: x[0])\n    \n    return merged\n```"
+    },
+    {
+      "model": "2B",
+      "id": "latest",
+      "label": "稳定去重",
+      "seconds": 166.9,
+      "correct": 0,
+      "count": 6,
+      "cases": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Dict, Any\n\ndef latest(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:\n    \"\"\"\n    实现 latest(rows) 函数。\n    每行是含 id 和整数 t 的字典。\n    按 id 首次出现顺序，每个 id 只保留 t 最大的整行；若 t 相同保留最后出现的行。\n    返回列表。不可修改输入。\n    仅返回一个带 python 标识的代码块，包含完整函数和所需标准库导入。\n    不写示例。\n    \"\"\"\n    # 使用字典存储每个 id 对应的 t 值，默认值为 None\n    # 因为字典在 Python 3.7+ 中保持插入顺序，首次出现即插入，更新时覆盖\n    # 但题目要求 t 相同保留最后出现的行，所以我们需要在更新时判断\n    # 实际上，如果我们按 id 遍历，并维护一个字典，当遇到新 id 时插入，\n    # 当遇到旧 id 时，如果 t 更大则更新，否则忽略。\n    # 但题目说“若 t 相同保留最后出现的行”，这意味着我们需要知道顺序。\n    # 由于是“首次出现顺序”，我们可以按 id 排序，或者在遍历时处理。\n    # 更简单的方法：遍历所有行，按 id 分组，对每组取 t 最大的（若 t 相同取最后一个）。\n    # 但为了保持“首次出现顺序”的语义，我们实际上是按 id 排序后的顺序处理。\n    # 然而，题目没有明确说输入中 id 是排序的，所以我们需要按 id 排序。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“每个 id 只保留 t 最大的整行；若 t 相同保留最后出现的行”。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但题目说“按 id 首次出现顺序”，这暗示我们按 id 排序后处理。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n    # 但等等，如果按 id 排序，那么“首次出现顺序”就是排序后的顺序。\n    # 所以，我们按 id 排序，然后对每个 id 取 t 最大的。\n   "
+    },
+    {
+      "model": "2B",
+      "id": "unique_span",
+      "label": "中文字符串窗口",
+      "seconds": 166.0,
+      "correct": 0,
+      "count": 10,
+      "cases": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Tuple\n\ndef unique_span(s: str) -> str:\n    \"\"\"\n    返回字符串中不含重复字符的最长连续子串。\n    若并列，取最左侧子串。\n    按 Unicode 码点比较，要求线性时间。\n    仅返回一个带 python 标识的代码块，包含完整函数和所需标准库导入。不写示例。\n    \"\"\"\n    if not s:\n        return \"\"\n    \n    # 使用字典记录每个字符的最近出现位置\n    last_pos: dict[str, int] = {}\n    max_len = 0\n    start = 0\n    \n    # 遍历字符串，维护窗口 [start, end]\n    for end, char in enumerate(s):\n        if char in last_pos:\n            # 如果字符在窗口内，移动 start 到 last_pos[char] + 1\n            start = max(start, last_pos[char] + 1)\n        else:\n            # 记录新字符的位置\n            last_pos[char] = end\n        \n        # 更新最大长度\n        current_len = end - start + 1\n        if current_len > max_len:\n            max_len = current_len\n    \n    # 找到最大长度对应的起始位置\n    if max_len == 0:\n        return \"\"\n    \n    # 从 0 开始遍历，找到第一个满足条件的起始点\n    for i in range(start, max_len + 1):\n        if s[i:i+max_len] not in last_pos:\n            return s[i:i+max_len]\n    \n    # 如果遍历完都找不到（理论上不会发生，因为 max_len 是有效的窗口长度）\n    # 或者为了严格符合“取最左侧”的逻辑，这里应该是在遍历过程中维护的\n    # 但上面的逻辑是在窗口收缩后重新检查，实际上只要 max_len 对应的窗口是有效的，\n    # 且我们在收缩时没有丢失任何有效窗口，那么第一个满足条件的就是最左侧的。\n    # 修正：上面的逻辑在窗口收缩后，需要确保我们检查的是原始窗口 [start, end] 吗？\n    # 不，上面的逻辑是：收缩后，[start, end] 是新的最长窗口。\n    # 如果 max_len 是全局最大，那么 [start, end] 就是全局最长。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环是从 0 开始，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾）。\n    # 这并不直接意味着 [start, end] 这个窗口内的子串出现过。\n    # 实际上，我们需要的是：在 [start, end] 这个窗口内，是否存在重复字符？\n    # 不，题目要求“不含重复字符”。\n    # 所以，如果 [start, end] 这个窗口内的任意两个字符相同，那么 max_len 就不是这个窗口的长度。\n    # 因此，只要 [start, end] 这个窗口内没有重复字符，它就是最长窗口。\n    # 我们的逻辑是：维护 [start, end] 使得该窗口内没有重复字符。\n    # 当遇到重复字符时，收缩 start。\n    # 收缩后，[start, end] 依然没有重复字符。\n    # 所以，[start, end] 这个窗口就是不含重复字符的最长窗口。\n    # 我们需要找到 [start, end] 中第一个满足条件的子串。\n    # 但上面的循环逻辑是：对于每个 i 从 0 到 max_len，检查 s[i:i+max_len] 是否在 last_pos 中。\n    # 这里的 last_pos 是全局的，记录的是整个字符串 s 中每个字符的最近出现位置。\n    # 如果 s[i:i+max_len] 在 last_pos 中，说明这个子串在 s 中已经出现过（作为某个字符的结尾"
+    },
+    {
+      "model": "2B",
+      "id": "rooms",
+      "label": "最少会议室",
+      "seconds": 164.5,
+      "correct": 0,
+      "count": 8,
+      "cases": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Tuple, Optional\n\ndef rooms(events: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    计算处理指定事件列表所需的最少会议室数。\n    事件格式为 (start, end)，左闭右开。\n    忽略结束时间小于等于开始时间的无效事件。\n    \n    算法思路：\n    使用最小堆（优先队列）模拟会议室占用情况。\n    1. 遍历所有事件，维护一个表示当前空闲会议室数量的堆。\n    2. 对于每个事件 (start, end)：\n       - 如果 start > end，跳过该事件。\n       - 否则，将 start 时刻的会议室释放（弹出堆顶），然后分配一个新会议室（压入堆顶）。\n    3. 堆顶即为当前需要新会议室的数量。\n    \n    时间复杂度：O(n log n)，其中 n 为事件数量。\n    空间复杂度：O(n)，用于存储事件和堆。\n    \"\"\"\n    if not events:\n        return 0\n\n    # 使用最小堆存储当前会议室的结束时间\n    free_rooms = []  # 存储 (end_time, original_index) 或仅 end_time，这里仅存储 end_time 即可，因为题目未要求保留索引，且题目隐含只需计算数量\n    # 注意：题目未要求保留原始索引，且通常此类问题只需统计数量，但为了严谨，\n    # 我们只存储 end_time 值。如果题目隐含需要区分不同来源的结束时间（例如防止重复计算），\n    # 但标准解法通常只关心数值。\n    \n    # 优化：使用 sorted 对结束时间排序，避免每次 pop 和 push 都进行排序，\n    # 但 Python 的 heapq 已经实现了 O(log n) 的堆操作，直接 push/pop 足够高效。\n    \n    for start, end in events:\n        if start <= end:\n            continue\n        \n        # 释放一个空闲会议室\n        if free_rooms:\n            # 弹出最小的结束时间\n            min_end = heapq.heappop(free_rooms)\n            # 如果当前事件结束时间早于释放的会议室，说明该会议室可以复用\n            if min_end < end:\n                heapq.heappush(free_rooms, min_end)\n            # 如果当前事件结束时间晚于释放的会议室，说明必须新开一个会议室\n            # 因为 min_end < end，所以当前空闲的会议室在 (min_end, end) 区间内可用\n            # 实际上，只要 min_end < end，该会议室在 [min_end, end) 期间是空闲的，\n            # 所以可以直接复用。\n            # 如果 min_end >= end，说明该会议室在 [min_end, end) 期间被占用了（虽然题目说结束不晚于开始，但这里指复用逻辑）\n            # 等等，逻辑修正：\n            # 标准逻辑是：\n            # 1. 如果当前开始时间 > 堆顶结束时间，说明堆顶会议室在开始时间前已空闲，可以复用。\n            # 2. 如果当前开始时间 <= 堆顶结束时间，说明堆顶会议室在开始时间时已被占用（或者刚结束但还没被释放？不对）。\n            # 正确逻辑：\n            # 当处理 (start, end) 时：\n            #   如果 start > 堆顶结束时间，则堆顶会议室在 start 时刻是空闲的，可以复用。\n            #   否则，堆顶会议室在 start 时刻被占用，需要新开一个。\n            #   复用后，新会议室的结束时间变为 end。\n            #   新开会议室的结束时间就是 end。\n            # 所以：\n            # 如果 start > free_rooms[0][0]:\n            #    复用：free_rooms[0][0] 变成 end\n            #    否则：新开，free_rooms 增加一个 end\n            # 但上面的代码逻辑 `if min_end < end` 是错误的，因为 min_end 是堆顶的结束时间，它代表该会议室在 min_end 时刻就空闲了。\n            # 如果 start > min_end，说明在 start 时刻该会议室是空闲的，可以复用。\n            # 如果 start <= min_end，说明在 start 时刻该会议室被占用了（因为 min_end 是结束时间，小于 start 意味着在 start 之前就已经结束了？不对，结束时间是在 start 之后才结束的？）。\n            # 让我们重新梳理：\n            # 会议室在 [end_time, next_start) 期间是空闲的。\n            # 当前事件在 [start, end) 期间被占用。\n            # 如果 start > 当前空闲会议室的结束时间，说明该会议室在 start 时刻是空闲的，可以复用。\n            # 否则，该会议室在 start 时刻被占用了，必须新开一个。\n            # 所以：\n            # 如果 start > free_rooms[0][0]:\n            #    复用：free_rooms[0][0] 保持不变（因为它在 start 时还是空闲的）\n            #    实际上，复用后，该会议室的结束时间还是 free_rooms[0][0]，因为它在 start 时就是空闲的。\n            #    但是，如果 start <= free_rooms[0][0]，说明该会议室在 start 时已经被占用了（或者刚结束但还没被释放？）。\n            #    不对，如果 start <= free_rooms[0][0]，说明在 start 时刻，该会议室已经被占用（因为它的结束时间是 free_rooms[0][0]，意味着它在 free_rooms[0][0] 时刻结束，所以在 start 时刻它还在使用中？）。\n            #    是的，如果 start <= free_rooms[0][0]，说明该会议室在 start 时刻是空闲的？\n            #    举个例子：\n            #    事件1: (10, 20)\n            #    事件2: (15, 25)\n            #    事件1 到来时，堆顶是 20。start=10 <= 20，说明 20 时刻的会议室在 10 时刻是空闲的？\n            #    不对，会议室在 20 时刻结束，所以在 10 时刻它是空闲的。\n            #    所以 start=10 <= 20 时，应该复用。\n            #    那我的逻辑反了。\n            #    正确逻辑：\n            #    如果 start > 堆顶结束时间，说明堆顶会议室在 start 时刻是空闲的（因为它的结束时间是堆顶结束时间，所以在 start 时刻它还没结束）。\n            #    如果 start <= 堆顶结束时间，说明堆顶会议室在 start 时刻已经被占用了（因为它的结束时间是堆顶结束时间，所以在 start 时刻它还在使用中）。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       复用：free_rooms[0][0] 保持不变（它还是空闲的）\n            #       实际上，复用后，该会议室的结束时间还是 free_rooms[0][0]，因为它在 start 时就是空闲的。\n            #       但是，如果 start <= free_rooms[0][0]，说明该会议室在 start 时已经被占用了，所以不能复用，需要新开一个。\n            #       新开一个，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       复用：free_rooms[0][0] 保持不变\n            #       否则：新开，free_rooms 增加一个 end\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以逻辑是：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])  # 复用，结束时间不变\n            #    else:\n            #       heapq.heappush(free_rooms, end)  # 新开，结束时间是 end\n            #    这看起来是对的。\n            #    但是，上面的代码 `if min_end < end` 是错的。\n            #    正确的代码应该是：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start 时是占用的，所以不能复用，需要新开，结束时间是 end。\n            #    所以：\n            #    if start > free_rooms[0][0]:\n            #       heapq.heappush(free_rooms, free_rooms[0][0])\n            #    else:\n            #       heapq.heappush(free_rooms, end)\n            #    但是，如果 start > free_rooms[0][0]，说明该会议室在 start 时是空闲的，所以复用，结束时间不变。\n            #    如果 start <= free_rooms[0][0]，说明该会议室在 start"
+    },
+    {
+      "model": "2B",
+      "id": "distance",
+      "label": "最短路径",
+      "seconds": 27.7,
+      "correct": 6,
+      "count": 10,
+      "cases": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Tuple\nimport collections\n\ndef distance(grid: List[List[int]]) -> int:\n    \"\"\"\n    计算从左上角 (0,0) 到右下角 (m-1,n-1) 的最少步数。\n    使用广度优先搜索 (BFS) 寻找最短路径。\n    返回 -1 表示不可达。\n    \"\"\"\n    if not grid or not grid[0]:\n        return -1\n\n    rows = len(grid)\n    cols = len(grid[0])\n\n    # 边界检查：起点或终点被阻塞\n    if grid[0][0] == 1 or grid[rows-1][cols-1] == 1:\n        return -1\n\n    # 初始化队列：存储 (行, 列)\n    queue = collections.deque([(0, 0)])\n    # 记录访问过的状态，避免重复访问\n    visited = set()\n    visited.add((0, 0))\n\n    # 初始化方向：上、下、左、右\n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n\n    while queue:\n        r, c = queue.popleft()\n\n        # 遍历四个方向\n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n\n            # 边界检查\n            if 0 <= nr < rows and 0 <= nc < cols:\n                # 检查是否越界（即到达右下角）\n                if nr == rows - 1 and nc == cols - 1:\n                    return nr, nc\n\n                # 检查是否可通行且未被访问过\n                if grid[nr][nc] == 0 and (nr, nc) not in visited:\n                    visited.add((nr, nc))\n                    queue.append((nr, nc))\n\n    # 如果队列空且未到达终点\n    return -1\n```"
+    }
+  ],
+  "4B": [
+    {
+      "model": "4B",
+      "id": "merge_intervals",
+      "label": "区间合并修复",
+      "seconds": 42.8,
+      "correct": 4,
+      "count": 10,
+      "cases": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Tuple\n\ndef merge_intervals(xs: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    if not xs:\n        return []\n    \n    # 创建副本以避免修改输入\n    intervals = [tuple(x) for x in xs]\n    \n    # 按起点排序，如果起点相同则按终点排序\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    merged = [intervals[0]]\n    \n    for current in intervals[1:]:\n        last = merged[-1]\n        \n        # 检查是否相交或首尾接触\n        # 闭区间 [a, b] 和 [c, d] 相交的条件是 c <= b\n        if current[0] <= last[1]:\n            # 更新最后一个区间的终点为两个区间的最大终点\n            last[1] = max(last[1], current[1])\n        else:\n            # 不重叠，添加新区间\n            merged.append(current)\n    \n    return merged\n```"
+    },
+    {
+      "model": "4B",
+      "id": "latest",
+      "label": "稳定去重",
+      "seconds": 74.0,
+      "correct": 2,
+      "count": 6,
+      "cases": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": "```python\nfrom typing import List, Dict, Any\n\ndef latest(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:\n    if not rows:\n        return []\n    \n    # Track the best row for each id: (max_t, last_index, row)\n    # Using a list to store tuples: (t, index, row)\n    # We want to maximize t, and if t is equal, maximize index (last occurrence)\n    best_rows: Dict[int, List[tuple]] = {}\n    \n    for idx, row in enumerate(rows):\n        if not isinstance(row, dict) or 'id' not in row or 't' not in row:\n            continue\n            \n        id_val = row['id']\n        t_val = row['t']\n        \n        if id_val not in best_rows:\n            best_rows[id_val] = []\n        \n        # Check if this row is better than the current best for this id\n        # Better means: higher t, or same t but higher index (later in list)\n        is_better = False\n        for best_t, best_idx in best_rows[id_val]:\n            if t_val > best_t:\n                is_better = True\n                break\n            elif t_val == best_t and idx > best_idx:\n                is_better = True\n                break\n        \n        if is_better or len(best_rows[id_val]) == 0:\n            best_rows[id_val].append((t_val, idx, row))\n    \n    # Sort ids by their first appearance order in the original list\n    # We can do this by collecting the order of first appearance\n    id_order = []\n    seen_ids = set()\n    for row in rows:\n        if isinstance(row, dict) and 'id' in row:\n            if row['id'] not in seen_ids:\n                id_order.append(row['id'])\n                seen_ids.add(row['id'])\n    \n    # Build the result list in the order of first appearance\n    result = []\n    for id_val in id_order:\n        if id_val in best_rows:\n            # There should only be one best row per id after filtering logic above\n            # But our logic appends if strictly better or first. \n            # Actually, the logic above ensures we keep the single best one.\n            # Let's re-verify: we append if it's better than ANY existing best.\n            # So the list for an id will contain exactly one tuple.\n            best_tuple = best_rows[id_val][0]\n            result.append(best_tuple[2])\n    \n    return result\n```"
+    },
+    {
+      "model": "4B",
+      "id": "unique_span",
+      "label": "中文字符串窗口",
+      "seconds": 36.4,
+      "correct": 10,
+      "count": 10,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\ndef unique_span(s: str) -> str:\n    \"\"\"\n    Returns the longest contiguous substring of s with no repeating characters.\n    If there are multiple substrings of the same maximum length, returns the one\n    that appears earliest in s. Comparison for uniqueness is based on Unicode code points.\n    Time complexity: O(n), Space complexity: O(k) where k is the character set size.\n    \"\"\"\n    if not s:\n        return \"\"\n    \n    char_set = set()\n    start = 0\n    max_len = 0\n    max_start = 0\n    \n    for end in range(len(s)):\n        while s[end] in char_set:\n            char_set.remove(s[start])\n            start += 1\n        \n        char_set.add(s[end])\n        \n        current_len = end - start + 1\n        if current_len > max_len:\n            max_len = current_len\n            max_start = start\n    \n    return s[max_start:max_start + max_len]\n```"
+    },
+    {
+      "model": "4B",
+      "id": "rooms",
+      "label": "最少会议室",
+      "seconds": 37.4,
+      "correct": 8,
+      "count": 8,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nimport heapq\nfrom typing import List, Tuple\n\ndef rooms(events: List[Tuple[int, int]]) -> int:\n    if not events:\n        return 0\n    \n    # 过滤掉结束时间不晚于开始时间的无效区间\n    valid_events = [(start, end) for start, end in events if end > start]\n    \n    if not valid_events:\n        return 0\n    \n    # 按开始时间排序\n    valid_events.sort(key=lambda x: x[0])\n    \n    # 使用最小堆跟踪当前会议室的结束时间\n    min_heap = []\n    \n    for start, end in valid_events:\n        # 如果当前堆顶的会议室已经空闲（结束时间 <= 开始时间），则复用\n        if min_heap and min_heap[0] <= start:\n            heapq.heappop(min_heap)\n            heapq.heappush(min_heap, end)\n        else:\n            # 需要新会议室\n            heapq.heappush(min_heap, end)\n    \n    return len(min_heap)\n```"
+    },
+    {
+      "model": "4B",
+      "id": "distance",
+      "label": "最短路径",
+      "seconds": 47.0,
+      "correct": 10,
+      "count": 10,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nfrom collections import deque\n\ndef distance(grid):\n    if not grid or not grid[0]:\n        return -1\n    \n    rows = len(grid)\n    cols = len(grid[0])\n    \n    if grid[0][0] == 1 or grid[rows-1][cols-1] == 1:\n        return -1\n    \n    visited = [[False for _ in range(cols)] for _ in range(rows)]\n    queue = deque()\n    queue.append((0, 0, 0))  # (row, col, steps)\n    visited[0][0] = True\n    \n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    \n    while queue:\n        r, c, steps = queue.popleft()\n        \n        if r == rows - 1 and c == cols - 1:\n            return steps\n        \n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            \n            if 0 <= nr < rows and 0 <= nc < cols and not visited[nr][nc] and grid[nr][nc] == 0:\n                visited[nr][nc] = True\n                queue.append((nr, nc, steps + 1))\n    \n    return -1\n```"
+    }
+  ],
+  "9B": [
+    {
+      "model": "9B",
+      "id": "merge_intervals",
+      "label": "区间合并修复",
+      "seconds": 109.5,
+      "correct": 10,
+      "count": 10,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\ndef merge_intervals(xs):\n    if not xs:\n        return []\n\n    # 预处理：将每个区间标准化为 (start, end) 形式，其中 start <= end\n    normalized = []\n    for interval in xs:\n        if isinstance(interval, tuple) and len(interval) == 2:\n            start, end = interval\n        else:\n            # 如果输入不是元组，尝试转换为元组或抛出异常，这里假设输入合法但可能顺序颠倒\n            start, end = interval\n        normalized.append((min(start, end), max(start, end)))\n\n    # 按起点排序\n    normalized.sort(key=lambda x: x[0])\n\n    merged = [normalized[0]]\n    for current_start, current_end in normalized[1:]:\n        last_start, last_end = merged[-1]\n        # 如果当前区间与最后一个合并区间相交或首尾接触\n        if current_start <= last_end:\n            # 更新最后一个区间的终点为两者的最大值\n            merged[-1] = (last_start, max(last_end, current_end))\n        else:\n            # 否则添加新区间\n            merged.append((current_start, current_end))\n\n    return merged\n```"
+    },
+    {
+      "model": "9B",
+      "id": "latest",
+      "label": "稳定去重",
+      "seconds": 157.2,
+      "correct": 6,
+      "count": 6,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nfrom typing import List, Dict, Any\n\ndef latest(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:\n    \"\"\"\n    处理 rows 列表，返回按 id 首次出现顺序排列的结果。\n    对于每个 id，保留 t 值最大的行；若 t 相同，保留最后出现的行。\n    不修改输入列表。\n    \"\"\"\n    if not rows:\n        return []\n\n    # 使用字典记录每个 id 对应的最佳行\n    # 键为 id，值为 (t_value, index, row)\n    # 这样可以在遍历时直接比较 t 值和出现顺序\n    best_rows: Dict[Any, tuple] = {}\n    \n    for idx, row in enumerate(rows):\n        row_id = row['id']\n        t_val = row['t']\n        \n        if row_id not in best_rows:\n            # 首次出现该 id\n            best_rows[row_id] = (t_val, idx, row)\n        else:\n            # 已存在，比较 t 值\n            # 若 t 更大，则更新；若 t 相同，由于我们是按顺序遍历，\n            # 当前行出现更晚，所以也更新（满足“若 t 相同保留最后出现的行”）\n            current_t, current_idx, current_row = best_rows[row_id]\n            if t_val > current_t or (t_val == current_t and idx > current_idx):\n                best_rows[row_id] = (t_val, idx, row)\n    \n    # 按 id 首次出现的顺序提取结果\n    # 为了保持首次出现顺序，我们需要记录每个 id 首次出现的索引\n    first_occurrence: Dict[Any, int] = {}\n    for idx, row in enumerate(rows):\n        row_id = row['id']\n        if row_id not in first_occurrence:\n            first_occurrence[row_id] = idx\n    \n    # 按首次出现索引排序 id\n    sorted_ids = sorted(best_rows.keys(), key=lambda x: first_occurrence[x])\n    \n    result = []\n    for row_id in sorted_ids:\n        _, _, row = best_rows[row_id]\n        result.append(row)\n    \n    return result\n```"
+    },
+    {
+      "model": "9B",
+      "id": "unique_span",
+      "label": "中文字符串窗口",
+      "seconds": 81.8,
+      "correct": 9,
+      "count": 10,
+      "cases": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nfrom typing import Optional\n\ndef unique_span(s: str) -> Optional[str]:\n    \"\"\"\n    Returns the longest substring without repeating characters.\n    If there are multiple with the same maximum length, returns the leftmost one.\n    Comparison is done by Unicode code points.\n    Time complexity: O(n).\n    \"\"\"\n    if not s:\n        return None\n\n    char_index_map = {}\n    start = 0\n    max_len = 0\n    max_start = 0\n\n    for i, char in enumerate(s):\n        if char in char_index_map and char_index_map[char] >= start:\n            start = char_index_map[char] + 1\n        \n        char_index_map[char] = i\n        \n        current_len = i - start + 1\n        if current_len > max_len:\n            max_len = current_len\n            max_start = start\n\n    return s[max_start:max_start + max_len]\n```"
+    },
+    {
+      "model": "9B",
+      "id": "rooms",
+      "label": "最少会议室",
+      "seconds": 130.8,
+      "correct": 8,
+      "count": 8,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nimport heapq\n\ndef rooms(events):\n    \"\"\"\n    计算所需的最少会议室数。\n    \n    参数:\n        events: List[Tuple[int, int]]，每个元组代表 (start, end) 的区间，左闭右开。\n    \n    返回:\n        int: 最少需要的会议室数量。\n    \n    逻辑:\n        1. 过滤掉 start >= end 的无效记录。\n        2. 将有效记录按开始时间排序。\n        3. 使用最小堆维护当前正在使用的会议室的结束时间。\n        4. 遍历排序后的事件：\n           - 如果堆顶（最早结束的会议室）的结束时间 <= 当前事件的开始时间，\n             说明该会议室已空闲，可以复用（弹出堆顶）。\n           - 将当前事件的结束时间加入堆中。\n        5. 堆的大小即为所需的最少会议室数。\n    \"\"\"\n    # 过滤无效记录：结束时间不晚于开始时间\n    valid_events = [(start, end) for start, end in events if start < end]\n    \n    if not valid_events:\n        return 0\n\n    # 按开始时间排序\n    valid_events.sort(key=lambda x: x[0])\n\n    # 最小堆，存储会议室的结束时间\n    min_heap = []\n\n    for start, end in valid_events:\n        # 如果堆不为空，且最早结束的会议室在 start 之前结束（左闭右开，start 时刻可用）\n        if min_heap and min_heap[0] <= start:\n            heapq.heappop(min_heap)\n        \n        # 将当前会议室的结束时间加入堆\n        heapq.heappush(min_heap, end)\n\n    return len(min_heap)\n```"
+    },
+    {
+      "model": "9B",
+      "id": "distance",
+      "label": "最短路径",
+      "seconds": 110.7,
+      "correct": 10,
+      "count": 10,
+      "cases": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": "```python\nfrom collections import deque\nfrom typing import List, Optional\n\ndef distance(grid: List[List[int]]) -> int:\n    if not grid or not grid[0]:\n        return -1\n    \n    rows = len(grid)\n    cols = len(grid[0])\n    \n    start = (0, 0)\n    end = (rows - 1, cols - 1)\n    \n    if grid[0][0] == 1 or grid[rows-1][cols-1] == 1:\n        return -1\n    \n    visited = [[False] * cols for _ in range(rows)]\n    queue = deque()\n    queue.append((start, 0))\n    visited[0][0] = True\n    \n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    \n    while queue:\n        (r, c), dist = queue.popleft()\n        \n        if (r, c) == end:\n            return dist\n        \n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            \n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 0 and not visited[nr][nc]:\n                visited[nr][nc] = True\n                queue.append(((nr, nc), dist + 1))\n    \n    return -1\n```"
+    }
+  ]
+}

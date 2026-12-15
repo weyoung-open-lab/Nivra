@@ -1,8 +1,5 @@
 name: Windows first-answer benchmark
 on:
-  push:
-    branches: ['windows-1.1']
-    paths: ['benchmarks/windows.py']
   workflow_dispatch:
     inputs:
       engine_run:

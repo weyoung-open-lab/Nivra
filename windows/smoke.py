@@ -20,7 +20,7 @@ def run(home=ROOT, full=True, model="2B"):
     t.start()
     opener=request.build_opener(request.ProxyHandler({}))
     try:
-        for route in ['/', '/app.js','/style.css','/nivra.png']:
+        for route in ['/', '/report', '/app.js','/style.css','/nivra.png']:
             with opener.open(s.origin+route) as r: assert r.status==200 and len(r.read())>200
         for route,body in [('/run',b'{}'),('/../core/coder41.py',None)]:
             try: opener.open(s.origin+route,body)

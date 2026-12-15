@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/engine.yml', 'scripts/engine.ps1']
+    paths: ['scripts/engine.ps1']
 permissions:
   contents: read
 jobs:

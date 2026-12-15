@@ -58,6 +58,8 @@ jobs:
           if ($LASTEXITCODE) { throw 'Pack tests failed' }
           & $exe -I -B -X utf8 tests/test_core.py
           if ($LASTEXITCODE) { throw 'Core tests failed' }
+          & $exe -I -B -X utf8 tests/test_report.py
+          if ($LASTEXITCODE) { throw 'Report checks failed' }
           Get-ChildItem dist/*.zip | Get-FileHash | ForEach-Object {Write-Host "$($_.Hash) $($_.Path)"}
       - uses: actions/upload-artifact@v4
         with:
@@ -83,5 +85,5 @@ jobs:
           test "$(gh release view v1.1.0 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
           for archive in Nivra-1.1.0-Windows-x64-*.zip; do
             sha256sum "$archive"
-            gh release upload v1.1.0 -R "$GITHUB_REPOSITORY" "$archive"
+            gh release upload v1.1.0 -R "$GITHUB_REPOSITORY" "$archive" --clobber
           done

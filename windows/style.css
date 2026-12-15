@@ -8,6 +8,8 @@ button:hover,select:hover{background:var(--code)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--brand)}
 button{transition:background .16s}
 aside{background:var(--rail);width:238px;flex-shrink:0;display:flex;flex-direction:column;padding:17px 14px;border-right:1px solid var(--line);gap:10px}
+aside .report{display:block;color:var(--brand);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:10px}
+aside .report:hover,aside .report:focus-visible{background:var(--wash);text-decoration:underline}
 aside button{text-align:left;display:block;width:100%;font-size:14px}
 .brand{font:600 26px Georgia,serif;letter-spacing:-.7px;display:flex;align-items:center;gap:8px;padding:0 6px 14px}
 .brand img{width:37px}
@@ -65,6 +67,8 @@ body.fold aside{display:none}
 .sub,#feedback,.cards small,.cards span{font-size:12px;color:var(--muted);line-height:1.65}
 #leave{margin-left:auto;font-size:23px;padding:2px 10px}
 .spec{margin:18px 0;background:var(--wash);padding:11px 15px;border-radius:12px;color:var(--brand);font-size:13px;white-space:pre-line}
+.benchline{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:-10px 0 16px;font-variant-numeric:tabular-nums}
+.benchline a{color:var(--brand);text-underline-offset:3px}
 #center fieldset{margin:0;padding:0;border:0;min-width:0}
 #center legend,.extras label{font-size:13px;font-weight:600}
 .cards,.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:9px 0 20px}

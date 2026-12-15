@@ -202,7 +202,7 @@ function updateCenter(){
  if(info.ram&&info.ram<({'9B':22,'4B':11,'2B':6}[k])*1024**3)warnings.push('这档模型可能占用过多内存，建议选 '+info.suggested+'。');
  if(studio){
   if(cuda&&g.mb<(video?7800:5700))warnings.push('建议至少 '+(video?'8':'6')+' GB NVIDIA 显存。未识别到兼容显卡时请选择 CPU。');
-  if(!cuda)warnings.push('CPU 写实生成速度较慢，视频可能需要数十分钟。');
+  if(!cuda)warnings.push(video?'测试机使用 CPU 生成 5 秒视频约需 22 分钟，实际用时因设备而异。':'测试机使用 CPU 生成一张标准图片约需 4 分半，实际用时因设备而异。');
   warnings.push('DreamShaper 8'+(video?' 和 AnimateDiff Lightning':'')+' 适用 CreativeML Open RAIL-M 限制。');
  }
  const enough=info.disk>=needs||!bytes;

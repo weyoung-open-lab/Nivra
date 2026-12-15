@@ -6,6 +6,7 @@ from pathlib import Path
 from inference import HERE, ROOT, Session, reader
 
 ASSETS = {'/':(HERE/'index.html','text/html; charset=utf-8'),
+          '/report':(ROOT/'benchmarks/report.html','text/html; charset=utf-8'),
           '/app.js':(HERE/'app.js','application/javascript; charset=utf-8'),
           '/style.css':(HERE/'style.css','text/css; charset=utf-8'),
           '/nivra.png':(ROOT/'assets/nivra.png','image/png')}
@@ -41,6 +42,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Content-Security-Policy',
+            "default-src 'none'; sandbox allow-popups allow-popups-to-escape-sandbox; style-src 'unsafe-inline'; "
+            "img-src data:; media-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            if getattr(self,'path','')=='/report' else
             "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
             "img-src 'self' data:; media-src data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         super().end_headers()

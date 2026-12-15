@@ -1,0 +1,4 @@
+﻿型号,提示词,用时秒,首轮回复 SHA256,完成静态渲染,PNG SHA256
+2B,Generate an SVG of a pelican riding a bicycle,162.5,d9cb921566bc70939ffdc62f5c42bb45120fdaf7be22ac1ef723e8e049302eef,0,
+4B,Generate an SVG of a pelican riding a bicycle,126.5,180a53d2cd9f74b1ee9b5550177aabe796c813b9669f0d672b2201e9682ad320,1,7e5fdbc913dffd87f49f70f9d4281d26591a63133e30140d9a55218be9994860
+9B,Generate an SVG of a pelican riding a bicycle,277.1,19f82d4dcad1c215abe2f75a4c9c0fd63f3405c231db432ee8257336bd9b90d1,1,b80f15b0a9bddb75730717464879062fe7dc44e7eb9dc5f77f2e577fce4b37e7

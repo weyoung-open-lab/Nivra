@@ -25,3 +25,5 @@ trial/
 *.dll
 *.zip
 *.syso
+
+/packs/

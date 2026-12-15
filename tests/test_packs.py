@@ -20,6 +20,22 @@ class ManagerTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
         self.session=Stub(self.root)
+    def test_hardware_recommendations(self):
+        if sys.platform=="win32":
+            actual=packs.inventory(self.root)
+            self.assertGreater(actual["ram"],0)
+            self.assertGreater(actual["available"],0)
+            self.assertGreater(actual["disk"],0)
+        for gb,target in [(8,"2B"),(16,"4B"),(24,"9B"),(32,"9B")]:
+            with mock.patch.object(packs,"memory",return_value=(gb*packs.GIB,gb*packs.GIB//2)),mock.patch.object(packs,"gpu",return_value={"mb":8192}):
+                plan=packs.inventory(self.root)
+                self.assertEqual(plan["suggested"],target)
+                self.assertEqual(plan["gpu"]["mb"],8192)
+                self.assertEqual(plan["installed"],[])
+        s=plan["sizes"]
+        for m,expected in [("4B",9.36),("9B",12.55)]:
+            size=sum(s[k] for k in (m,"deps","cuda","photo","video"))
+            self.assertEqual(round(size/1e9,2),expected)
     def test_allowed(self):
         for key in ('../etc','4B/../9B','big'):
             self.assertRaises(ValueError,packs.steps,self.root,key,'none','cpu')

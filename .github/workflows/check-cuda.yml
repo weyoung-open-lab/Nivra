@@ -1,8 +1,5 @@
 name: Check CUDA runtime on Windows
 on:
-  push:
-    branches: ['windows-1.1']
-    paths: ['tests/check_cuda.py']
   workflow_dispatch:
     inputs:
       engine_run:

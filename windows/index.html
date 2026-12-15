@@ -7,7 +7,7 @@
   <button id="new"><b>＋</b> 新对话</button>
   <nav aria-label="工作模式"><button data-mode="chat">对话与编程</button><button data-mode="image">生成图片</button><button data-mode="video">生成视频</button></nav>
   <div class="label">本次会话</div><div id="recent"></div>
-  <footer><button id="about">关于 Nivra 1.1</button><button id="quit">退出应用</button></footer>
+  <footer><a class="report" href="/report" target="_blank" rel="noopener noreferrer">测试与 GPT-4o 对比 ↗</a><button id="about">关于 Nivra 1.1</button><button id="quit">退出应用</button></footer>
 </aside>
 <main>
 <header><button id="menu" aria-label="侧栏">☰</button><strong id="title">对话与编程</strong><button id="manage">模型中心</button></header>
@@ -49,6 +49,7 @@
 <label><input name="plan" value="4B" type="radio" checked><strong>4B · 均衡</strong><small>文档与编程，建议 16 GB</small><span id="size4B"></span></label>
 <label><input name="plan" value="9B" type="radio"><strong>9B · 深思</strong><small>复杂任务，建议 24 GB</small><span id="size9B"></span></label>
 </div>
+<div class="benchline sub"><span>编程用例通过数　2B  9/44　·　4B  34/44　·　9B  43/44</span><a href="/report" target="_blank" rel="noopener noreferrer">查看实测与样片 ↗</a></div>
 <div class="extras">
 <label>图片与视频<select id="extra"><option value="none">矢量创作 · 已包含</option><option value="photo">加装写实图片</option><option value="video">加装写实图片与视频</option></select></label>
 <label>写实创作引擎<select id="acceleration"><option value="cpu">CPU · 兼容模式</option><option value="cuda">NVIDIA · CUDA 12.8</option></select></label>

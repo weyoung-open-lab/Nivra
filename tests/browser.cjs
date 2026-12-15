@@ -29,6 +29,23 @@ const assert=require("node:assert/strict");
     if(process.env.NIVRA_CENTER)await page.screenshot({path:process.env.NIVRA_CENTER});
     await page.click('#leave');
     if(process.env.NIVRA_SNAPSHOT)await page.screenshot({path:process.env.NIVRA_SNAPSHOT});
+    const [report]=await Promise.all([page.waitForEvent('popup'),page.click('a.report')]);
+    await report.waitForLoadState('load');
+    assert.equal(report.url(),new URL(url).origin+'/report');
+    assert.match(await report.title(),/GPT-4o/);
+    assert.ok(await report.evaluate(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)));
+    assert.equal(await report.locator('#scores tbody tr').count(),30);
+    assert.equal(await report.locator('script').count(),0);
+    await report.waitForFunction(()=>document.querySelector('video')?.readyState>=1,undefined,{timeout:5000});
+    assert.equal(await report.locator('video').evaluate(v=>v.duration),5);
+    assert.deepEqual(await report.locator('video').evaluate(v=>[v.videoWidth,v.videoHeight]),[384,384]);
+    assert.ok(await report.evaluate(()=>performance.getEntriesByType('resource').every(e=>!/^https?:/.test(e.name))));
+    if(process.env.NIVRA_REPORT)await report.screenshot({path:process.env.NIVRA_REPORT});
+    for(const width of [1220,390]) {
+      await report.setViewportSize({width,height:815});
+      assert.ok(await report.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await report.close();
     await page.fill('textarea','/calc 128 * 7');
     await page.press('textarea','Enter');
     await page.waitForSelector('article.answer:has-text("896")');

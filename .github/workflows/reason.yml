@@ -1,8 +1,5 @@
 name: 9B reasoning check · AIME I and II opening questions
 on:
-  push:
-    branches: ['windows-1.1']
-    paths: ['.github/workflows/reason.yml']
   workflow_dispatch:
     inputs:
       engine_run:

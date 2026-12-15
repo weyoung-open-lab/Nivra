@@ -1,8 +1,5 @@
 name: AIME 2024 · Windows default mode
 on:
-  push:
-    branches: ['windows-1.1']
-    paths: ['benchmarks/math_eval.py']
   workflow_dispatch:
     inputs:
       engine_run:
