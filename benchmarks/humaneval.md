@@ -1,6 +1,149 @@
-# Nivra 技术报告 · HumanEval 164 题
+# Nivra 4.5 · HumanEval 技术报告
 
-[模型主页](../README.md#humaneval) · [本轮 CSV](verified-9b.csv) · [离线报告，含历次实验](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.4-HumanEval-9B-Report.html)
+2026-12-16 至 2026-12-17 · Mac 工程版 · Apple M5 / 16 GB · Python 3.11 · 每组 164 题
+
+**9B 复核版**　首答通过 145 题，复核后通过 156 题（95.1%）。相比 4.4，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒变为 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒变为 37.7 秒。
+
+**4B**　独立完成 164 题，首答通过 142 题，验算后通过 149 题（90.9%）。
+
+| Nivra · Mac | 首答通过 | 验算后通过 | 单题总耗时 | 比 GPT-4o 首发版¹ |
+| --- | ---: | ---: | ---: | ---: |
+| 9B · 4.4 | 133 题（81.1%） | 155 题（94.5%） | 78.7 秒 | +3.5 |
+| 9B · 4.5 | 145 题（88.4%） | 154 题（93.9%） | 74.1 秒 | +2.9 |
+| 9B · 4.5 复核 | 145 题（88.4%） | 156 题（95.1%） | 58.7 秒 | +4.1 |
+| 4B · 4.5 | 142 题（86.6%） | 149 题（90.9%） | 44.3 秒 | -0.1 |
+
+¹ 差值按验算通过率减去 GPT-4o 首发版的 91.0% 计算，单位为百分点。总耗时取单题中位数，已含首答。
+
+9B 复核版达到三个预设目标，设为 4.5 工程版的函数验算默认选项。4.4 和 4.5 标准版仍可选。 三个目标分别是首答超过 133 题、验算通过至少 155 题、总耗时中位数低于 78.7 秒。
+
+GPT-4o 首发版为 91.0%，2024 年 11 月版为 90.2%。分数来自 [OpenAI Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results)。Nivra 验算时可追加推理并在本机运行代码，外部模型的提示和计算预算不同，分数只供参考。
+
+[模型主页](../README.md#humaneval) · [下载离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.5-HumanEval-Report.html) · [标准版 164 题明细](humaneval-45.csv) · [外部参考数据](humaneval-references.csv)
+
+## 复核版的独立复测
+
+先做 4.5 标准版全卷，再用已保存的答案探索追加复核。确定规则后，另起一轮从题面生成全部 164 份代码，没有读取旧答案或沿用旧计时。首页的复核版来自最后这轮独立计时。与补充实验相比，164 题的通过状态相同。
+
+新一轮 9B 复核版从零生成，各题计时合计 234.8 分钟，平均每题 85.9 秒。与 4.4 相比，平均用时缩短 29.1%。124 题更快，40 题更慢。
+
+相比 4.4 的最终提交，复核版新增通过 4 题，原来通过、这次未通过的有 3 题。同一轮中，标准验算完成后才做追加复核。复核比中间结果改对 2 题，改错 0 题。本轮对 22 题追加检查，合计增加 15.4 分钟。单题中位数未变，平均用时从 80.3 秒增至 85.9 秒。
+
+三轮均使用相同的公开题。独立重跑可以检查结果能否复现，不能替代对未见题目的测试。运行负载和调度不同，时间差仅供本机参考。
+
+[复核版独立计时和逐题结果](humaneval-45-review.csv)
+
+## 其他模型的公开成绩
+
+外部数字是历史公开值，未在本机重跑。没有可比的单题用时或逐题记录。不同来源的提示、采样、运行环境和工具使用可能不同，不能当作同条件排名。
+
+| 模型及版本 | HumanEval | 来源 |
+| --- | ---: | ---: |
+| GPT-4o 2024-05-13 | 91.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4o 2024-11-20 | 90.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4o mini 2024-07-18 | 87.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 2025-04-14 | 94.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 mini 2025-04-14 | 93.8% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 nano 2025-04-14 | 87.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o1-preview 预览版 | 92.4% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o3-mini medium | 96.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o4-mini 标准档 | 97.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3 Opus 初代 | 84.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3.5 Sonnet | 92.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Gemini 1.5 Pro | 71.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Llama 3.1 8B | 72.6% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Llama 3.1 70B | 80.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| DeepSeek-Coder-V2 Lite-Instruct | 81.1% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
+| DeepSeek-Coder-V2 Instruct | 90.2% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
+
+## 耗时和得失
+
+| 阶段 | 通过 | 中位秒数 | 平均秒数 | P95 秒数 | 对 GPT-4o 首发版¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 9B 4.4 首答 | 133 / 164（81.1%） | 7.2 | 11.4 | 29.8 | -9.9 |
+| 9B 4.5 首答 | 145 / 164（88.4%） | 48.9 | 65.8 | 142.2 | -2.6 |
+| 9B 4.4 验算后 | 155 / 164（94.5%） | 78.7 | 121.2 | 382.0 | +3.5 |
+| 9B 4.5 验算后 | 154 / 164（93.9%） | 74.1 | 104.0 | 269.6 | +2.9 |
+| 复核版首答 | 145 / 164（88.4%） | 37.7 | 50.3 | 88.7 | -2.6 |
+| 复核版中间结果 | 154 / 164（93.9%） | 58.7 | 80.3 | 217.1 | +2.9 |
+| 复核版最终提交 | 156 / 164（95.1%） | 58.7 | 85.9 | 241.8 | +4.1 |
+| 4B 4.5 首答 | 142 / 164（86.6%） | 30.4 | 36.6 | 77.4 | -4.4 |
+| 4B 4.5 验算后 | 149 / 164（90.9%） | 44.3 | 65.1 | 161.4 | -0.1 |
+
+P95 表示约 95% 的题在该时长内完成。每组的首答和验算计时各自取中位数，不能相加。9B 标准版全卷计时合计从 331.3 分钟变为 284.4 分钟。4B 合计 178.0 分钟。与 4.4 相比，9B 标准版有 106 题用时更短，58 题更长。全卷平均每题缩短 14.2%。9B 的 4.2 原版首答通过 140 题（85.4%），标准版首答比原版多通过 5 题。
+
+| 前后对照 | 新增通过 | 由对转错 | 净增题数 | 验算后与 GPT-4o 首发版差¹ |
+| --- | ---: | ---: | ---: | ---: |
+| 9B · 4.4 验算 → 4.5 验算 | 4 | 5 | -1 | +2.9 |
+| 9B · 4.5 首答 → 验算 | 10 | 1 | +9 | +2.9 |
+| 9B · 4.4 验算 → 4.5 复核 | 4 | 3 | +1 | +4.1 |
+| 9B · 复核版首答 → 最终提交 | 11 | 0 | +11 | +4.1 |
+| 4B · 4.5 首答 → 验算 | 11 | 4 | +7 | -0.1 |
+
+¹ 与 GPT-4o 首发版 91.0% 的差值，单位为百分点。净增题数等于新增通过减去由对转错。
+
+<details>
+<summary>展开新增通过和由对转错的题号</summary>
+
+9B · 4.4 验算 → 4.5 验算。新增通过题号为 10、32、83、156。由对转错题号为 38、130、135、140、163。
+
+9B · 4.5 首答 → 验算。新增通过题号为 10、54、65、83、90、100、118、124、129、134。由对转错题号为 38。
+
+9B · 4.4 验算 → 4.5 复核。新增通过题号为 10、32、83、156。由对转错题号为 130、135、140。
+
+9B · 复核版首答 → 最终提交。新增通过题号为 10、54、65、83、90、100、118、124、129、134、163。没有题目由对转错。
+
+4B · 4.5 首答 → 验算。新增通过题号为 33、39、54、84、96、107、109、126、130、134、163。由对转错题号为 103、115、142、160。
+
+</details>
+
+<details>
+<summary>展开两档未通过的题号和原因</summary>
+
+**9B 复核版**　复核版最终未过的题号为 74、108、130、132、135、140、145、160。
+
+**9B 标准版**　38、74、108、130、132、135、140、145、160、163。断言失败 9 题，运行异常 1 题，超时 0 题，格式错误 0 题，截断 0 题。
+
+**4B**　10、32、38、40、74、88、91、103、115、129、132、140、142、145、160。断言失败 13 题，运行异常 2 题，超时 0 题，格式错误 0 题，截断 0 题。
+
+</details>
+
+## 9B 补充实验（先于独立复测）
+
+**9B 追加复核后通过 156/164 题（95.1%）。与 4.5 原结果相比，改对 2 题，改错 0 题。** 首页另列从头复测的结果。
+
+这是看到 4.5 总分后进行的补充实验。先固定新规则，再从 164 份已锁定的 9B 记录继续。系统仅按题面与已有代码的验算情况对 22 题追加推理，未用正式测试来选题。锁定全部结果后，对 164 题重新评分并交叉复核。
+
+共追加 12.7 分钟，累计每题中位数 74.1 秒，平均 108.7 秒，P95 306.8 秒。累计耗时为先前记录与本次追加用时之和，未从头重新计时。题目与前一轮相同，需要在新题上验证。
+
+新增通过题号为 38、163。没有题目由对转错。与 GPT-4o 首发版的 91.0% 相比，高 4.1 个百分点，测试条件不同。
+
+[补充实验逐题记录](humaneval-45-extra.csv)
+
+## 评测方法
+
+1. 9B 沿用 4.4 的 Qwen3.5-9B 四位权重。4B 只调用本机的 Qwen3.5-4B。两档均使用 MLX。旧版 4B 用 GGUF 与 llama.cpp，首答通过 132 题（80.5%）。由于运行后端和量化格式改变，衡量 4B 验算收益时只比较本轮首答和最终结果。
+
+2. 首答取第一次生成的代码。验算阶段可以运行题面示例并追加推理，最终每题只交一份代码。按阶段分别评分。截断、超时和运行错误均计失败。
+
+3. 运行前固定程序、模型和题序。断网生成时只提供题面，隔离参考实现、正式测试和历史作答。首轮两档共 328 份最终答案锁定后，才用两种加载方式运行官方测试。另用第三种方式复核 984 份记录，覆盖两档的 4.2 首答、4.5 首答和 4.5 最终提交。通过与否逐题一致。9B 复核版另行冻结程序和权重，全部 164 题重新作答并锁定后再评分。逐题核验首答、中间结果与最终提交，并回放各阶段以检查提交内容一致。计时不含评分或回放。
+
+4. 4.5 标准版的 9B 完成 6 题后切换到 4B，4B 交卷后再跑 9B。完成 135 题时电量不足，暂停后恢复。第 136 题的一次生成在给出首答前被手动中断，后续 29 题采用较低的系统调度优先级。保留所有已完成的答案。这里的序号指运行顺序。分数只统计最终完成的这一轮。
+
+5. 用时包含模型调用及本地检查，首答计至首份代码首次检查结束，验算时间已含首答。每 28 题重载一次模型，计入下一题等待的加载时间。排除正式评分、暂停和上述未完成的尝试。P95 取排序后的第 156 个耗时。每种配置从头运行一轮，供电、调度和后台负载不同，耗时变化不能全部归因于算法。
+
+6. 这是公开的 Python 单函数题库。模型预训练时可能见过题目。结果只适用于本机函数验算，不能外推到常规聊天、完整项目、Windows、图像或视频。公开部分包括结果和统计校验，核心实现、参数及原始回答仅保存在本机。
+
+[固定题库](https://github.com/openai/human-eval/blob/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz) · [逐题 CSV](humaneval-45.csv) · [评分方法与原作者说明](https://github.com/openai/human-eval)
+
+复核版 CSV 的 first、base、final 依次表示首答、中间结果、最终提交。三列秒数都是从同一道题开始计时。复核版文件 SHA-256 为 `8740772f0ff519a4e4d9a8f545e510d8e08edbeeba8b9ab84383a73883ad71ae`。
+
+标准版 CSV 按原题号排列。first 为首答，verified 为验算后的最终提交，seconds 为累计秒数。pass 表示通过，其余状态含义见历史实验。文件 SHA-256 为 `b90f40979e5c401575e02fc75f981deca885e0f1f980f96d70e930fddb4f954b`。
+
+## 历史记录
+
+<details>
+<summary>4.4 · 9B 函数验算及 164 题明细</summary>
 
 ## 9B 函数验算 · 4.4
 
@@ -55,6 +198,11 @@
 `baseline` 为 4.2 原版首答，`first` 为 4.4 新首答，`verified` 为 4.4 最终提交。`_seconds` 表示相应阶段累计耗时。各状态代码沿用下方说明。
 
 本轮 CSV 的 SHA-256 为 `e2fde63f841dd24c8c753594ed6035b0c264893855789ec70ae8c9fd8b714f72`。
+
+</details>
+
+<details>
+<summary>4.2 · 两档权重调整及 4.3 修复预演</summary>
 
 ## 历史实验 · 4.2 权重调整
 
@@ -140,3 +288,5 @@ Nivra 一题一次的首答通过率为通过题数除以 164。Simple Evals 的
 Mac 本机工程版中打开「编程 Agent」，在信任的项目中选中一个 Python 实现文件。点「修复预演」可只运行本机规则，或在「测试副本」中选择「Python · 预演后用模型修复」。
 
 [逐项目通过情况与耗时](repair.csv)　`legacy` 为旧版，`rehearsal` 为仅预演，`hybrid` 为预演后按需调用同档 4B。三种流程使用相同初始项目，旧版和组合流程均在原始 4B 权重下运行，模型最多修复两轮。`passed` 为 1 表示通过，`seconds` 表示秒数。
+
+</details>

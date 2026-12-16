@@ -1,0 +1,17 @@
+model,version,humaneval_percent,source
+GPT-4o,2024-05-13,91.0,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+GPT-4o,2024-11-20,90.2,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+GPT-4o mini,2024-07-18,87.2,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+GPT-4.1,2025-04-14,94.5,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+GPT-4.1 mini,2025-04-14,93.8,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+GPT-4.1 nano,2025-04-14,87.0,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+o1-preview,预览版,92.4,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+o3-mini,medium,96.3,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+o4-mini,标准档,97.3,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+Claude 3 Opus,初代,84.9,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+Claude 3.5 Sonnet,3.5,92.0,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+Gemini 1.5 Pro,1.5,71.9,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+Llama 3.1,8B,72.6,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+Llama 3.1,70B,80.5,https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results
+DeepSeek-Coder-V2,Lite-Instruct,81.1,https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation
+DeepSeek-Coder-V2,Instruct,90.2,https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation
