@@ -2,6 +2,24 @@
 
 ### HumanEval
 
+#### 9B 函数验算 · 4.4
+
+2026-12-16 · Apple M5 · 16 GB · 本机工程版。三组均使用同一份 Qwen3.5-9B 4 位权重。
+
+**验算后通过 155/164（94.5%），高于两版 GPT-4o 的历史公开值。与原版首答相比，多通过 15 题。** 新首答为 133/164（81.1%），比原版首答少通过 7 题。验算把 24 道错误首答改对，也把 2 道正确首答改错。单题中位耗时从新首答的 7.2 秒增至 78.7 秒。
+
+| Nivra 9B · Mac | 通过 | 通过率 | 对 GPT-4o 首发版 | 对 GPT-4o 11 月版 | 对初代 Opus | 中位耗时 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4.2 · 原版首答 | 140 / 164 | 85.4% | -5.6 | -4.8 | +0.5 | 12.6 秒 |
+| 4.4 · 新首答 | 133 / 164 | 81.1% | -9.9 | -9.1 | -3.8 | 7.2 秒 |
+| 4.4 · 验算后 | 155 / 164 | 94.5% | +3.5 | +4.3 | +9.6 | 78.7 秒 |
+
+“验算后”记录的是额外推理和本地执行后的系统成绩。每道题只提交一份最终实现，未依据正式测试结果选择答案。 首发 GPT-4o（2024-05-13）为 91.0%，GPT-4o（2024-11-20）为 90.2%，初代 Claude 3 Opus 为 84.9%。来源为 [OpenAI Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md)。差值单位为百分点。在线模型未在本机重跑，提示、采样、运行环境和计算预算不同。 结果只描述这份公开 Python 题库上的表现，不能证明整体能力领先。公开题目可能出现在预训练数据中。
+
+[技术报告](humaneval.md) · [逐题记录](verified-9b.csv) · [下载新版离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.4-HumanEval-9B-Report.html)
+
+#### 4.2 权重调整实验 · 历史记录
+
 Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后端各跑两轮，每轮 164 题，共 656 份首答。
 
 **原版 9B 通过 140 题（85.4%），比初代 Opus 的公开值高 0.5 个百分点，比 11 月版和首发版 GPT-4o 分别低 4.8 和 5.6 个百分点。调整后两个档位的中位用时都缩短了，但各少通过 12 题。客户端保留原权重。**
@@ -17,7 +35,7 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 
 这是本机工程版的单函数编程测试。公开安装包、完整 Agent、图片和视频能力都不在本次结论范围内。候选权重和训练配置仅在本地保留。
 
-[技术报告与逐题变化](humaneval.md) · [164 题 × 4 轮记录](humaneval.csv) · [下载离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-HumanEval-164-Report.html)
+[技术报告与逐题变化](humaneval.md) · [164 题 × 4 轮记录](humaneval.csv) · [下载 4.2 实验报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-HumanEval-164-Report.html)
 
 ### 修复预演
 
@@ -55,7 +73,7 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 
 | 基准 | Nivra · 各平台 | GPT-4o · 2024-11-20 | Claude 3 Opus · 初代 | Gemini 1.5 Pro |
 | --- | --- | --- | --- | --- |
-| [HumanEval · Python](humaneval.md) | Mac 默认 4B 80.5% / 9B 85.4% · Windows 未测 | 90.2% | 84.9% | 71.9% |
+| [HumanEval · Python](humaneval.md) | Mac 原版 4B 80.5% / 9B 85.4% · 9B 验算后 94.5% · Windows 未测 | 90.2% | 84.9% | 71.9% |
 | MATH · 数学 | 未测 | 68.5% | 60.1% | 58.5% |
 | MMLU · 综合知识 | 未测 | 85.7% | 86.8% | 81.9% |
 | MGSM · 多语言数学 | 未测 | 90.3% | 90.7% | 88.7% |
