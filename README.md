@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/nivra.png" width="92" alt="Nivra"></p>
 <h1 align="center">Nivra 1.0 · WE YOUNG</h1>
 <p align="center"><b>随身携带的离线 AI 创作工作室</b><br>在本机读文档、写代码、画图、做短片。装好所需组件后，断网也能继续工作。</p>
-<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0"><b>下载 Nivra 1.0</b></a>　·　<a href="MODEL_CARD.md">模型说明</a>　·　<a href="#humaneval">编程评测</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a></p>
+<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0"><b>下载 Nivra 1.0</b></a>　·　<a href="MODEL_CARD.md">模型说明</a>　·　<a href="#humaneval">编程评测</a>　·　<a href="#aime-2024">数学推理</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a></p>
 
 **2026 年 12 月 17 日 · Nivra 1.0 正式发布，持续优化中。** 这是 We Young Open Lab 的首个 Nivra 模型系统版本。我们会继续提高代码首答准确率，缩短等待时间，降低内存占用，并改进文档读取、图片和视频生成。后续实测结果会更新在[技术报告](benchmarks/README.md)中。欢迎通过 [Issues](https://github.com/weyoung-open-lab/Nivra/issues) 反馈使用体验。
 
@@ -15,15 +15,19 @@ Nivra 使用 **Qwen3.5** 处理对话、编程和读图，使用 **DreamShaper 8
 
 ## Benchmarks
 
+**公开客户端**　Windows 1.1 的 9B 在 5 道编程题中通过 43/44 个用例，其中 4 道题通过了所有用例。4B 通过 34/44 个用例，单题中位耗时 42.8 秒。[逐题看代码表现](#coding)
+
+**本机研究结果**　在 16 GB 内存的 Mac 上，4.5 工程版 9B 复核后通过 **95.1%** 的 HumanEval 题目。早期 9B 原型在 [AIME 2024](#aime-2024) 长推理全卷中答对 **9/30（30.0%）**，Windows 默认模式为 0/30。各版本分别计分。
+
 ### HumanEval
 
 #### 4.5 · 9B 和 4B 函数验算
 
 2026-12-16 至 2026-12-17 · Mac 工程版 · Apple M5 / 16 GB · Python 3.11 · 每组 164 题
 
-**9B 复核版**　首答通过 145 题，复核后通过 156 题（95.1%）。相比 4.4，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒变为 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒变为 37.7 秒。
+**9B 复核版**　在 164 道 Python 函数题中，首答通过 145 题。复核保留了这 145 题，另改对 11 题，最终通过 **156/164（95.1%）**。与 4.4 相比，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒降至 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒增至 37.7 秒。
 
-**4B**　独立完成 164 题，首答通过 142 题，验算后通过 149 题（90.9%）。
+**4B**　全程只用 4B，首答通过 142 题，验算后通过 **149/164（90.9%）**。单题总耗时中位数为 44.3 秒，比 9B 复核版短 14.4 秒。验算改对 11 题，改错 4 题，净增 7 题。
 
 | Nivra · Mac | 首答通过 | 验算后通过 | 单题总耗时 | 比 GPT-4o 首发版¹ |
 | --- | ---: | ---: | ---: | ---: |
@@ -36,7 +40,7 @@ Nivra 使用 **Qwen3.5** 处理对话、编程和读图，使用 **DreamShaper 8
 
 GPT-4o 首发版为 91.0%，2024 年 11 月版为 90.2%。分数来自 [OpenAI Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results)。Nivra 验算时可追加推理并在本机运行代码，外部模型的提示和计算预算不同，分数只供参考。
 
-9B 复核版达到三个预设目标，设为 4.5 工程版的函数验算默认选项。4.4 和 4.5 标准版仍可选。 三轮均使用相同的公开题。独立重跑可以检查结果能否复现，不能替代对未见题目的测试。运行负载和调度不同，时间差仅供本机参考。
+9B 复核版达到三个预设目标，设为 4.5 工程版的函数验算默认选项。4.4 和 4.5 标准版仍可选。三轮均使用相同的公开题。独立重跑可以检查结果能否复现，不能替代对未见题目的测试。运行负载和调度不同，时间差仅供本机参考。
 
 <details>
 <summary>复测前的补充实验</summary>
@@ -45,7 +49,7 @@ GPT-4o 首发版为 91.0%，2024 年 11 月版为 90.2%。分数来自 [OpenAI S
 
 </details>
 
-[完整报告与 16 组模型参考](benchmarks/humaneval.md) · [复核版逐题成绩](benchmarks/humaneval-45-review.csv) · [标准版逐题成绩](benchmarks/humaneval-45.csv) · [补充实验](benchmarks/humaneval-45-extra.csv) · [下载离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.5-HumanEval-Report.html)
+[完整报告与 16 组模型参考](benchmarks/humaneval.md) · [复核版逐题成绩](benchmarks/humaneval-45-review.csv) · [标准版逐题成绩](benchmarks/humaneval-45.csv) · [补充实验](benchmarks/humaneval-45-extra.csv) · [离线报告原文件，另存为 HTML](https://github.com/weyoung-open-lab/Nivra/raw/refs/heads/main/benchmarks/report.html) · [查看原报告存档](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.5-HumanEval-Report.html)
 
 <details>
 <summary>查看 4.4 验算和 4.2 权重实验</summary>
@@ -106,7 +110,7 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 
 **2026 年 12 月 15 日 · Windows 1.1**　同一组 5 道 Python 题、44 个固定用例、30 道 AIME 2024 数学题。每题新建会话，关闭深思，只评首次回答。计时包含启动和载入模型，排除下载时间。
 
-| 模型 | 编程用例 | 整题全对 | 编程中位耗时 | AIME 2024 | 数学中位耗时 |
+| 模型 | 编程用例 | 整题全对 | 编程中位耗时 | AIME 2024 · 默认 | 数学中位耗时 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2B | 9 / 44 | 0 / 5 | 164.5 秒 | 0 / 30 | 6.2 秒 |
 | 4B | 34 / 44 | 3 / 5 | **42.8 秒** | 0 / 30 | 13.7 秒 |
@@ -115,7 +119,7 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 
 **怎么选**　日常编程可以从 4B 开始，本轮单题中位耗时最短。内存充足、重视边界条件时可选 9B。2B 有三次没能写完代码块，更适合轻量问答。三档分别使用 Windows Server 2022 托管 CPU 测试机，实际用时会随硬件和负载变化。
 
-**与旧版 GPT-4o 的差距**　要求直接给出整数时，Windows 三档在 AIME 2024 上都是 **0 / 30**，低于 OpenAI 公布的 [12%](https://openai.com/index/learning-to-reason-with-llms/) 和 [13.1%](https://openai.com/index/gpt-4-1/)。9B 开启深思后，两卷首题都由错转对。只复测了两题，无法估算深思模式的整卷成绩。
+**开启深思后**　Windows 9B 在两卷首题上从 0/2 变为 2/2，只复测了这两题。完整的 30 题长推理记录来自 Mac 9B 原型，详见 [AIME 2024 与 GPT-4o 历史参考](#aime-2024)。
 
 [编程](#coding) · [数学与 GPT-4o](#aime-2024) · [鹈鹕骑车](#svg) · [写实创作](#samples) · [功能与离线验证](#verification) · [下载 Windows 1.1 原始报告 · HTML](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-1.1.0-GPT-4o-Report.html)
 
@@ -124,11 +128,12 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 | 基准 | Nivra · 各平台 | GPT-4o · 2024-11-20 | Claude 3 Opus · 初代 | Gemini 1.5 Pro |
 | --- | --- | --- | --- | --- |
 | [HumanEval · Python](benchmarks/humaneval.md) | Mac 4.5 验算后 4B 90.9% / 9B 复核 95.1% · Windows 未测 | 90.2% | 84.9% | 71.9% |
+| [AIME 2024](#aime-2024) | Mac 9B 原型长推理 30.0% · Windows 默认 0.0% · 4.5 未测 | [13.1%](https://openai.com/index/gpt-4-1/) | 此处未列 | 此处未列 |
 | MATH · 数学 | 未测 | 68.5% | 60.1% | 58.5% |
 | MMLU · 综合知识 | 未测 | 85.7% | 86.8% | 81.9% |
 | MGSM · 多语言数学 | 未测 | 90.3% | 90.7% | 88.7% |
 
-在线模型数值取自 OpenAI 的 [Simple Evals 汇总表](https://github.com/openai/simple-evals#readme)。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。
+AIME 参考值见该行链接，其余在线模型数值取自 OpenAI 的 [Simple Evals 汇总表](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results)。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。
 
 ### Coding
 
@@ -170,26 +175,27 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 
 ### AIME 2024
 
-**为什么默认模式都是 0 / 30？**　Windows 每题只答一次，直接给整数，最多输出 128 个词元。90 次里，60 次能解析出整数但数值错误，30 次未满足格式要求（2B 10 次、4B 6 次、9B 14 次）。记录保留了解析值与回复哈希，无法从哈希还原格式错误的原文。
+**Mac 9B 原型在 16 GB 内存上完成两轮全卷，长推理多答对 8 题。** 思考上限从 1,024 增至 4,096 个词元后，正确率从 3.3% 升到 **30.0%**，单题中位耗时从 53.8 秒增至 220.2 秒。格式错误也从 4 题增至 10 题。
 
-两卷各 15 题。仅接受独立的 0 至 999 整数或符合要求的 `\boxed{}` 答案，格式错误也计入总题数。Mac 原型两行分别采用 1,024 和 4,096 个思考词元的上限，各跑完整的 30 题。
+Windows 2B、4B、9B 默认模式各为 **0/30**。Windows 9B 深思仅复测两题，Mac 4.5 工程版 4B 和 9B 均无 AIME 全卷成绩。
+
+两卷各 15 题。只接受规定格式的 0 至 999 整数，格式错误也计入总题数。
 
 | 版本与思考预算 | I 卷 | II 卷 | 合计 | 正确率 | 格式错误 | 中位耗时 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mac 原型 9B · 4,096 | 4 / 15 | 5 / 15 | 9 / 30 | 30.0% | 10 | 220.2 秒 |
+| Mac 原型 9B · 1,024 | 1 / 15 | 0 / 15 | 1 / 30 | 3.3% | 4 | 53.8 秒 |
 | Windows 2B | 0 / 15 | 0 / 15 | 0 / 30 | 0.0% | 10 | 6.2 秒 |
 | Windows 4B | 0 / 15 | 0 / 15 | 0 / 30 | 0.0% | 6 | 13.7 秒 |
 | Windows 9B | 0 / 15 | 0 / 15 | 0 / 30 | 0.0% | 14 | 28.6 秒 |
-| Mac 原型 9B · 1,024 | 1 / 15 | 0 / 15 | 1 / 30 | 3.3% | 4 | 53.8 秒 |
-| Mac 原型 9B · 4,096 | 4 / 15 | 5 / 15 | 9 / 30 | 30.0% | 10 | 220.2 秒 |
 | GPT-4o · 2024 年报告 | 未列 | 未列 | 仅均值 | [12%](https://openai.com/index/learning-to-reason-with-llms/) | 未列 | 未列 |
 | GPT-4o · 2024-11-20 | 未列 | 未列 | 仅比例 | [13.1%](https://openai.com/index/gpt-4-1/) | 未列 | 未列 |
 
-| GPT-4o 历史参考 | AIME 2024 | 来源 |
-| --- | ---: | --- |
-| 2024 年报告 | 12% | [OpenAI · Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)，平均每 15 题答对 1.8 题 |
-| 2024-11-20 快照 | 13.1% | [OpenAI · GPT-4.1 对照表](https://openai.com/index/gpt-4-1/)，取 GPT-4o 一列 |
+Mac 9B 原型长推理的 30.0% 比 [GPT-4o 2024-11-20 的历史值 13.1%](https://openai.com/index/gpt-4-1/) 高 16.9 个百分点。提示、计算预算、抽样和计分方式不同，未在同一条件下对测。
 
-旧 Mac 原型在较长思考预算下答对 9 题，数值高于两项历史参考。公开题可能进入后发模型的训练资料。双方的采样、提示、推理预算和评分程序有差异，本次未重新调用 GPT-4o，无法由此推断整体能力排名。
+**多答对了哪些题？**　长推理保留了短推理答对的 I 卷第 2 题，另外答对 I 卷第 1、6、7 题和 II 卷第 1、2、3、4、13 题。两轮都计入全部 30 题，各自独立评分。 [逐题成绩](benchmarks/aime2024.csv)
+
+**默认模式的限制**　Windows 默认模式关闭深思，每题直接回答一次，输出上限为 128 个词元。三档合计 90 次作答，其中 60 次整数数值错误，30 次格式不符。仅修正输出格式无法解决全部问题。
 
 **9B 深思复测**　取两卷第一题，分别使用最多 2,048 个思考词元。结果单列，不并入默认成绩。
 
@@ -197,6 +203,10 @@ Apple M5 · 16 GB · Python 3.11。Nivra 4.2 本地工程版的两档编程后�
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | I · 1 | 204 | 90 | 32.1 秒 | **204 ✓** | 553.1 秒 | 无逐题记录 |
 | II · 1 | 73 | 142 | 19.8 秒 | **73 ✓** | 431.5 秒 | 无逐题记录 |
+
+**数学评测计划**　计划让 4B 和 9B 分别完成两卷 30 题。先记录独立推导的首答，再用本地工具复算，通过多条解题路径交叉检查，提交前校验整数格式。届时将分别报告首答和最终成绩、改对和改错的题数、格式错误和等待时间。**9B 的目标为 15/30（50%），尚未实测。**
+
+[测试方法和时间对照](benchmarks/README.md#aime-results) · [两题深思记录](benchmarks/reasoning.csv)
 
 <details>
 <summary><b>展开全部 30 道题的答案与用时</b></summary>

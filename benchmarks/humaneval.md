@@ -2,9 +2,9 @@
 
 2026-12-16 至 2026-12-17 · Mac 工程版 · Apple M5 / 16 GB · Python 3.11 · 每组 164 题
 
-**9B 复核版**　首答通过 145 题，复核后通过 156 题（95.1%）。相比 4.4，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒变为 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒变为 37.7 秒。
+**9B 复核版**　在 164 道 Python 函数题中，首答通过 145 题。复核保留了这 145 题，另改对 11 题，最终通过 **156/164（95.1%）**。与 4.4 相比，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒降至 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒增至 37.7 秒。
 
-**4B**　独立完成 164 题，首答通过 142 题，验算后通过 149 题（90.9%）。
+**4B**　全程只用 4B，首答通过 142 题，验算后通过 **149/164（90.9%）**。单题总耗时中位数为 44.3 秒，比 9B 复核版短 14.4 秒。验算改对 11 题，改错 4 题，净增 7 题。
 
 | Nivra · Mac | 首答通过 | 验算后通过 | 单题总耗时 | 比 GPT-4o 首发版¹ |
 | --- | ---: | ---: | ---: | ---: |
@@ -15,11 +15,11 @@
 
 ¹ 差值按验算通过率减去 GPT-4o 首发版的 91.0% 计算，单位为百分点。总耗时取单题中位数，已含首答。
 
-9B 复核版达到三个预设目标，设为 4.5 工程版的函数验算默认选项。4.4 和 4.5 标准版仍可选。 三个目标分别是首答超过 133 题、验算通过至少 155 题、总耗时中位数低于 78.7 秒。
+9B 复核版达到三个预设目标，设为 4.5 工程版的函数验算默认选项。4.4 和 4.5 标准版仍可选。三个目标分别是首答超过 133 题、验算通过至少 155 题、总耗时中位数低于 78.7 秒。
 
 GPT-4o 首发版为 91.0%，2024 年 11 月版为 90.2%。分数来自 [OpenAI Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results)。Nivra 验算时可追加推理并在本机运行代码，外部模型的提示和计算预算不同，分数只供参考。
 
-[模型主页](../README.md#humaneval) · [下载离线报告](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.5-HumanEval-Report.html) · [标准版 164 题明细](humaneval-45.csv) · [外部参考数据](humaneval-references.csv)
+[模型主页](../README.md#humaneval) · [离线报告原文件，另存为 HTML](https://github.com/weyoung-open-lab/Nivra/raw/refs/heads/main/benchmarks/report.html) · [查看原报告存档](https://github.com/weyoung-open-lab/Nivra/releases/download/v1.1.0/Nivra-4.5-HumanEval-Report.html) · [标准版 164 题明细](humaneval-45.csv) · [外部参考数据](humaneval-references.csv)
 
 ## 复核版的独立复测
 

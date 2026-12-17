@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Nivra 4.5 · 9B 与 4B 编程测试</title>
+<title>Nivra · 离线编程与数学推理技术报告</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#1d3331;--mid:#536762;--green:#00675a;--hair:#dbe0d9;--cream:#f8f8f4;--gold:#8a491a;--mint:#e2eee8}
@@ -120,13 +120,36 @@ ol,ul{padding-left:22px}li{margin:7px 0}footer{padding:28px 0 46px}.links{displa
 }
 @media print{#overview{break-after:page}#overview .result:first-child{print-color-adjust:exact}#overview details:not([open]){display:none}}
 
+
+#math .expect{font-size:15px;margin:17px 0;color:var(--mid)}
+#math .aim-panel{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:clamp(15px,3.3vw,32px);margin:22px 0}
+#math .aim-lead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+#math .aim-lead b{font-size:20px;color:#123f38}
+#math .aim-lead span,#math .key46{font-size:13px;color:var(--mid)}
+#math .aim-line{display:grid;grid-template-columns:161px 1fr 1fr 98px;gap:22px;align-items:center;margin-top:19px}
+#math .aim-line b,#math .aim-line small{display:block}
+#math .aim-line small{font-size:13px;line-height:1.5;color:var(--mid)}
+#math .aim-paper{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+#math .aim-paper span{font-size:11px;color:var(--mid);text-align:center;padding:5px 0;border-radius:4px;background:#eef1ed}
+#math .aim-paper .gain{background:#126556;color:white;font-weight:700}
+#math .aim-paper .both{background:#c6e4d8;color:#103a30;font-weight:700}
+#math .aim-score{text-align:right;color:#114f43}
+#math .aim-score b{font:700 24px/1.3 Georgia,serif}
+#math .key46{display:flex;flex-wrap:wrap;gap:4px 17px;margin-top:19px;align-items:center}
+#math .key46 span:before{content:"";width:11px;height:11px;display:inline-block;background:#eef1ed;border-radius:3px;vertical-align:middle;margin-right:5px}
+#math .key46 .g:before{background:#126556}
+#math .key46 .b:before{background:#c6e4d8}
+#math .aim-note{border-top:1px solid var(--hair);margin:18px 0 0;padding:14px 0 0;font-size:15px;color:var(--ink)}
+#math .aim-summary tbody tr:first-child td{background:#edf6f0;font-weight:bold}
+@media(max-width:890px){#math .aim-line{grid-template-columns:1fr 1fr;gap:8px 15px}#math .aim-h{grid-area:1/1}#math .aim-score{grid-area:1/2}#math .aim-line .aim-col{grid-column:1/-1}#math .aim-paper{gap:2px}#math .aim-line{border-top:1px solid var(--hair);padding-top:13px}}
+@media print{#math .aim-panel{break-inside:avoid;print-color-adjust:exact}}
 </style>
 </head>
 <body><main id="top">
-<header><div class="logo">Nivra <span class="tag">　WE YOUNG</span></div><nav><a href="#overview">本轮结果</a><a href="#references45">模型参考</a><a href="#verify9b">4.4 记录</a><a href="#humaneval">权重实验</a><a href="#rehearsal">修复预演</a><a href="#code">编程</a><a href="#math">数学</a><a href="#svg">鹈鹕测试</a><a href="#media">图片与视频</a><a href="#tests">验收</a></nav></header>
+<header><div class="logo">Nivra <span class="tag">　WE YOUNG</span></div><nav><a href="#overview">本轮结果</a><a href="#references45">模型参考</a><a href="#verify9b">4.4 记录</a><a href="#humaneval">权重实验</a><a href="#rehearsal">修复预演</a><a href="#code">编程</a><a href="#math">AIME 2024</a><a href="#svg">鹈鹕测试</a><a href="#media">图片与视频</a><a href="#tests">验收</a></nav></header>
 
 <section id="overview">
-<div class="pre"><span>NIVRA　/　4.5　·　MAC</span><span>2026.12.17　·　离线报告</span></div>
+<div class="pre"><span>NIVRA　/　4.5　·　MAC 工程版</span><span>2026.12.17　·　离线报告</span></div>
 <h1>HumanEval 编程测试</h1>
 <p class="platform">每组 164 道 Python 函数题　·　Apple M5 / 16 GB　·　离线实测</p>
 <div class="summaries"><article class="result"><div class="topline"><h2>Nivra 9B · 复核</h2><span class="rowlabel">验算后通过率</span></div>
@@ -134,7 +157,7 @@ ol,ul{padding-left:22px}li{margin:7px 0}footer{padding:28px 0 46px}.links{displa
  <div class="data"><div><div class="thin">首答通过</div><b>145 题</b></div><div><div class="thin">每题总耗时中位数</div><b>58.7 秒</b></div></div></article><article class="result"><div class="topline"><h2>Nivra 4B</h2><span class="rowlabel">验算后通过率</span></div>
  <div class="mainnumber"><span class="score">90.9%</span><span class="narrow">149 / 164 题</span></div>
  <div class="data"><div><div class="thin">首答通过</div><b>142 题</b></div><div><div class="thin">每题总耗时中位数</div><b>44.3 秒</b></div></div></article></div>
-<div class="insights"><p><b>9B 复核版　</b>相比 4.4，首答多通过 12 题，最终多通过 1 题。单题总耗时中位数从 78.7 秒变为 58.7 秒，缩短 25.4%。首答中位耗时从 7.2 秒变为 37.7 秒。</p><p><b>4B　</b>只用 4B 完成全部题目。验算改对 11 题，改错 4 题，净增 7 题。</p></div>
+<div class="insights"><p><b>9B 复核版　</b>保留首答通过的 145 题，另改对 11 题。相比 4.4，单题总耗时中位数从 78.7 秒降至 58.7 秒，缩短 25.4%。首答从 7.2 秒增至 37.7 秒。</p><p><b>4B　</b>独立完成全卷，验算改对 11 题，改错 4 题，净增 7 题。单题中位耗时比 9B 复核版少 14.4 秒。公开包不含上述工程版的专有验算功能。</p></div>
 <div class="hist"><b>GPT-4o 历史参考</b><span>首发版　91.0%</span><span>2024 年 11 月版　90.2%</span><a href="#references45">查看 16 组参考 ↓</a></div>
 <h3>升级前后的准确率与用时</h3>
 <div class="scroll mini"><table><thead><tr><th scope="col">版本</th><th scope="col">首答</th><th scope="col">验算后</th><th scope="col">总耗时</th><th scope="col">对 GPT-4o 首发版¹</th></tr></thead><tbody><tr><td>9B · 4.4</td><td>133 题 <span>81.1%</span></td><td>155 题 <span>94.5%</span></td><td>78.7 秒</td><td>+3.5</td></tr><tr><td>9B · 4.5</td><td>145 题 <span>88.4%</span></td><td>154 题 <span>93.9%</span></td><td>74.1 秒</td><td>+2.9</td></tr><tr><td>9B · 4.5 复核</td><td>145 题 <span>88.4%</span></td><td>156 题 <span>95.1%</span></td><td>58.7 秒</td><td>+4.1</td></tr><tr><td>4B · 4.5</td><td>142 题 <span>86.6%</span></td><td>149 题 <span>90.9%</span></td><td>44.3 秒</td><td>-0.1</td></tr></tbody></table></div>
@@ -206,8 +229,8 @@ ol,ul{padding-left:22px}li{margin:7px 0}footer{padding:28px 0 46px}.links{displa
 <p>三档模型各做同样的 5 道 Python 编程题、30 道数学题和 1 道 SVG 绘图题。下方显示 Windows 默认模式的首次回答，编程按 44 个固定用例计分。</p>
 <div class="cards"><div class="card"><b>2B　·　轻量</b><div class="num">9 <span>/ 44　编程用例</span></div><meter min="0" max="44" value="9">9</meter><small>整题通过 0 / 5　·　数学 0 / 30<br>编程单题中位耗时 164.5 秒</small></div><div class="card"><b>4B　·　均衡</b><div class="num">34 <span>/ 44　编程用例</span></div><meter min="0" max="44" value="34">34</meter><small>整题通过 3 / 5　·　数学 0 / 30<br>编程单题中位耗时 42.8 秒</small></div><div class="card"><b>9B　·　大模型</b><div class="num">43 <span>/ 44　编程用例</span></div><meter min="0" max="44" value="43">43</meter><small>整题通过 4 / 5　·　数学 0 / 30<br>编程单题中位耗时 110.7 秒</small></div><div class="card"><b>GPT-4o　·　2024-11-20</b><div class="num">13.1% <span>AIME 2024</span></div><small>公开参考 · 无本组编程答卷和同机用时<br><a href="https://openai.com/index/gpt-4-1/" target="_blank" rel="noopener noreferrer">OpenAI 公布的成绩 ↗</a></small></div></div>
 <p>内存 8 GB 可先用 2B 做短问答。16 GB 日常编程可选 4B，这一轮等待时间最短。内存 24 GB 以上、重视边界条件时优先考虑 9B。写实创作另装 Studio 组件，显卡主要影响图片和视频。</p>
-<aside><strong>和旧版 GPT-4o 相比，差距在哪里？</strong>　AIME 2024 要求直接给整数，三档默认模式都答对 0 / 30，低于旧版 GPT-4o 的公开参考值 12% 和 13.1%。9B 开启深思后，两卷首题均由错转对，未用深思跑全卷。 <a href="#math">查看方法与来源</a>。本次没有调用 GPT-4o。历史评测条件不同，无法据此判断哪一款的整体能力更强。</aside>
-<h3>在线模型历史参考</h3><div class="scroll"><table><thead><tr><th>基准</th><th>Nivra · 各平台</th><th>GPT-4o · 2024-11-20</th><th>Claude 3 Opus · 初代</th><th>Gemini 1.5 Pro</th></tr></thead><tbody><tr><td>HumanEval · Python</td><td><a href="#verify9b">Mac 9B 验算后 94.5%</a> · Windows 未测</td><td>90.2%</td><td>84.9%</td><td>71.9%</td></tr><tr><td>MATH · 数学</td><td>未测</td><td>68.5%</td><td>60.1%</td><td>58.5%</td></tr><tr><td>MMLU · 综合知识</td><td>未测</td><td>85.7%</td><td>86.8%</td><td>81.9%</td></tr><tr><td>MGSM · 多语言数学</td><td>未测</td><td>90.3%</td><td>90.7%</td><td>88.7%</td></tr></tbody></table></div><p class="note">在线模型数值取自 OpenAI 的 <a href="https://github.com/openai/simple-evals#readme" target="_blank" rel="noopener noreferrer">Simple Evals 汇总表 ↗</a>。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。</p>
+<aside><strong>Windows 默认与深思模式</strong>　9B 在 5 道编程题中通过了 43/44 个用例。数学测试的三档默认模式均为 0/30。9B 开启深思后，两卷首题从 0/2 变为 2/2，尚未完成全卷深思测试。<a href="#math">查看 Mac 原型全卷与 GPT-4o 参考值</a></aside>
+<h3>在线模型历史参考</h3><div class="scroll"><table><thead><tr><th>基准</th><th>Nivra · 各平台</th><th>GPT-4o · 2024-11-20</th><th>Claude 3 Opus · 初代</th><th>Gemini 1.5 Pro</th></tr></thead><tbody><tr><td>HumanEval · Python</td><td><a href="#overview">Mac 4.5 工程版 9B 复核 95.1% · 4B 验算 90.9%</a> · Windows 未测</td><td>90.2%</td><td>84.9%</td><td>71.9%</td></tr><tr><td><a href="#math">AIME 2024</a></td><td>Mac 原型长推理 30.0% · Windows 默认 0.0%</td><td><a href="https://openai.com/index/gpt-4-1/">13.1%</a></td><td>此处未列</td><td>此处未列</td></tr><tr><td>MATH · 数学</td><td>未测</td><td>68.5%</td><td>60.1%</td><td>58.5%</td></tr><tr><td>MMLU · 综合知识</td><td>未测</td><td>85.7%</td><td>86.8%</td><td>81.9%</td></tr><tr><td>MGSM · 多语言数学</td><td>未测</td><td>90.3%</td><td>90.7%</td><td>88.7%</td></tr></tbody></table></div><p class="note">AIME 来源见表中链接，其余在线模型数值取自 OpenAI 的 <a href="https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results" target="_blank" rel="noopener noreferrer">Simple Evals 汇总表 ↗</a>。Claude 和 Gemini 为表中转引的历史报告值，提示方式可能不同。Nivra 的 44 个编程用例和 AIME 2024 分别独立计分，不能代替 HumanEval 和 MATH。未测项不计零分，也不参与排名。</p>
 </section>
 <section id="code">
 <div class="kicker tag">01　/　PYTHON</div>
@@ -273,17 +296,26 @@ def merge_intervals(xs):
 </section>
 <section id="math">
 <div class="kicker tag">02　/　AIME 2024</div>
-<h2>同一届竞赛，不同的推理预算</h2>
-<p>为什么默认模式都是 0 / 30？　Windows 每题只答一次，直接给整数，最多输出 128 个词元。90 次里，60 次能解析出整数但数值错误，30 次未满足格式要求（2B 10 次、4B 6 次、9B 14 次）。记录保留了解析值与回复哈希，无法从哈希还原格式错误的原文。</p>
-<p>Windows 各答 I、II 两卷共 30 道题，关闭深思。每题一次，只传题干和要求，不附解答或参考答案。普通模式的单整数请求最多输出 128 个词元。只接受独立的 0 至 999 整数或符合要求的 boxed 答案，格式不符也计错。</p>
-<div class="scroll"><table><thead><tr><th>测试版本</th><th>I 卷</th><th>II 卷</th><th>总分</th><th>正确率</th><th>格式错误</th><th>中位耗时</th></tr>
+<h2>Mac 9B 原型长推理多答对 8 题</h2>
+<p>把思考上限从 1,024 提高到 4,096 个词元，同一组 30 道题的正确率从 3.3% 升至 <strong>30.0%</strong>。公开客户端与 Mac 4.5 工程版的数学表现需分别评估。</p>
+<div class="aim-panel">
+<div class="aim-lead"><b>同一台 Mac，两次完整作答</b><span>9B 早期原型　·　Apple M5 / 16 GB</span></div>
+<div class="aim-line"><div class="aim-h"><b>1,024 词元</b><small>中位耗时 53.8 秒</small></div><div class="aim-col"><small>I 卷　1 / 15</small><div class="aim-paper" role="img" aria-label="I 卷答对第 2 题"><span class="miss" title="I 卷第 1 题 · 本轮未答对">1</span><span class="both" title="I 卷第 2 题 · 两轮均对">2</span><span class="miss" title="I 卷第 3 题 · 本轮未答对">3</span><span class="miss" title="I 卷第 4 题 · 本轮未答对">4</span><span class="miss" title="I 卷第 5 题 · 本轮未答对">5</span><span class="miss" title="I 卷第 6 题 · 本轮未答对">6</span><span class="miss" title="I 卷第 7 题 · 本轮未答对">7</span><span class="miss" title="I 卷第 8 题 · 本轮未答对">8</span><span class="miss" title="I 卷第 9 题 · 本轮未答对">9</span><span class="miss" title="I 卷第 10 题 · 本轮未答对">10</span><span class="miss" title="I 卷第 11 题 · 本轮未答对">11</span><span class="miss" title="I 卷第 12 题 · 本轮未答对">12</span><span class="miss" title="I 卷第 13 题 · 本轮未答对">13</span><span class="miss" title="I 卷第 14 题 · 本轮未答对">14</span><span class="miss" title="I 卷第 15 题 · 本轮未答对">15</span></div></div><div class="aim-col"><small>II 卷　0 / 15</small><div class="aim-paper" role="img" aria-label="II 卷未答对"><span class="miss" title="II 卷第 1 题 · 本轮未答对">1</span><span class="miss" title="II 卷第 2 题 · 本轮未答对">2</span><span class="miss" title="II 卷第 3 题 · 本轮未答对">3</span><span class="miss" title="II 卷第 4 题 · 本轮未答对">4</span><span class="miss" title="II 卷第 5 题 · 本轮未答对">5</span><span class="miss" title="II 卷第 6 题 · 本轮未答对">6</span><span class="miss" title="II 卷第 7 题 · 本轮未答对">7</span><span class="miss" title="II 卷第 8 题 · 本轮未答对">8</span><span class="miss" title="II 卷第 9 题 · 本轮未答对">9</span><span class="miss" title="II 卷第 10 题 · 本轮未答对">10</span><span class="miss" title="II 卷第 11 题 · 本轮未答对">11</span><span class="miss" title="II 卷第 12 题 · 本轮未答对">12</span><span class="miss" title="II 卷第 13 题 · 本轮未答对">13</span><span class="miss" title="II 卷第 14 题 · 本轮未答对">14</span><span class="miss" title="II 卷第 15 题 · 本轮未答对">15</span></div></div><div class="aim-score"><b>3.3%</b><small>1 / 30 题</small></div></div><div class="aim-line"><div class="aim-h"><b>4,096 词元</b><small>中位耗时 220.2 秒</small></div><div class="aim-col"><small>I 卷　4 / 15</small><div class="aim-paper" role="img" aria-label="I 卷答对第 1、2、6、7 题"><span class="gain" title="I 卷第 1 题 · 长推理新增答对">1</span><span class="both" title="I 卷第 2 题 · 两轮均对">2</span><span class="miss" title="I 卷第 3 题 · 本轮未答对">3</span><span class="miss" title="I 卷第 4 题 · 本轮未答对">4</span><span class="miss" title="I 卷第 5 题 · 本轮未答对">5</span><span class="gain" title="I 卷第 6 题 · 长推理新增答对">6</span><span class="gain" title="I 卷第 7 题 · 长推理新增答对">7</span><span class="miss" title="I 卷第 8 题 · 本轮未答对">8</span><span class="miss" title="I 卷第 9 题 · 本轮未答对">9</span><span class="miss" title="I 卷第 10 题 · 本轮未答对">10</span><span class="miss" title="I 卷第 11 题 · 本轮未答对">11</span><span class="miss" title="I 卷第 12 题 · 本轮未答对">12</span><span class="miss" title="I 卷第 13 题 · 本轮未答对">13</span><span class="miss" title="I 卷第 14 题 · 本轮未答对">14</span><span class="miss" title="I 卷第 15 题 · 本轮未答对">15</span></div></div><div class="aim-col"><small>II 卷　5 / 15</small><div class="aim-paper" role="img" aria-label="II 卷答对第 1、2、3、4、13 题"><span class="gain" title="II 卷第 1 题 · 长推理新增答对">1</span><span class="gain" title="II 卷第 2 题 · 长推理新增答对">2</span><span class="gain" title="II 卷第 3 题 · 长推理新增答对">3</span><span class="gain" title="II 卷第 4 题 · 长推理新增答对">4</span><span class="miss" title="II 卷第 5 题 · 本轮未答对">5</span><span class="miss" title="II 卷第 6 题 · 本轮未答对">6</span><span class="miss" title="II 卷第 7 题 · 本轮未答对">7</span><span class="miss" title="II 卷第 8 题 · 本轮未答对">8</span><span class="miss" title="II 卷第 9 题 · 本轮未答对">9</span><span class="miss" title="II 卷第 10 题 · 本轮未答对">10</span><span class="miss" title="II 卷第 11 题 · 本轮未答对">11</span><span class="miss" title="II 卷第 12 题 · 本轮未答对">12</span><span class="gain" title="II 卷第 13 题 · 长推理新增答对">13</span><span class="miss" title="II 卷第 14 题 · 本轮未答对">14</span><span class="miss" title="II 卷第 15 题 · 本轮未答对">15</span></div></div><div class="aim-score"><b>30.0%</b><small>9 / 30 题</small></div></div>
+<div class="key46"><span class="g">新增答对 8 题</span><span class="b">两轮都答对 1 题</span><span>本轮未答对</span>数字为原卷题号</div>
+<p class="aim-note">I 卷第 2 题两轮都答对。长推理在 I 卷多答对 3 题，在 II 卷多答对 5 题。单题中位耗时增加 166.4 秒，格式错误从 4 题增至 10 题。两轮独立计分。</p>
+</div>
+<p class="expect"><strong>GPT-4o 历史参考</strong>　Mac 原型长推理成绩比 <a href="https://openai.com/index/gpt-4-1/">2024-11-20 版的 13.1%</a> 高 16.9 个百分点。提示、计算预算与计分方法不同，未在同一条件下对测。</p>
+<h3>各版本全卷成绩</h3>
+<p>Windows 2B、4B、9B 默认模式各为 0/30。Mac 4.5 工程版暂无 4B 或 9B 的 AIME 全卷数据。</p>
+<div class="scroll aim-summary"><table><thead><tr><th>测试版本</th><th>I 卷</th><th>II 卷</th><th>总分</th><th>正确率</th><th>格式错误</th><th>中位耗时</th></tr>
 </thead><tbody>
+<tr><td>Mac 原型 9B · 4,096</td><td>4 / 15</td><td>5 / 15</td><td>9 / 30</td><td>30.0%</td><td>10</td><td>220.2 秒</td></tr>
+<tr><td>Mac 原型 9B · 1,024</td><td>1 / 15</td><td>0 / 15</td><td>1 / 30</td><td>3.3%</td><td>4</td><td>53.8 秒</td></tr>
 <tr><td>Windows 2B</td><td>0 / 15</td><td>0 / 15</td><td>0 / 30</td><td>0.0%</td><td>10</td><td>6.2 秒</td></tr>
 <tr><td>Windows 4B</td><td>0 / 15</td><td>0 / 15</td><td>0 / 30</td><td>0.0%</td><td>6</td><td>13.7 秒</td></tr>
 <tr><td>Windows 9B</td><td>0 / 15</td><td>0 / 15</td><td>0 / 30</td><td>0.0%</td><td>14</td><td>28.6 秒</td></tr>
-<tr><td>Mac 9B · 1,024</td><td>1 / 15</td><td>0 / 15</td><td>1 / 30</td><td>3.3%</td><td>4</td><td>53.8 秒</td></tr>
-<tr><td>Mac 9B · 4,096</td><td>4 / 15</td><td>5 / 15</td><td>9 / 30</td><td>30.0%</td><td>10</td><td>220.2 秒</td></tr>
-<tr><td>GPT-4o · 2024 年报告</td><td>未列</td><td>未列</td><td>仅均值</td><td><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">12%</a></td><td>未列</td><td>未列</td></tr><tr><td>GPT-4o · 2024-11-20</td><td>未列</td><td>未列</td><td>仅比例</td><td><a href="https://openai.com/index/gpt-4-1/" target="_blank" rel="noopener noreferrer">13.1%</a></td><td>未列</td><td>未列</td></tr></tbody></table></div><h3>9B 开启深思后有什么变化？</h3><p>另取两卷第一题，使用 Windows 9B 深思模式各作答一次，最多消耗 2,048 个思考词元。仅展示两个例子，不并入总成绩。</p><div class="scroll"><table><thead><tr><th>题号</th><th>参考</th><th>默认回答</th><th>用时</th><th>深思回答</th><th>用时</th><th>GPT-4o 参考</th></tr>
+<tr><td>GPT-4o · 2024 年报告</td><td>未列</td><td>未列</td><td>仅均值</td><td><a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">12%</a></td><td>未列</td><td>未列</td></tr><tr><td>GPT-4o · 2024-11-20</td><td>未列</td><td>未列</td><td>仅比例</td><td><a href="https://openai.com/index/gpt-4-1/" target="_blank" rel="noopener noreferrer">13.1%</a></td><td>未列</td><td>未列</td></tr></tbody></table></div><p>Windows 默认模式关闭深思，每题直接回答一次，输出上限为 128 个词元。三档合计 90 次作答，其中 60 次整数数值错误，30 次格式不符。仅修正输出格式无法解决全部问题。仅接受规定格式的 0 至 999 整数，格式不符计错。</p>
+<h3>Windows 9B 深思抽测 · 2/2</h3><p>另取两卷第一题，使用 Windows 9B 深思模式各作答一次，最多消耗 2,048 个思考词元。仅展示两个例子，不并入总成绩。</p><div class="scroll"><table><thead><tr><th>题号</th><th>参考</th><th>默认回答</th><th>用时</th><th>深思回答</th><th>用时</th><th>GPT-4o 参考</th></tr>
 </thead><tbody>
 <tr><td>I · 1</td><td>204</td><td>90</td><td>32.1 秒</td><td>204</td><td>553.1 秒</td><td>无逐题记录</td></tr>
 <tr><td>II · 1</td><td>73</td><td>142</td><td>19.8 秒</td><td>73</td><td>431.5 秒</td><td>无逐题记录</td></tr>
@@ -293,8 +325,8 @@ def merge_intervals(xs):
 <tr><td>4B</td><td>0 / 30</td><td>0 / 30</td><td>514.5 秒</td><td>428.4 秒</td><td>29.0 秒</td><td>24.5 秒</td><td>无同机数据</td></tr>
 </tbody></table></div><p class="note">调整前的 9B 任务在本报告封版时还没有完整记录，未列入前后对照。本版 9B 已完成两卷共 30 题。</p></details>
 <aside><strong>GPT-4o 历史参考</strong>　OpenAI 的 <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">2024 年报告</a>记录平均 12%（每 15 题平均 1.8 题）。<a href="https://openai.com/index/gpt-4-1/" target="_blank" rel="noopener noreferrer">后续对照表</a>中，GPT-4o（2024-11-20）是 13.1%。这两条来自不同报告，均未换算成虚构的单轮答对题数。</aside>
-<h3>旧 Mac 原型为何单列</h3>
-<p>Apple M5、16 GB 内存的 9B 原型在 1,024 词元思考预算下答对 1 题。提高到 4,096 后重跑 30 题，答对 9 题，中位耗时约 220 秒。两轮独立计分。后一次的 30% 高于上述历史参考值，不能代替 Windows 1.1 的成绩。</p>
+<h3>下一步的数学评测计划</h3>
+<p>拟让 4B、9B 各自独立推导，再由本地工具复算，通过多条路径交叉检查，最后校验整数格式。两档分别记录 30 题的首答、最终结果、纠错、误改与耗时。<strong>9B 目标为 15/30（50%），尚未实测。</strong></p>
 <details><summary>查看全部 30 道题的答案与参考值</summary><p class="note">✓ 表示正确，— 表示格式不符。点击题号可联网查看原题。</p><div class="scroll"><table id="scores"><thead><tr><th>题号</th><th>参考</th><th>2B</th><th>4B</th><th>9B</th><th>Mac 9B · 1,024</th><th>Mac 9B · 4,096</th><th>GPT-4o 参考</th></tr>
 </thead><tbody>
 <tr><td><a href="https://artofproblemsolving.com/wiki/index.php/2024_AIME_I_Problems/Problem_1" target="_blank" rel="noopener noreferrer">I · 1</a></td><td>204</td><td>—</td><td>120</td><td>90</td><td>144</td><td><span class="ok">✓ 204</span></td><td>无逐题记录</td></tr>
