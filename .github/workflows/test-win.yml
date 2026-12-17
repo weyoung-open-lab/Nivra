@@ -21,8 +21,13 @@ jobs:
         run: |
           call Nivra-Windows.cmd <nul 2>progress.txt
           if errorlevel 1 exit /b 1
-          tar.exe -xf Nivra-1.0-Windows-x64-4B-Offline.zip
-          if errorlevel 1 exit /b 1
+      - name: Extract with Unicode and ZIP64 support
+        shell: pwsh
+        run: |
+          $zip = (Resolve-Path 'Nivra-1.0-Windows-x64-4B-Offline.zip').Path
+          [System.IO.Compression.ZipFile]::ExtractToDirectory($zip, $PWD.Path)
+          if (!(Test-Path 'Nivra/使用说明.txt')) { throw 'Guide missing' }
+          if (!(Test-Path 'Nivra/Nivra.exe')) { throw 'Launcher missing' }
       - name: Run bundled desktop, text and vision tests
         shell: pwsh
         run: |
