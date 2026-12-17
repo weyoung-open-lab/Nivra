@@ -1,0 +1,33 @@
+name: Verify Windows offline download and application
+on:
+  push:
+    branches: ['release/nivra-1.0-offline']
+    paths: ['.github/workflows/test-win.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Download and verify public helper
+        shell: pwsh
+        run: |
+          curl.exe --retry 4 -fsSL "https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Windows-Downloader.zip" -o helper.zip
+          if ((Get-FileHash helper.zip).Hash -ne 'd4252d2cd78c124061dc539a62aa60e38796003d45af8b876ccf3fb2dbf5e83f') { throw "Checksum failed" }
+          Expand-Archive helper.zip -DestinationPath .
+      - name: Run packaged downloader, combine volumes and extract ZIP64
+        shell: cmd
+        run: |
+          call Nivra-Windows.cmd <nul 2>progress.txt
+          if errorlevel 1 exit /b 1
+          tar.exe -xf Nivra-1.0-Windows-x64-4B-Offline.zip
+          if errorlevel 1 exit /b 1
+      - name: Run bundled desktop, text and vision tests
+        shell: pwsh
+        run: |
+          $proc = Start-Process Nivra\Nivra.exe -ArgumentList '--self-test' -Wait -PassThru
+          if ($proc.ExitCode -ne 0) {
+            & .\Nivra\python\python.exe -I -B -X utf8 .\Nivra\windows\smoke.py
+            throw 'Desktop self-test failed'
+          }
