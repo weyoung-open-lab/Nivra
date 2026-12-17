@@ -21,6 +21,28 @@ Nivra 使用 **Qwen3.5** 处理对话、编程和读图，使用 **DreamShaper 8
 
 ### HumanEval
 
+#### 离线编程与公开模型对照
+
+一台 **16 GB Mac** 跑完 164 道 Python 题。Nivra 9B 首答通过 **145** 题，本机验算和复核后通过 **156** 题，原先答对的题全部保留。
+
+| 模型 | HumanEval | 测试说明 |
+| --- | ---: | --- |
+| **Nivra 9B · 4.5** | **88.4% → 95.1%** | 首答 → 本机复核 |
+| Nivra 4B · 4.5 | 86.6% → 90.9% | 首答 → 本机验算 |
+| GPT-4o | 91.0% | 2024-05-13 · [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 | 94.5% | 2025-04-14 · [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-5 | 95.73% | 第三方零样本 · [论文表 3](https://arxiv.org/html/2512.09679v1#S5.T3) |
+| o4-mini | 97.3% | 标准档 · [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3 Opus | 84.9% | 初代 · [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3.5 Sonnet | 92.0% | 3.5 · [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| DeepSeek-V3 | 91.5% | 原版题集 · [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L302-L313) |
+| Qwen2.5-Coder | 92.1% | 32B-Instruct · [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L206-L217) |
+| Gemini 1.5 Pro | 89.0% | 002 · [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L326-L337) |
+
+Nivra 数据来自内部工程版，复核会使用额外推理和本地代码执行。公开客户端不含该功能。外部成绩来自不同测评，只供参考，不能据此判断整体能力排名。
+
+[查看 32 组外部成绩与出处](benchmarks/humaneval.md#其他模型的公开成绩) · [逐题核对 Nivra 9B](benchmarks/humaneval-45-review.csv) · [下载参考数据 CSV](benchmarks/humaneval-references.csv)
+
 #### 4.5 · 9B 和 4B 函数验算
 
 2026-12-16 至 2026-12-17 · Mac 工程版 · Apple M5 / 16 GB · Python 3.11 · 每组 164 题

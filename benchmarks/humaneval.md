@@ -35,26 +35,44 @@ GPT-4o 首发版为 91.0%，2024 年 11 月版为 90.2%。分数来自 [OpenAI S
 
 ## 其他模型的公开成绩
 
-外部数字是历史公开值，未在本机重跑。没有可比的单题用时或逐题记录。不同来源的提示、采样、运行环境和工具使用可能不同，不能当作同条件排名。
+表中列出 32 组外部公开结果，使用原版 HumanEval。不同模型的提示、工具和计算预算有差异，外部成绩未在本机复测。Nivra 4.5 内部工程版 9B 首答为 **88.4%**，额外推理并在本机执行代码后为 **95.1%**。公开下载版不含该专有验算功能。
 
-| 模型及版本 | HumanEval | 来源 |
-| --- | ---: | ---: |
-| GPT-4o 2024-05-13 | 91.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| GPT-4o 2024-11-20 | 90.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| GPT-4o mini 2024-07-18 | 87.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| GPT-4.1 2025-04-14 | 94.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| GPT-4.1 mini 2025-04-14 | 93.8% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| GPT-4.1 nano 2025-04-14 | 87.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| o1-preview 预览版 | 92.4% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| o3-mini medium | 96.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| o4-mini 标准档 | 97.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| Claude 3 Opus 初代 | 84.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| Claude 3.5 Sonnet | 92.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| Gemini 1.5 Pro | 71.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| Llama 3.1 8B | 72.6% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| Llama 3.1 70B | 80.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
-| DeepSeek-Coder-V2 Lite-Instruct | 81.1% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
-| DeepSeek-Coder-V2 Instruct | 90.2% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
+GPT-5 和两款 Qwen3-Coder 取自同一篇第三方研究表 3 的零样本列（Zero），按原文保留两位小数。EvalPlus 取 pass@1 下的原始 humaneval 字段。不同日期、配置或来源各占一行，未将 HumanEval+、HumanEval-Mul 或其他题集混入。
+
+| 模型 | 版本或配置 | HumanEval | 来源 |
+| --- | --- | ---: | --- |
+| GPT-4o | 2024-05-13 | 91.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4o | 2024-11-20 | 90.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4o mini | 2024-07-18 | 87.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4 Turbo | 2024-04-09 | 88.2% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.5 Preview | 2025-02-27 | 88.6% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 | 2025-04-14 | 94.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 mini | 2025-04-14 | 93.8% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-4.1 nano | 2025-04-14 | 87.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| GPT-5 | 零样本 | 95.73% | [论文表 3](https://arxiv.org/html/2512.09679v1#S5.T3) |
+| o1-preview | 预览版 | 92.4% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o1-mini | 标准档 | 92.4% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o3-mini | medium | 96.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o3-mini | high | 97.6% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o4-mini | 标准档 | 97.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| o4-mini | high | 99.3% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3 Opus | 初代 | 84.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Claude 3.5 Sonnet | 3.5 | 92.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| DeepSeek-V3 | EvalPlus | 91.5% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L302-L313) |
+| DeepSeek-V2.5 | EvalPlus | 90.2% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L314-L325) |
+| DeepSeek-Coder-V2 | Lite-Instruct | 81.1% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
+| DeepSeek-Coder-V2 | Instruct | 90.2% | [DeepSeek](https://github.com/deepseek-ai/DeepSeek-Coder-V2/blob/main/README.md#31-code-generation) |
+| Qwen3-Coder | 30B-A3B-Instruct · 零样本 | 92.07% | [论文表 3](https://arxiv.org/html/2512.09679v1#S5.T3) |
+| Qwen3-Coder | 480B-A35B-Instruct · 零样本 | 93.90% | [论文表 3](https://arxiv.org/html/2512.09679v1#S5.T3) |
+| Qwen2.5-Coder | 32B-Instruct | 92.1% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L206-L217) |
+| Gemini 1.5 Pro | 1.5 | 71.9% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Gemini 1.5 Pro | 002 | 89.0% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L326-L337) |
+| Gemini 1.5 Flash | 002 | 82.3% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L338-L349) |
+| Llama 3.1 | 8B | 72.6% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Llama 3.1 | 70B | 80.5% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Llama 3.1 | 405B | 89.0% | [Simple Evals](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/README.md#benchmark-results) |
+| Codestral | 22B v0.1 | 79.9% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L794-L805) |
+| OpenCoder | 8B-Instruct | 81.7% | [EvalPlus](https://github.com/evalplus/evalplus.github.io/blob/87418456d3a8c2bc6265f24ff91d2dd0e7993f4b/results.json#L2-L13) |
 
 ## 耗时和得失
 
