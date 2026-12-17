@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Nivra 1.0 · 开始使用</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e2a;--muted:#49605b;--green:#125747;--paper:#f8f8f4;--line:#d6dfd9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:auto;padding:0 36px 32px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b36c1d;outline-offset:5px}
+header,.brand,footer,nav,.heading{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,footer,.heading{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.brand{font:700 28px Georgia,serif;letter-spacing:-1px}
+.brand small{font:600 12px/1.3 -apple-system,sans-serif;letter-spacing:1.4px;color:var(--muted)}
+nav{font-size:14px;gap:22px}
+nav a{font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{padding:40px 0 28px}
+.version{font-size:13px;letter-spacing:1px;color:var(--green);font-weight:650}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.035em;line-height:1.3;margin:10px 0}
+h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:16px;margin-bottom:7px}
+p,li{color:var(--muted)}
+strong{color:var(--ink)}
+.platforms,.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{background:white;border:1px solid var(--line);border-radius:17px;padding:24px}
+.tag{color:var(--muted);font-size:13px}
+ol{padding-left:1.4em;margin:18px 0 0}
+li{padding-left:5px;margin-top:9px;font-size:15px}
+li::marker{color:var(--green);font-weight:650}
+code{font-size:.94em;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--ink);background:#f2f5f1;padding:2px 4px;border-radius:4px}
+.lower{margin:18px 0 24px}
+.check{padding:20px 24px}
+label{display:flex;align-items:baseline;gap:11px;color:var(--muted);cursor:pointer;margin-top:12px;font-size:15px}
+input{margin:0;flex-shrink:0;width:16px;height:16px;accent-color:var(--green);transform:translateY(2px)}
+label:has(:checked) span{text-decoration:line-through;color:#596964}
+.report{background:#123e36;border:none;color:#fff}
+.report p{color:#dcece6;font-size:15px;margin:14px 0 17px}
+.report a{font-weight:650;display:inline-block;background:#f6faf6;color:#153b33;padding:8px 16px;border-radius:8px;font-size:15px;text-decoration:none}
+.report a:hover{background:#d6e9e0}
+details{padding:15px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650}
+details p{margin:12px 0 6px;font-size:15px}
+.files{display:flex;gap:10px 20px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+footer{padding:20px 0 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:740px){main{padding:0 19px 25px}header{padding:15px 0}.hero{padding:26px 0 20px}.platforms,.lower{grid-template-columns:1fr;gap:12px}.lower{margin-top:12px}article,.check{padding:18px}.brand{font-size:25px}nav{gap:16px}.heading{gap:4px}li{padding-left:0}}
+@media print{body{background:white}.report{color:var(--ink);background:white;border:1px solid var(--line)}.report p{color:var(--muted)}nav{display:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img width="41" height="41" alt="" src="assets/nivra.png">Nivra <small>WE YOUNG</small></div>
+<nav><a href="#setup">首次使用</a><a href="#check">离线检查</a><a href="benchmarks/report.html">技术报告 ↗</a></nav>
+</header>
+<section class="hero">
+<div class="version">NIVRA 1.0　 /　首版使用指南</div>
+<h1>出发前，把 AI 准备好。</h1>
+<p>完整解压后，按你的系统准备模型。安装完成后，即使在飞行途中也能读文档、写代码和创作短片。</p>
+</section>
+<section class="platforms" id="setup" aria-label="首次使用">
+<article>
+<div class="heading"><h2>Windows</h2><span class="tag">10 / 11 · x64 · AVX2</span></div>
+<ol>
+<li>打开解压后的 <strong>Nivra</strong> 文件夹，双击 <code>Nivra.exe</code>。请保留所有子目录。</li>
+<li>在右上角的<strong>模型中心</strong>选择模型。16 GB 内存建议从 4B 开始，24 GB 以上可试用 9B。</li>
+<li>Studio 默认勾选写实创作。只需要写作和编程时可以取消勾选，确认下载量后再安装。</li>
+</ol>
+</article>
+<article>
+<div class="heading"><h2>macOS</h2><span class="tag">Apple 芯片 · 建议 16 GB 以上</span></div>
+<ol>
+<li>连接网络，预留约 30 GB 磁盘空间。首次安装前，请阅读包内的 <code>THIRD_PARTY.md</code>。</li>
+<li>双击 <code>Install.command</code>，阅读提示并确认。请等待依赖和模型准备完成。</li>
+<li>打开同一文件夹里的 <code>Nivra.app</code>。试用 4B 处理日常任务，复杂编程可切换到 9B。</li>
+</ol>
+</article>
+</section>
+<section class="lower">
+<div class="check" id="check">
+<h2>离线检查</h2>
+<label><input type="checkbox"><span>断开网络，重新打开 Nivra，发起一次对话。</span></label>
+<label><input type="checkbox"><span>用本地测试文档生成摘要，核对关键内容。</span></label>
+<label><input type="checkbox"><span>试跑需要的代码、图片或视频任务，保存结果。</span></label>
+<label><input type="checkbox"><span>关闭客户端，确认导出的文件可以打开。</span></label>
+</div>
+<article class="report">
+<h2>查看实测结果</h2>
+<p>离线浏览 164 道编程题、16 组模型参考以及图片和视频样片。HumanEval 成绩来自内部 Mac 4.5 工程版，公开客户端未包含该版的专有验算功能。</p>
+<a href="benchmarks/report.html">打开离线报告　→</a>
+</article>
+</section>
+<details>
+<summary>版本与数据文件</summary>
+<p>Nivra 1.0 沿用 Windows 1.1 Studio 和 macOS 1.0 公开客户端。报告包只含资料。表格按题号记录结果与用时，不含原始回答。在线模型的历史成绩仅供参考。</p>
+<div class="files"><a href="benchmarks/humaneval-45.csv" download>4B 和 9B 标准版</a><a href="benchmarks/humaneval-45-review.csv" download>9B 独立复测</a><a href="benchmarks/humaneval-45-extra.csv" download>补充实验</a><a href="benchmarks/humaneval-references.csv" download>外部参考</a><a href="MODEL_CARD.md" download>模型说明</a></div>
+</details>
+<details>
+<summary>第一次出行前，还需要注意什么？</summary>
+<p>Windows 版会话会在刷新或退出后清除，请先保存重要内容。写实视频生成可能需要较长时间。请在有网络时完成模型准备，再离线检查自己需要的功能。</p>
+<p>Windows 客户端未商业签名，Mac 客户端采用本地签名，未经 Apple 公证。请核对发行页校验文件并遵守设备安全策略。勾选记录只在当前页面使用。</p>
+</details>
+<footer><span>We Young Open Lab　·　持续优化中</span><span><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0">下载客户端</a>　·　<a href="https://github.com/weyoung-open-lab/Nivra/issues">提交反馈</a>　（需联网）</span></footer>
+</main>
+</body>
+</html>

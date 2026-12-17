@@ -1,9 +1,15 @@
 <p align="center"><img src="assets/nivra.png" width="92" alt="Nivra"></p>
-<h1 align="center">Nivra · WE YOUNG</h1>
+<h1 align="center">Nivra 1.0 · WE YOUNG</h1>
 <p align="center"><b>随身携带的离线 AI 创作工作室</b><br>在本机读文档、写代码、画图、做短片。装好所需组件后，断网也能继续工作。</p>
-<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.1.0"><b>下载 Windows 1.1</b></a>　·　<a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/v1.0.0"><b>下载 Mac 1.0</b></a>　·　<a href="#humaneval">HumanEval</a>　·　<a href="#benchmarks">完整评测</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="THIRD_PARTY.md">许可</a></p>
+<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0"><b>下载 Nivra 1.0</b></a>　·　<a href="MODEL_CARD.md">模型说明</a>　·　<a href="#humaneval">编程评测</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a></p>
 
-Nivra 由 We Young Open Lab 开发。Windows 版用 **Qwen3.5** 处理对话、编程和读图，用 **DreamShaper 8** 与 **AnimateDiff Lightning** 生成图片和短片。[按电脑配置选包](#windows-11--按电脑配置选一个包) · [Mac 安装说明](#macos--apple-芯片)
+**2026 年 12 月 17 日 · Nivra 1.0 正式发布，持续优化中。** 这是 We Young Open Lab 的首个 Nivra 模型系统版本。我们会继续提高代码首答准确率，缩短等待时间，降低内存占用，并改进文档读取、图片和视频生成。后续实测结果会更新在[技术报告](benchmarks/README.md)中。欢迎通过 [Issues](https://github.com/weyoung-open-lab/Nivra/issues) 反馈使用体验。
+
+**下载首版**　[Windows x64 · Studio](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Windows-x64-Studio.zip)　·　[Mac · Apple 芯片](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-macOS-arm64.zip)　·　[只下载离线评测包](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Report.zip)　·　[校验文件](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/SHA256SUMS.txt)
+
+完整解压后打开 `Start.html`。首版沿用 Windows 1.1 和 macOS 1.0 公开客户端。首次使用需联网准备模型，Windows 也可[选用内置 2B 的离线包或分卷导入](#windows-11--按电脑配置选一个包)。[Mac 安装说明](#macos--apple-芯片)
+
+Nivra 使用 **Qwen3.5** 处理对话、编程和读图，使用 **DreamShaper 8** 与 **AnimateDiff Lightning** 生成图片和短片。下方 HumanEval 成绩来自内部 Mac 4.5 工程版。公开包不含该版的专有验算功能，不能用这些分数代表下载版表现。
 
 <a name="实测与旧版-gpt-4o-对比"></a>
 
