@@ -3,6 +3,12 @@
 <p align="center"><b>随身携带的离线 AI 创作工作室</b><br>在本机读文档、写代码、画图、做短片。装好所需组件后，断网也能继续工作。</p>
 <p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0"><b>下载 Nivra 1.0</b></a>　·　<a href="MODEL_CARD.md">模型说明</a>　·　<a href="#humaneval">编程评测</a>　·　<a href="#aime-2024">数学推理</a>　·　<a href="#samples">图片与视频</a>　·　<a href="docs/BUILD.md">离线安装</a>　·　<a href="docs/ARCHITECTURE.md">系统架构</a></p>
 
+<a id="film"></a>
+<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Official-Film.mp4"><img width="100%" src="assets/nivra-technical-film.webp" alt="Nivra 技术宣传片《断网之后，AI 还能做什么？》节选。点击下载完整版"></a></p>
+<p align="center"><a href="https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Official-Film.mp4"><b>下载完整技术宣传片</b></a>　·　1080p　·　1 分 03 秒　·　MP4</p>
+
+一片雷雨挡住航线，飞机怎么绕过去？看 Nivra 4B 在本机修复 A* 寻路代码，再看它生成鹈鹕骑车的短片。片尾展示了 9B 在 164 道 HumanEval 编程题上的首答和复核结果，并列出 GPT-4o、Claude 和 DeepSeek 等模型的公开成绩。[查看测试条件与数据来源](#humaneval)
+
 **2026 年 12 月 17 日 · Nivra 1.0 正式发布，持续优化中。** 这是 We Young Open Lab 的首个 Nivra 模型系统版本。我们会继续提高代码首答准确率，缩短等待时间，降低内存占用，并改进文档读取、图片和视频生成。后续实测结果会更新在[技术报告](benchmarks/README.md)中。欢迎通过 [Issues](https://github.com/weyoung-open-lab/Nivra/issues) 反馈使用体验。
 
 **下载首版**　[Windows x64 · Studio](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Windows-x64-Studio.zip)　·　[Mac · Apple 芯片](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-macOS-arm64.zip)　·　[只下载离线评测包](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Report.zip)　·　[校验文件](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/SHA256SUMS.txt)

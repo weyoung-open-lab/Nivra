@@ -4,7 +4,7 @@ We Young Open Lab 于 2026 年 12 月 17 日发布，持续优化中。
 
 Nivra 是一套在个人电脑上运行的离线 AI 系统。它把本地模型、文档读取、编程工具和图像视频生成放在一个桌面客户端里。1.0 是模型系统首版，客户端和内部工程版各自使用独立版本号。
 
-[下载首版](https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0) · [系统架构](https://github.com/weyoung-open-lab/Nivra/blob/model-v1.0.0/docs/ARCHITECTURE.md) · [安装说明](https://github.com/weyoung-open-lab/Nivra/blob/model-v1.0.0/docs/BUILD.md) · [报告与逐题数据](https://github.com/weyoung-open-lab/Nivra/tree/model-v1.0.0/benchmarks)
+[技术宣传片 · 1080p](https://github.com/weyoung-open-lab/Nivra/releases/download/model-v1.0.0/Nivra-1.0-Official-Film.mp4) · [下载首版](https://github.com/weyoung-open-lab/Nivra/releases/tag/model-v1.0.0) · [系统架构](https://github.com/weyoung-open-lab/Nivra/blob/model-v1.0.0/docs/ARCHITECTURE.md) · [安装说明](https://github.com/weyoung-open-lab/Nivra/blob/model-v1.0.0/docs/BUILD.md) · [报告与逐题数据](https://github.com/weyoung-open-lab/Nivra/tree/model-v1.0.0/benchmarks)
 
 ## 这个版本包含什么
 
