@@ -1,0 +1,28 @@
+name: Verify and publish Nivra 1.0 offline volumes
+on:
+  push:
+    branches: ['release/nivra-1.0-offline']
+    paths: ['.github/workflows/release-offline.yml', 'release-offline/**']
+permissions:
+  contents: write
+concurrency:
+  group: nivra-offline-1-0
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: github.repository == 'weyoung-open-lab/Nivra' && github.ref == 'refs/heads/release/nivra-1.0-offline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [win, mac]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: release-offline
+      - name: Verify all bytes before uploading to model-v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B -u release-offline/assemble_public.py ${{ matrix.platform }}
